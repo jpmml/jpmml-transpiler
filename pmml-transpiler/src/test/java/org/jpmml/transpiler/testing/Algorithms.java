@@ -23,6 +23,7 @@ public interface Algorithms {
 	String ADA_BOOST = "AdaBoost";
 	String DECISION_TREE = "DecisionTree";
 	String GRADIENT_BOOSTING = "GradientBoosting";
+	String HIST_GRADIENT_BOOSTING = "HistGradientBoosting";
 	String ISOLATION_FOREST = "IsolationForest";
 	String LIGHT_GBM = "LightGBM";
 	String LINEAR_DISCRIMINANT_ANALYSIS = "LinearDiscriminantAnalysis";

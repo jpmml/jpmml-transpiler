@@ -29,6 +29,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateAdaBoostAudit() throws Exception {
+		evaluate(ADA_BOOST, AUDIT);
+	}
+
+	@Test
 	public void evaluateDecisionTreeAudit() throws Exception {
 		evaluate(DECISION_TREE, AUDIT);
 	}
@@ -36,6 +41,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateGradientBoostingAudit() throws Exception {
 		evaluate(GRADIENT_BOOSTING, AUDIT);
+	}
+
+	@Test
+	public void evaluateHistGradientBoostingAudit() throws Exception {
+		evaluate(HIST_GRADIENT_BOOSTING, AUDIT);
 	}
 
 	@Test
@@ -106,6 +116,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateGradientBoostingIris() throws Exception {
 		evaluate(GRADIENT_BOOSTING, IRIS);
+	}
+
+	@Test
+	public void evaluateHistGradientBoostingIris() throws Exception {
+		evaluate(HIST_GRADIENT_BOOSTING, IRIS);
 	}
 
 	@Test

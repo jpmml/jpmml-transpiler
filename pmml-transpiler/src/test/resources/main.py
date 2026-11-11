@@ -7,7 +7,7 @@ from mlxtend.preprocessing import DenseTransformer
 from pandas import DataFrame, Series
 from sklearn.compose import ColumnTransformer
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-from sklearn.ensemble import AdaBoostRegressor, GradientBoostingClassifier, GradientBoostingRegressor, IsolationForest, RandomForestClassifier, RandomForestRegressor, VotingRegressor
+from sklearn.ensemble import AdaBoostClassifier, AdaBoostRegressor, GradientBoostingClassifier, GradientBoostingRegressor, HistGradientBoostingClassifier, HistGradientBoostingRegressor, IsolationForest, RandomForestClassifier, RandomForestRegressor, VotingRegressor
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.feature_selection import f_classif
 from sklearn.feature_selection import SelectKBest
@@ -15,7 +15,7 @@ from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder, OrdinalEncoder
 from sklearn.svm import LinearSVC
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor, ExtraTreeClassifier, ExtraTreeRegressor
 from sklearn_pandas import DataFrameMapper
@@ -102,6 +102,8 @@ def build_audit(classifier, name, **pmml_options):
 	#	cont_columns.remove("Age")
 	if isinstance(classifier, (LGBMClassifier, XGBClassifier)):
 		cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	elif isinstance(classifier, HistGradientBoostingClassifier):
+		cat_mappings = [([cat_column], [cat_domain(name), OrdinalEncoder()]) for cat_column in cat_columns]
 	else:
 		cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
 	cont_mappings = [([cont_column], cont_domain(name)) for cont_column in cont_columns]
@@ -128,8 +130,10 @@ def build_audit(classifier, name, **pmml_options):
 	store_csv(pandas.concat((adjusted, adjusted_proba), axis = 1), name)
 
 if "Audit" in datasets:
+	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit")
 	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", compact = False, flat = True)
 	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit")
+	build_audit(HistGradientBoostingClassifier(max_iter = 71, categorical_features = [True, True, True, True, True, False, False, False], random_state = 13), "HistGradientBoostingAudit")
 	build_audit(LGBMClassifier(objective = "binary", n_estimators = 71, random_state = 13), "LightGBMAudit")
 	build_audit(OneVsRestClassifier(LogisticRegression(solver = "liblinear", random_state = 13)), "LogisticRegressionAudit")
 	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAudit", compact = False, flat = False)
@@ -216,6 +220,7 @@ def build_iris(classifier, name, **pmml_options):
 if "Iris" in datasets:
 	build_iris(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIris", compact = False, flat = True)
 	build_iris(GradientBoostingClassifier(n_estimators = 11, random_state = 13), "GradientBoostingIris")
+	build_iris(HistGradientBoostingClassifier(max_iter = 11, random_state = 13), "HistGradientBoostingIris")
 	build_iris(LGBMClassifier(objective = "multiclass", n_estimators = 11, random_state = 13), "LightGBMIris")
 	build_iris(LogisticRegression(solver = "lbfgs", random_state = 13), "LogisticRegressionIris")
 	build_iris(RandomForestClassifier(n_estimators = 5, random_state = 13), "RandomForestIris", compact = False, flat = False)
@@ -263,6 +268,8 @@ def build_auto(regressor, name, **pmml_options):
 		cont_columns = ["displacement", "horsepower", "weight", "acceleration"]
 	if isinstance(regressor, (LGBMRegressor, XGBRegressor)):
 		cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	elif isinstance(regressor, HistGradientBoostingRegressor):
+		cat_mappings = [([cat_column], [cat_domain(name), OrdinalEncoder()]) for cat_column in cat_columns]
 	else:
 		cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
 	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
@@ -302,6 +309,7 @@ if "Auto" in datasets:
 	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto")
 	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", compact = False, flat = True)
 	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto")
+	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")
 	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto")
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAuto")
 	build_auto(IsotonicRegression(out_of_bounds = "clip"), "IsotonicRegressionAuto")

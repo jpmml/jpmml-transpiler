@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.134.0"/>
+		<Timestamp>2026-11-11T20:05:06Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="Species" optype="categorical" dataType="string">
+			<Value value="setosa"/>
+			<Value value="versicolor"/>
+			<Value value="virginica"/>
+		</DataField>
+		<DataField name="Sepal.Length" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="4.3" rightMargin="7.9"/>
+		</DataField>
+		<DataField name="Sepal.Width" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="2.0" rightMargin="4.4"/>
+		</DataField>
+		<DataField name="Petal.Length" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="1.0" rightMargin="6.9"/>
+		</DataField>
+		<DataField name="Petal.Width" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="0.1" rightMargin="2.5"/>
+		</DataField>
+	</DataDictionary>
+	<MiningModel functionName="classification" algorithmName="sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier">
+		<MiningSchema>
+			<MiningField name="Species" usageType="target"/>
+			<MiningField name="Sepal.Length" missingValueTreatment="asIs"/>
+			<MiningField name="Sepal.Width" missingValueTreatment="asIs"/>
+			<MiningField name="Petal.Length" missingValueTreatment="asIs"/>
+			<MiningField name="Petal.Width" missingValueTreatment="asIs"/>
+		</MiningSchema>
+		<ModelStats>
+			<UnivariateStats field="Sepal.Length">
+				<Counts totalFreq="150" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="4.3" maximum="7.9" mean="5.843333333333334" standardDeviation="0.8253012917851409" median="5.8" interQuartileRange="1.3000000000000007"/>
+			</UnivariateStats>
+			<UnivariateStats field="Sepal.Width">
+				<Counts totalFreq="150" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="2.0" maximum="4.4" mean="3.0573333333333337" standardDeviation="0.4344109677354946" median="3.0" interQuartileRange="0.5"/>
+			</UnivariateStats>
+			<UnivariateStats field="Petal.Length">
+				<Counts totalFreq="150" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="1.0" maximum="6.9" mean="3.7580000000000005" standardDeviation="1.759404065775303" median="4.35" interQuartileRange="3.4999999999999996"/>
+			</UnivariateStats>
+			<UnivariateStats field="Petal.Width">
+				<Counts totalFreq="150" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="0.1" maximum="2.5" mean="1.1993333333333336" standardDeviation="0.7596926279021594" median="1.3" interQuartileRange="1.5"/>
+			</UnivariateStats>
+		</ModelStats>
+		<Segmentation multipleModelMethod="modelChain" missingPredictionTreatment="returnMissing">
+			<Segment id="1">
+				<True/>
+				<MiningModel functionName="regression">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="decisionFunction(setosa)" optype="continuous" dataType="double" isFinalResult="false"/>
+					</Output>
+					<Segmentation multipleModelMethod="sum" missingPredictionTreatment="returnMissing">
+						<Segment id="1">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.15000000335276126">
+									<True/>
+									<Node score="0.30000000670552246">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="2">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.1389360687995683">
+									<True/>
+									<Node score="0.22752562974736548">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+									</Node>
+									<Node score="-0.1389360687995683">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+									<Node score="-0.1395647350289771">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
+									</Node>
+									<Node score="-0.13912096377939054">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="3">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.13210705655954091">
+									<True/>
+									<Node score="0.18839855956799723">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.18844970884524814">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.13041250170723825">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.1305943738442141">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="4">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.1260168176671159">
+									<True/>
+									<Node score="0.16425137122769973">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.16428226925959832">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.12420265795942097">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.12451189207140918">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="5">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.12129668531860299">
+									<True/>
+									<Node score="0.1481452071282475">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.14816680121036144">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11949917736758253">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.11953548201517128">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="6">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.11778280215823955">
+									<True/>
+									<Node score="0.13684332444408934">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.13743804094676887">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11564152717651173">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.11573643212722616">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="7">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.11476139937091286">
+									<True/>
+									<Node score="0.1286235041632878">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.12906636507320787">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11278771076370782">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.1127017223982318">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="8">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.11248845279206049">
+									<True/>
+									<Node score="0.12248963061167517">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.12282399789859642">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11029131594268003">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+									<Node score="-0.11039794911051962">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="9">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.10825694591134245">
+									<True/>
+									<Node score="0.11782184433875412">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.11807965522697526">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.10833150289782748">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+									<Node score="-0.11102637415537826">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
+									</Node>
+									<Node score="-0.10959559678670182">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="10">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.10890513528444633">
+									<True/>
+									<Node score="0.11421649468040738">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.11441700171926161">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.1069674349820443">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+									<Node score="-0.1070607113178965">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="11">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.10756836890606625">
+									<True/>
+									<Node score="0.11135727645994904">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="0.1115247295679873">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.10580177981844195">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+									</Node>
+									<Node score="-0.10590937675527812">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+					</Segmentation>
+				</MiningModel>
+			</Segment>
+			<Segment id="2">
+				<True/>
+				<MiningModel functionName="regression">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="decisionFunction(versicolor)" optype="continuous" dataType="double" isFinalResult="false"/>
+					</Output>
+					<Segmentation multipleModelMethod="sum" missingPredictionTreatment="returnMissing">
+						<Segment id="1">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.30000000670552246">
+									<True/>
+									<Node score="-0.15000000335276123">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+									</Node>
+									<Node score="-0.15000000335276123">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="-0.12750000284984706">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.45"/>
+										</Node>
+									</Node>
+									<Node score="0.2100000046938657">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="2">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.2294793482432428">
+									<True/>
+									<Node score="-0.1389360687995683">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+									</Node>
+									<Node score="-0.1389360687995683">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="-0.11596674452788963">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.45"/>
+										</Node>
+									</Node>
+									<Node score="0.16373422346177482">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="3">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.13460631552976296">
+									<True/>
+									<Node score="-0.13065152874462788">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.1306407779762632">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="0.16953809874330814">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
+										<Node score="0.19428205688931255">
+											<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.8499999999999996"/>
+										</Node>
+									</Node>
+									<Node score="-0.057051468149361774">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="4">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.1666291522738239">
+									<True/>
+									<Node score="-0.12431456308781724">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.12430772299768358">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.12412338126846066">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+										<Node score="-0.08881404704464749">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
+										</Node>
+									</Node>
+									<Node score="0.129940792754777">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="5">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="0.14949664855178957">
+									<True/>
+									<Node score="-0.11940245268896628">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.11939761735756907">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.1267705284775185">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+										<Node score="-0.08392870499504679">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.55"/>
+										</Node>
+									</Node>
+									<Node score="0.11278741677036974">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="6">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.13781143943340476">
+									<True/>
+									<Node score="-0.11555630975411997">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.11547714319269174">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11656938347524891">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="-0.09295172159779885">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.45"/>
+										</Node>
+									</Node>
+									<Node score="0.09418845338222935">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="7">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.13026624108025261">
+									<True/>
+									<Node score="-0.11252083331774221">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.11246415809862031">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.12273617990289865">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+										<Node score="-0.07282205375899019">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.55"/>
+										</Node>
+									</Node>
+									<Node score="0.09450775432827756">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="8">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="0.12325004202155768">
+									<True/>
+									<Node score="-0.11010921945977943">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.11006802660282507">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.11928224103508023">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+										<Node score="-0.06457424482720381">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.55"/>
+										</Node>
+									</Node>
+									<Node score="0.0827433241743742">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="9">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.06801837734465875">
+									<True/>
+									<Node score="-0.10818294666559054">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.10815236595866143">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="-0.10933578548913395">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="-0.07959761407975678">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.45"/>
+										</Node>
+									</Node>
+									<Node score="0.12340659792682421">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.8499999999999996"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="10">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="0.04837455471737676">
+									<True/>
+									<Node score="-0.11462692126088941">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.05"/>
+										<Node score="-0.08337276009514903">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.10663750979148748">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.10661449990078309">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="0.124196707269572">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.8499999999999996"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="11">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="0.05718137386905481">
+									<True/>
+									<Node score="-0.10631954390128835">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="-0.07596607476670031">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.45"/>
+										</Node>
+									</Node>
+									<Node score="-0.10539526064922865">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.10537719199973757">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+										</Node>
+									</Node>
+									<Node score="0.11461326313504641">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.8499999999999996"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+					</Segmentation>
+				</MiningModel>
+			</Segment>
+			<Segment id="3">
+				<True/>
+				<MiningModel functionName="regression">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="decisionFunction(virginica)" optype="continuous" dataType="double" isFinalResult="false"/>
+					</Output>
+					<Segmentation multipleModelMethod="sum" missingPredictionTreatment="returnMissing">
+						<Segment id="1">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.15000000335276126">
+									<True/>
+									<Node score="0.30000000670552246">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+										<Node score="0.27750000620260823">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.45"/>
+										</Node>
+									</Node>
+									<Node score="-0.060000001341104496">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="2">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.13893606879956832">
+									<True/>
+									<Node score="0.23319131435965124">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.75"/>
+										<Node score="0.13772483668166835">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.15"/>
+										</Node>
+									</Node>
+									<Node score="-0.11606969876553992">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.75"/>
+									</Node>
+									<Node score="-0.14303440580692858">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.15"/>
+									</Node>
+									<Node score="-0.1389360687995683">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.25"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="3">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.1306515287446279">
+									<True/>
+									<Node score="0.19413692316527587">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.85"/>
+										<Node score="0.14731366282706515">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
+										</Node>
+									</Node>
+									<Node score="-0.0760250868703467">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+									<Node score="-0.13132393090097239">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.8499999999999996"/>
+									</Node>
+									<Node score="-0.13080388585027172">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.1500000000000004"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="4">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.12431296078986294">
+									<True/>
+									<Node score="0.16818869674112258">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+										<Node score="0.1500756918724747">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.05712729796390072">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+									<Node score="-0.12517343713246737">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.8499999999999996"/>
+									</Node>
+									<Node score="-0.12440159033364723">
+										<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.25"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="5">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.1194016114579523">
+									<True/>
+									<Node score="0.15537637077724512">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.75"/>
+										<Node score="0.08232854388927846">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.15"/>
+										</Node>
+									</Node>
+									<Node score="-0.08848947138326878">
+										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+									</Node>
+									<Node score="-0.12556005277123225">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.25"/>
+									</Node>
+									<Node score="-0.11998011937068508">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.45"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="6">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.11591169857354813">
+									<True/>
+									<Node score="0.1398620608011582">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+										<Node score="0.11896880452448935">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.0459287140544542">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+									<Node score="-0.1156309958947132">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="3.25"/>
+									</Node>
+									<Node score="-0.11613236510846925">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.8499999999999996"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="7">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.11258037253646516">
+									<True/>
+									<Node score="0.13741810494083792">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.85"/>
+										<Node score="0.08769682211187431">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
+										</Node>
+									</Node>
+									<Node score="-0.058808352193772534">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+									<Node score="-0.11392522527774446">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="3.8499999999999996"/>
+									</Node>
+									<Node score="-0.11293507650901476">
+										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="8">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.11039049877333801">
+									<True/>
+									<Node score="0.1250422215433373">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+										<Node score="0.098773399970346">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.03870643165479333">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.45"/>
+									</Node>
+									<Node score="-0.1101542116942599">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="3.25"/>
+									</Node>
+									<Node score="-0.1105927025496462">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="3.8499999999999996"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="9">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.10821760296721468">
+									<True/>
+									<Node score="0.12642243600790662">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.85"/>
+										<Node score="0.06909297190217573">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
+										</Node>
+									</Node>
+									<Node score="-0.04826724272696523">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+									<Node score="-0.10947636423476968">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="3.8499999999999996"/>
+									</Node>
+									<Node score="-0.10844155725723964">
+										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="10">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+								</MiningSchema>
+								<Node score="-0.10706278325957025">
+									<True/>
+									<Node score="0.12513870004735553">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+										<Node score="0.08769222392655551">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.10669386515866426">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="3.05"/>
+										<Node score="-0.13467567509097647">
+											<SimplePredicate field="Petal.Length" operator="greaterThan" value="1.55"/>
+										</Node>
+									</Node>
+									<Node score="0.009724800278208823">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.35"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment id="11">
+							<True/>
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="Sepal.Length"/>
+									<MiningField name="Sepal.Width"/>
+									<MiningField name="Petal.Length"/>
+									<MiningField name="Petal.Width"/>
+								</MiningSchema>
+								<Node score="-0.10538595591492933">
+									<True/>
+									<Node score="0.11535515679237823">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+										<Node score="0.0737667427633066">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.55"/>
+										</Node>
+									</Node>
+									<Node score="-0.031514075193603205">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.35"/>
+									</Node>
+									<Node score="-0.10719467086356556">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="3.8499999999999996"/>
+									</Node>
+									<Node score="-0.10577259445819585">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.1500000000000004"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+					</Segmentation>
+				</MiningModel>
+			</Segment>
+			<Segment id="4">
+				<True/>
+				<RegressionModel functionName="classification" normalizationMethod="softmax">
+					<MiningSchema>
+						<MiningField name="Species" usageType="target"/>
+						<MiningField name="decisionFunction(setosa)"/>
+						<MiningField name="decisionFunction(versicolor)"/>
+						<MiningField name="decisionFunction(virginica)"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="probability(setosa)" optype="continuous" dataType="double" feature="probability" value="setosa"/>
+						<OutputField name="probability(versicolor)" optype="continuous" dataType="double" feature="probability" value="versicolor"/>
+						<OutputField name="probability(virginica)" optype="continuous" dataType="double" feature="probability" value="virginica"/>
+					</Output>
+					<RegressionTable intercept="0.0" targetCategory="setosa">
+						<NumericPredictor name="decisionFunction(setosa)" coefficient="1.0"/>
+					</RegressionTable>
+					<RegressionTable intercept="0.0" targetCategory="versicolor">
+						<NumericPredictor name="decisionFunction(versicolor)" coefficient="1.0"/>
+					</RegressionTable>
+					<RegressionTable intercept="0.0" targetCategory="virginica">
+						<NumericPredictor name="decisionFunction(virginica)" coefficient="1.0"/>
+					</RegressionTable>
+				</RegressionModel>
+			</Segment>
+		</Segmentation>
+		<ModelVerification recordCount="3">
+			<VerificationFields>
+				<VerificationField field="Sepal.Length" column="data:Sepal.Length"/>
+				<VerificationField field="Sepal.Width" column="data:Sepal.Width"/>
+				<VerificationField field="Petal.Length" column="data:Petal.Length"/>
+				<VerificationField field="Petal.Width" column="data:Petal.Width"/>
+				<VerificationField field="probability(setosa)" column="data:probability_setosa" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+				<VerificationField field="probability(versicolor)" column="data:probability_versicolor" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+				<VerificationField field="probability(virginica)" column="data:probability_virginica" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+			</VerificationFields>
+			<InlineTable>
+				<row>
+					<data:Sepal.Length>5.7</data:Sepal.Length>
+					<data:Sepal.Width>2.8</data:Sepal.Width>
+					<data:Petal.Length>4.5</data:Petal.Length>
+					<data:Petal.Width>1.3</data:Petal.Width>
+					<data:probability_setosa>0.057032822481657336</data:probability_setosa>
+					<data:probability_versicolor>0.851948372519599</data:probability_versicolor>
+					<data:probability_virginica>0.09101880499874354</data:probability_virginica>
+				</row>
+				<row>
+					<data:Sepal.Length>5.6</data:Sepal.Length>
+					<data:Sepal.Width>2.9</data:Sepal.Width>
+					<data:Petal.Length>3.6</data:Petal.Length>
+					<data:Petal.Width>1.3</data:Petal.Width>
+					<data:probability_setosa>0.040688768622433494</data:probability_setosa>
+					<data:probability_versicolor>0.9186444943579475</data:probability_versicolor>
+					<data:probability_virginica>0.040666737019619065</data:probability_virginica>
+				</row>
+				<row>
+					<data:Sepal.Length>5.1</data:Sepal.Length>
+					<data:Sepal.Width>3.7</data:Sepal.Width>
+					<data:Petal.Length>1.5</data:Petal.Length>
+					<data:Petal.Width>0.4</data:Petal.Width>
+					<data:probability_setosa>0.9159355008440349</data:probability_setosa>
+					<data:probability_versicolor>0.04203768184688993</data:probability_versicolor>
+					<data:probability_virginica>0.042026817309075405</data:probability_virginica>
+				</row>
+			</InlineTable>
+		</ModelVerification>
+	</MiningModel>
+</PMML>

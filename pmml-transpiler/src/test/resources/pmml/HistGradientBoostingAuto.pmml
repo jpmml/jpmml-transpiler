@@ -1,0 +1,2144 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.134.0"/>
+		<Timestamp>2026-11-11T20:05:19Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="mpg" optype="continuous" dataType="double"/>
+		<DataField name="cylinders" optype="categorical" dataType="integer">
+			<Value value="3"/>
+			<Value value="4"/>
+			<Value value="5"/>
+			<Value value="6"/>
+			<Value value="8"/>
+		</DataField>
+		<DataField name="model_year" optype="categorical" dataType="integer">
+			<Value value="70"/>
+			<Value value="71"/>
+			<Value value="72"/>
+			<Value value="73"/>
+			<Value value="74"/>
+			<Value value="75"/>
+			<Value value="76"/>
+			<Value value="77"/>
+			<Value value="78"/>
+			<Value value="79"/>
+			<Value value="80"/>
+			<Value value="81"/>
+			<Value value="82"/>
+		</DataField>
+		<DataField name="origin" optype="categorical" dataType="integer">
+			<Value value="1"/>
+			<Value value="2"/>
+			<Value value="3"/>
+		</DataField>
+		<DataField name="displacement" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="68.0" rightMargin="455.0"/>
+		</DataField>
+		<DataField name="horsepower" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="46.0" rightMargin="230.0"/>
+		</DataField>
+		<DataField name="weight" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="1613.0" rightMargin="5140.0"/>
+		</DataField>
+		<DataField name="acceleration" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="8.0" rightMargin="24.8"/>
+		</DataField>
+	</DataDictionary>
+	<MiningModel functionName="regression" algorithmName="sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor">
+		<MiningSchema>
+			<MiningField name="mpg" usageType="target"/>
+			<MiningField name="cylinders" missingValueTreatment="asIs"/>
+			<MiningField name="model_year" missingValueTreatment="asIs"/>
+			<MiningField name="origin" missingValueTreatment="asIs"/>
+			<MiningField name="displacement" missingValueTreatment="asIs"/>
+			<MiningField name="horsepower" missingValueTreatment="asIs"/>
+			<MiningField name="weight" missingValueTreatment="asIs"/>
+			<MiningField name="acceleration" missingValueTreatment="asIs"/>
+		</MiningSchema>
+		<ModelStats>
+			<UnivariateStats field="cylinders">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">3 4 5 6 8</Array>
+					<Array type="int">4 199 3 83 103</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="model_year">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">70 71 72 73 74 75 76 77 78 79 80 81 82</Array>
+					<Array type="int">29 27 28 40 26 30 34 28 36 29 27 28 30</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="origin">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">1 2 3</Array>
+					<Array type="int">245 68 79</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="displacement">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="68.0" maximum="455.0" mean="194.41198979591837" standardDeviation="104.51044418133284" median="151.0" interQuartileRange="170.75"/>
+			</UnivariateStats>
+			<UnivariateStats field="horsepower">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="46.0" maximum="230.0" mean="104.46938775510205" standardDeviation="38.44203271442593" median="93.5" interQuartileRange="51.0"/>
+			</UnivariateStats>
+			<UnivariateStats field="weight">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="1613.0" maximum="5140.0" mean="2977.5841836734694" standardDeviation="848.3184465698362" median="2803.5" interQuartileRange="1389.5"/>
+			</UnivariateStats>
+			<UnivariateStats field="acceleration">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="8.0" maximum="24.8" mean="15.541326530612244" standardDeviation="2.7553429127509967" median="15.5" interQuartileRange="3.2499999999999982"/>
+			</UnivariateStats>
+		</ModelStats>
+		<Targets>
+			<Target field="mpg" rescaleConstant="23.445918367346938"/>
+		</Targets>
+		<Segmentation multipleModelMethod="sum" missingPredictionTreatment="returnMissing">
+			<Segment id="1">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="-0.012877551572663444">
+						<True/>
+						<Node score="-0.8915918207168579">
+							<SimplePredicate field="displacement" operator="greaterThan" value="190.5"/>
+							<Node score="-0.41173469690339903">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+								<Node score="-0.23268707791964213">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3085.0"/>
+								</Node>
+								<Node score="-0.5297918436527252">
+									<SimplePredicate field="weight" operator="greaterThan" value="3425.0"/>
+								</Node>
+							</Node>
+							<Node score="-1.0595918130874633">
+								<SimplePredicate field="weight" operator="greaterThan" value="4363.0"/>
+							</Node>
+							<Node score="-0.73420721750993">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="149.5"/>
+							</Node>
+							<Node score="-0.8495918202400209">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="154.0"/>
+							</Node>
+						</Node>
+						<Node score="1.2862081756591799">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="70.5"/>
+							<Node score="0.8261773950778522">
+								<SimplePredicate field="displacement" operator="greaterThan" value="93.5"/>
+							</Node>
+							<Node score="0.9464081621170044">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="1963.0"/>
+							</Node>
+						</Node>
+						<Node score="0.40146876758698263">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.9670748389015595">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2575.0"/>
+							</Node>
+						</Node>
+						<Node score="0.32617739041646326">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2300.0"/>
+						</Node>
+						<Node score="-0.2965918417274952">
+							<SimplePredicate field="weight" operator="greaterThan" value="2720.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="2">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.11259933532245699">
+						<True/>
+						<Node score="-0.57201551258564">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.8057668850339692">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="139.5"/>
+								<Node score="-0.9536326789855958">
+									<SimplePredicate field="weight" operator="greaterThan" value="4363.0"/>
+								</Node>
+								<Node score="-0.6904184961318971">
+									<SimplePredicate field="displacement" operator="lessOrEqual" value="329.0"/>
+								</Node>
+							</Node>
+							<Node score="-0.11310898883220477">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3085.0"/>
+							</Node>
+							<Node score="-0.3377225768566132">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
+							</Node>
+							<Node score="-0.4876185788586736">
+								<SimplePredicate field="cylinders" operator="equal" value="8"/>
+							</Node>
+						</Node>
+						<Node score="0.6883590400218964">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2215.0"/>
+							<Node score="1.2980392586101186">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">80 82</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.515116149187088">
+								<SimplePredicate field="weight" operator="greaterThan" value="2075.0"/>
+							</Node>
+							<Node score="0.9164303551549496">
+								<SimplePredicate field="origin" operator="equal" value="3"/>
+							</Node>
+						</Node>
+						<Node score="0.6270819304244859">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.25822615783948166">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="84.5"/>
+						</Node>
+						<Node score="-0.0623156466476974">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="15.55"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="3">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.6299408698081971">
+						<True/>
+						<Node score="-0.7197008974411908">
+							<SimplePredicate field="displacement" operator="greaterThan" value="190.5"/>
+							<Node score="-0.3268153380070414">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+								<Node score="-0.19810747291360584">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3085.0"/>
+								</Node>
+								<Node score="-0.4306707549095154">
+									<SimplePredicate field="weight" operator="greaterThan" value="3425.0"/>
+								</Node>
+							</Node>
+							<Node score="-0.8582693640391033">
+								<SimplePredicate field="weight" operator="greaterThan" value="4363.0"/>
+							</Node>
+							<Node score="-0.6063753761351109">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3955.0"/>
+							</Node>
+						</Node>
+						<Node score="0.25424923496811014">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="84.5"/>
+							<Node score="-0.15742716538906099">
+								<SimplePredicate field="weight" operator="greaterThan" value="2800.0"/>
+							</Node>
+							<Node score="0.0919898297998213">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="1.1734979561397008">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.5841614538431168">
+								<SimplePredicate field="displacement" operator="greaterThan" value="107.5"/>
+							</Node>
+							<Node score="0.985242205574399">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.15"/>
+							</Node>
+						</Node>
+						<Node score="0.19540645105223503">
+							<SimplePredicate field="weight" operator="greaterThan" value="2075.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="4">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="0.6489358516931535">
+						<True/>
+						<Node score="-0.4384995561625276">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.6306406078338623">
+								<SimplePredicate field="weight" operator="greaterThan" value="3651.0"/>
+								<Node score="-0.49546010541915897">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="143.5"/>
+								</Node>
+								<Node score="-0.7938061107288708">
+									<SimplePredicate field="weight" operator="greaterThan" value="4440.0"/>
+								</Node>
+								<Node score="-0.703965391431536">
+									<SimplePredicate field="horsepower" operator="greaterThan" value="156.5"/>
+								</Node>
+							</Node>
+							<Node score="-0.022135457545518877">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="198.5"/>
+							</Node>
+							<Node score="-0.2066626325959251">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.5"/>
+							</Node>
+							<Node score="-0.2927086183156532">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.09538137290094581">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71 72 73 74 75 76</Array>
+							</SimpleSetPredicate>
+							<Node score="0.3283991728391913">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2202.0"/>
+							</Node>
+							<Node score="0.07914359680461613">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="119.5"/>
+							</Node>
+						</Node>
+						<Node score="0.27844661059054104">
+							<SimplePredicate field="weight" operator="greaterThan" value="2506.0"/>
+						</Node>
+						<Node score="1.0726987590789796">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="66.5"/>
+						</Node>
+						<Node score="0.8266620225906373">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2150.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="5">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="-0.0713037985842675">
+						<True/>
+						<Node score="-0.19046138288645909">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.5821286612086827">
+								<SimplePredicate field="weight" operator="greaterThan" value="3725.0"/>
+								<Node score="-0.6963970200220744">
+									<SimplePredicate field="weight" operator="greaterThan" value="4363.0"/>
+								</Node>
+								<Node score="-0.4831973161016192">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3955.0"/>
+								</Node>
+							</Node>
+							<Node score="-0.05713610513245359">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3015.0"/>
+							</Node>
+							<Node score="-0.4775646805763245">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="121.0"/>
+							</Node>
+							<Node score="-0.32602553841742604">
+								<SimplePredicate field="displacement" operator="greaterThan" value="241.0"/>
+							</Node>
+						</Node>
+						<Node score="0.7181494622394957">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">78 79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.42439498698169537">
+								<SimplePredicate field="weight" operator="greaterThan" value="2370.0"/>
+								<Node score="0.18907917201519014">
+									<SimplePredicate field="weight" operator="greaterThan" value="2665.0"/>
+								</Node>
+							</Node>
+							<Node score="0.9925158619880676">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
+							</Node>
+						</Node>
+						<Node score="0.2600289688162182">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2202.0"/>
+							<Node score="0.43407003710215747">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="0.07302508020530576">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="119.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="6">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="-0.023756876539799476">
+						<True/>
+						<Node score="-0.532244634628296">
+							<SimplePredicate field="displacement" operator="greaterThan" value="190.5"/>
+							<Node score="-0.2382614012807608">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+								<Node score="-0.14547236752252848">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3085.0"/>
+								</Node>
+								<Node score="-0.31387573242187505">
+									<SimplePredicate field="weight" operator="greaterThan" value="3425.0"/>
+								</Node>
+							</Node>
+							<Node score="-0.5570895504951477">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="156.5"/>
+								<Node score="-0.659285843372345">
+									<SimplePredicate field="displacement" operator="lessOrEqual" value="386.5"/>
+								</Node>
+							</Node>
+							<Node score="-0.39982966730992">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3955.0"/>
+							</Node>
+						</Node>
+						<Node score="0.8922203103701274">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.28592473179101946">
+								<SimplePredicate field="weight" operator="greaterThan" value="2370.0"/>
+								<Node score="0.4255357770692735">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2665.0"/>
+								</Node>
+							</Node>
+							<Node score="0.6835184584493224">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="67.5"/>
+							</Node>
+						</Node>
+						<Node score="0.4644449701479503">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2075.0"/>
+						</Node>
+						<Node score="0.13618123947809904">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2300.0"/>
+						</Node>
+						<Node score="-0.2300158583869537">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="96.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="7">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="0.0010856781899929047">
+						<True/>
+						<Node score="-0.1718222920894623">
+							<SimplePredicate field="displacement" operator="greaterThan" value="153.0"/>
+							<Node score="-0.4741168308258057">
+								<SimplePredicate field="weight" operator="greaterThan" value="3725.0"/>
+								<Node score="-0.5687278262774149">
+									<SimplePredicate field="weight" operator="greaterThan" value="4363.0"/>
+								</Node>
+								<Node score="-0.39253247515721756">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="143.5"/>
+								</Node>
+							</Node>
+							<Node score="-0.03218317846457163">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3015.0"/>
+							</Node>
+							<Node score="-0.3812132191590287">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="115.5"/>
+							</Node>
+							<Node score="-0.2623305875187119">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3336.0"/>
+							</Node>
+						</Node>
+						<Node score="0.6047381091117859">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">78 79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.3484701366528221">
+								<SimplePredicate field="weight" operator="greaterThan" value="2370.0"/>
+								<Node score="0.19084727361798287">
+									<SimplePredicate field="weight" operator="greaterThan" value="2670.0"/>
+								</Node>
+							</Node>
+							<Node score="0.8428502936254848">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="66.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.14164942469861772">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">72 73</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.31758670057799365">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2190.0"/>
+						</Node>
+						<Node score="0.13735651195049287">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2464.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="8">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="0.5503522103031476">
+						<True/>
+						<Node score="-0.12900270146542583">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.4853407604353769">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.32407405006474466">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3570.0"/>
+								</Node>
+								<Node score="-0.5800018227618674">
+									<SimplePredicate field="weight" operator="greaterThan" value="4354.0"/>
+								</Node>
+							</Node>
+							<Node score="0.10584533086844855">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3015.0"/>
+							</Node>
+							<Node score="-0.3187753404889788">
+								<SimplePredicate field="weight" operator="greaterThan" value="3725.0"/>
+								<Node score="-0.346162940710783">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="4077.0"/>
+								</Node>
+							</Node>
+							<Node score="-0.2116282433271408">
+								<SimplePredicate field="displacement" operator="greaterThan" value="241.0"/>
+							</Node>
+						</Node>
+						<Node score="0.11464449952666958">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71 72 73 74 75 76</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.02240534949870337">
+								<SimplePredicate field="displacement" operator="greaterThan" value="107.5"/>
+								<Node score="-0.0669562554359436">
+									<SimplePredicate field="weight" operator="greaterThan" value="2506.0"/>
+								</Node>
+							</Node>
+							<Node score="0.2699351797501246">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="0.17859431426776085">
+							<SimplePredicate field="weight" operator="greaterThan" value="2506.0"/>
+						</Node>
+						<Node score="0.7240158721323936">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.35347106467932465">
+							<SimplePredicate field="weight" operator="greaterThan" value="2074.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="9">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.008167833976802373">
+						<True/>
+						<Node score="0.010422716885805131">
+							<SimplePredicate field="displacement" operator="greaterThan" value="190.5"/>
+							<Node score="-0.43535641393353863">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.2817534326265256">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3520.0"/>
+								</Node>
+								<Node score="-0.5298443272000267">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="12.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.34001393956797465">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">74 75</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.2721334028129394">
+								<SimplePredicate field="weight" operator="greaterThan" value="3725.0"/>
+							</Node>
+							<Node score="-0.11566001057624818">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="231.5"/>
+							</Node>
+						</Node>
+						<Node score="0.4537744206615857">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.21317691967851715">
+								<SimplePredicate field="displacement" operator="greaterThan" value="134.5"/>
+							</Node>
+							<Node score="0.6584696283707252">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
+							</Node>
+						</Node>
+						<Node score="0.34142659712168905">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+						</Node>
+						<Node score="-0.21731112169101838">
+							<SimplePredicate field="weight" operator="greaterThan" value="2720.0"/>
+						</Node>
+						<Node score="0.10486534729134292">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2265.0"/>
+						</Node>
+						<Node score="-0.04339057482779027">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2464.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="10">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.3157100659150344">
+						<True/>
+						<Node score="-0.2363503383100033">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.38922156946999686">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.26628235608082396">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3570.0"/>
+								</Node>
+								<Node score="-0.47476864068404495">
+									<SimplePredicate field="weight" operator="greaterThan" value="4354.0"/>
+								</Node>
+							</Node>
+							<Node score="0.09182789999814261">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3015.0"/>
+							</Node>
+							<Node score="-0.30924161729904326">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">74 75</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.05511131526962403">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="115.5"/>
+							</Node>
+						</Node>
+						<Node score="0.11371364113652992">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71 72 73 74 75 76</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.10422514836490154">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.2194374702870846">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2074.0"/>
+							</Node>
+							<Node score="0.048233256340026856">
+								<SimplePredicate field="weight" operator="greaterThan" value="2375.0"/>
+							</Node>
+						</Node>
+						<Node score="0.13015807138548957">
+							<SimplePredicate field="displacement" operator="greaterThan" value="120.5"/>
+						</Node>
+						<Node score="0.5899774927956363">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+						</Node>
+						<Node score="0.47159192562103275">
+							<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.350000000000001"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="11">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.019496647747499603">
+						<True/>
+						<Node score="-0.21510177493095398">
+							<SimplePredicate field="displacement" operator="greaterThan" value="198.5"/>
+							<Node score="-0.3505464752515157">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.2568779027980307">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3570.0"/>
+								</Node>
+								<Node score="-0.4342714355105446">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="12.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.28499514085275157">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">74 75</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="7.500659960966845E-4">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3432.0"/>
+							</Node>
+							<Node score="-0.15547145783901217">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3880.0"/>
+							</Node>
+						</Node>
+						<Node score="0.36438588251670206">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.18083982618991287">
+								<SimplePredicate field="displacement" operator="greaterThan" value="134.5"/>
+							</Node>
+							<Node score="0.5714229375123978">
+								<SimplePredicate field="model_year" operator="equal" value="80"/>
+							</Node>
+							<Node score="0.39735412240028384">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.5"/>
+							</Node>
+						</Node>
+						<Node score="0.27836187730232875">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+						</Node>
+						<Node score="-0.2047653443366289">
+							<SimplePredicate field="weight" operator="greaterThan" value="2755.0"/>
+						</Node>
+						<Node score="-0.06094866478815675">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.65"/>
+						</Node>
+						<Node score="0.13765577894669992">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="12">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="weight"/>
+					</MiningSchema>
+					<Node score="0.3625657824178537">
+						<True/>
+						<Node score="-0.16099553216587414">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.31092022451861157">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.21434174201318196">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3520.0"/>
+								</Node>
+								<Node score="-0.3889609305754952">
+									<SimplePredicate field="weight" operator="greaterThan" value="4354.0"/>
+								</Node>
+							</Node>
+							<Node score="0.07456253673881293">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3039.0"/>
+							</Node>
+							<Node score="-0.2569696840312746">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">74 76</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.07984790342950053">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">78 79</Array>
+								</SimpleSetPredicate>
+							</Node>
+						</Node>
+						<Node score="0.14387723259829185">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71 72 73 74 75 76</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.09422621339559556">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.043618615219990414">
+								<SimplePredicate field="displacement" operator="greaterThan" value="110.5"/>
+							</Node>
+						</Node>
+						<Node score="0.10433206244518883">
+							<SimplePredicate field="weight" operator="greaterThan" value="2506.0"/>
+						</Node>
+						<Node score="0.5070633455630271">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.2325245010107756">
+							<SimplePredicate field="weight" operator="greaterThan" value="2074.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="13">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.13604717711896228">
+						<True/>
+						<Node score="0.18058849453098247">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2755.0"/>
+							<Node score="0.32135563190494265">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">78 79 80 81 82</Array>
+								</SimpleSetPredicate>
+								<Node score="0.15878929460749908">
+									<SimplePredicate field="weight" operator="greaterThan" value="2370.0"/>
+								</Node>
+								<Node score="0.49766071763905617">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="66.5"/>
+								</Node>
+							</Node>
+							<Node score="-0.09189686384797097">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.038857781893706755">
+								<SimplePredicate field="weight" operator="greaterThan" value="2264.0"/>
+							</Node>
+							<Node score="0.111303835734725">
+								<SimplePredicate field="weight" operator="greaterThan" value="2075.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.277577117662276">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 72 73 74</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.3564551678570834">
+								<SimplePredicate field="weight" operator="greaterThan" value="4354.0"/>
+							</Node>
+							<Node score="-0.20736172880445208">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3520.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.08729273832979656">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.75"/>
+							<Node score="0.09780900570608321">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3250.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.24102434202514847">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">71 76</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.06514610852270077">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="231.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="14">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.10077703297138214">
+						<True/>
+						<Node score="-0.19009884390980006">
+							<SimplePredicate field="displacement" operator="greaterThan" value="198.5"/>
+							<Node score="-0.25368047201633454">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 72 73 74</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.32080964716998017">
+									<SimplePredicate field="weight" operator="greaterThan" value="4354.0"/>
+								</Node>
+								<Node score="-0.2176222163675861">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.20633667518850418">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">71 75</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.02915169251236049">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="16.75"/>
+							</Node>
+							<Node score="-0.057438643053174025">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3725.0"/>
+							</Node>
+						</Node>
+						<Node score="0.4331644017249346">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.018725371547043325">
+								<SimplePredicate field="origin" operator="equal" value="1"/>
+								<Node score="0.2717814437299967">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2600.0"/>
+								</Node>
+							</Node>
+							<Node score="0.23593710614811805">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">79 81</Array>
+								</SimpleSetPredicate>
+							</Node>
+						</Node>
+						<Node score="0.21049309712834657">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+						</Node>
+						<Node score="-0.14565126024759734">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="96.5"/>
+						</Node>
+						<Node score="-0.06942722137001428">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.95"/>
+						</Node>
+						<Node score="0.007442058394663036">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="89.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="15">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.13804062876631232">
+						<True/>
+						<Node score="0.09462328874055417">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2755.0"/>
+							<Node score="0.261316879979662">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">78 79 80 81 82</Array>
+								</SimpleSetPredicate>
+								<Node score="0.12653990414212732">
+									<SimplePredicate field="weight" operator="greaterThan" value="2370.0"/>
+								</Node>
+								<Node score="0.42818700335919857">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="16.85"/>
+								</Node>
+							</Node>
+							<Node score="-0.08216456800699234">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.16474236105568707">
+								<SimplePredicate field="origin" operator="equal" value="3"/>
+							</Node>
+							<Node score="-0.003611778393387795">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="75.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.2237147360626194">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 72 73 76</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.13812649038530164">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3651.0"/>
+							</Node>
+							<Node score="-0.3053850144720995">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="12.850000000000001"/>
+							</Node>
+						</Node>
+						<Node score="-0.18721935280388402">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">74 75</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.09737960928016239">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.95"/>
+						</Node>
+						<Node score="-0.04661796727776528">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3380.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="16">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.03143072152137757">
+						<True/>
+						<Node score="-0.08965551485730844">
+							<SimplePredicate field="weight" operator="greaterThan" value="3015.0"/>
+							<Node score="-0.27354686149844415">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 72 73 76</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.1282532355794683">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3651.0"/>
+								</Node>
+								<Node score="-0.19986585086354844">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.16934807300246482">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">71 75</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.021620056182146075">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="17.05"/>
+							</Node>
+							<Node score="-0.13542027849704028">
+								<SimplePredicate field="weight" operator="greaterThan" value="3755.0"/>
+							</Node>
+						</Node>
+						<Node score="0.3821547569440944">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.05748124158252841">
+								<SimplePredicate field="origin" operator="equal" value="1"/>
+								<Node score="0.2237022265791893">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2600.0"/>
+								</Node>
+							</Node>
+							<Node score="0.19111594621092082">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+							</Node>
+						</Node>
+						<Node score="0.1795918404204505">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="83.5"/>
+							<Node score="0.055225474014878276">
+								<SimplePredicate field="weight" operator="greaterThan" value="2075.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.1676887109875679">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 5 6 8</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.05538074991976222">
+							<SimplePredicate field="displacement" operator="greaterThan" value="120.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="17">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.13766852074905353">
+						<True/>
+						<Node score="-0.12681710874040922">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="96.5"/>
+							<Node score="-0.12495061431242072">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 73</Array>
+								</SimpleSetPredicate>
+								<Node score="-0.22849845645182276">
+									<SimplePredicate field="horsepower" operator="greaterThan" value="156.5"/>
+								</Node>
+								<Node score="-0.18380516655743123">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="13.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.16313553822261317">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">74 76</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.018636578649444426">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2945.0"/>
+							</Node>
+							<Node score="-0.005642075730221612">
+								<SimplePredicate field="displacement" operator="greaterThan" value="303.0"/>
+							</Node>
+						</Node>
+						<Node score="0.055912747166843885">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">77 78 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.3458705317229033">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
+							</Node>
+							<Node score="0.19571894403133128">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2506.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.11093676397877356">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="18.05"/>
+						</Node>
+						<Node score="-0.02334299161183563">
+							<SimplePredicate field="weight" operator="greaterThan" value="2575.0"/>
+						</Node>
+						<Node score="0.059269034149854086">
+							<SimplePredicate field="origin" operator="equal" value="2"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="18">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.13047865366873643">
+						<True/>
+						<Node score="-0.13930066178242367">
+							<SimplePredicate field="weight" operator="greaterThan" value="3015.0"/>
+							<Node score="-0.0611358006298542">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+								<Node score="-0.10295848737436314">
+									<SimplePredicate field="weight" operator="greaterThan" value="3425.0"/>
+								</Node>
+								<Node score="-0.0243552016466856">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.55"/>
+								</Node>
+							</Node>
+							<Node score="-0.22621967707139753">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="13.75"/>
+							</Node>
+							<Node score="-0.0940168319699856">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="329.0"/>
+							</Node>
+							<Node score="-0.1859466686844826">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="355.5"/>
+							</Node>
+						</Node>
+						<Node score="0.3066371574997902">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.1122900387094844">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="85.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.037531582965995326">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="83.5"/>
+							<Node score="-0.12950263741984966">
+								<SimplePredicate field="weight" operator="greaterThan" value="2755.0"/>
+							</Node>
+							<Node score="0.05672696244258148">
+								<SimplePredicate field="weight" operator="greaterThan" value="2515.0"/>
+							</Node>
+						</Node>
+						<Node score="0.011898588389158249">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="18.65"/>
+						</Node>
+						<Node score="0.059447203123051184">
+							<SimplePredicate field="origin" operator="equal" value="2"/>
+						</Node>
+						<Node score="0.24200764567675917">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2075.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="19">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.1167715441564034">
+						<True/>
+						<Node score="-0.01724999507534362">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.2939670458887563">
+								<SimpleSetPredicate field="origin" booleanOperator="isIn">
+									<Array type="int">2 3</Array>
+								</SimpleSetPredicate>
+								<Node score="0.12063689216971399">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+								</Node>
+							</Node>
+							<Node score="0.1644558921083808">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2600.0"/>
+							</Node>
+							<Node score="0.09000406183302403">
+								<SimplePredicate field="weight" operator="greaterThan" value="2990.0"/>
+							</Node>
+						</Node>
+						<Node score="0.06708674313834845">
+							<SimplePredicate field="cylinders" operator="equal" value="4"/>
+							<Node score="-0.013524870960307973">
+								<SimplePredicate field="displacement" operator="greaterThan" value="111.5"/>
+								<Node score="-0.07846673632209952">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="15.55"/>
+								</Node>
+							</Node>
+							<Node score="0.15878804985966002">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.19349427114833484">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="177.5"/>
+						</Node>
+						<Node score="-0.07516466176678097">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 78</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.0935292897205199">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
+						</Node>
+						<Node score="-0.20561220855452123">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="14.6"/>
+						</Node>
+						<Node score="-0.16627620786118014">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4129.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="20">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.12443684393014663">
+						<True/>
+						<Node score="-0.01552499559974032">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.2645703371275555">
+								<SimpleSetPredicate field="origin" booleanOperator="isIn">
+									<Array type="int">2 3</Array>
+								</SimpleSetPredicate>
+								<Node score="0.1085732039809227">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2100.0"/>
+								</Node>
+							</Node>
+							<Node score="0.1480103037506342">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2600.0"/>
+							</Node>
+							<Node score="0.08100365344434977">
+								<SimplePredicate field="weight" operator="greaterThan" value="2990.0"/>
+							</Node>
+						</Node>
+						<Node score="0.060378067491528326">
+							<SimplePredicate field="cylinders" operator="equal" value="4"/>
+							<Node score="-0.012172385757522924">
+								<SimplePredicate field="displacement" operator="greaterThan" value="111.5"/>
+								<Node score="-0.07062006436965683">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="15.55"/>
+								</Node>
+							</Node>
+							<Node score="0.14290924157415116">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.11913010647986085">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">76 77 78</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.04716452435590327">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="109.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.1845851502691706">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="172.5"/>
+						</Node>
+						<Node score="-0.08470258178810279">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.16122175045311452">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="106.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="21">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.10303105909377337">
+						<True/>
+						<Node score="-0.013972495602709906">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.12695572740631178">
+								<SimpleSetPredicate field="origin" booleanOperator="isIn">
+									<Array type="int">2 3</Array>
+								</SimpleSetPredicate>
+								<Node score="0.27378445469907353">
+									<SimplePredicate field="model_year" operator="equal" value="80"/>
+								</Node>
+							</Node>
+							<Node score="0.13320927096530796">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2600.0"/>
+							</Node>
+							<Node score="0.07290328919887544">
+								<SimplePredicate field="weight" operator="greaterThan" value="2990.0"/>
+							</Node>
+						</Node>
+						<Node score="0.054340261297348216">
+							<SimplePredicate field="cylinders" operator="equal" value="4"/>
+							<Node score="-0.010955146357550153">
+								<SimplePredicate field="displacement" operator="greaterThan" value="111.5"/>
+								<Node score="-0.0635580562055111">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="15.55"/>
+								</Node>
+							</Node>
+							<Node score="0.1286183179489204">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.07539420575148574">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="231.5"/>
+						</Node>
+						<Node score="-0.16390624168432422">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="14.6"/>
+						</Node>
+						<Node score="-0.05315704426417748">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.5"/>
+						</Node>
+						<Node score="-0.14317809848913127">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="12.35"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="22">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="0.0010710711167617277">
+						<True/>
+						<Node score="-0.08523507010605601">
+							<SimplePredicate field="weight" operator="greaterThan" value="3015.0"/>
+							<Node score="-0.08122095233201981">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+								<Node score="-0.007570913747291673">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.299999999999997"/>
+								</Node>
+								<Node score="-0.03231657974421978">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="18.25"/>
+								</Node>
+							</Node>
+							<Node score="-0.17270600232295694">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="13.75"/>
+							</Node>
+							<Node score="-0.053783227603595996">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="329.0"/>
+							</Node>
+							<Node score="-0.13283650847151876">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="355.5"/>
+							</Node>
+						</Node>
+						<Node score="0.005597974659982496">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 71 72 73 75</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.0755817563040182">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+						</Node>
+						<Node score="0.20520391447409506">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="66.5"/>
+						</Node>
+						<Node score="0.07667989300178557">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">74 77 78 81</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.04757879972457886">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="83.5"/>
+							</Node>
+						</Node>
+						<Node score="0.2219025608950428">
+							<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.149999999999999"/>
+						</Node>
+						<Node score="0.10039248039945961">
+							<SimplePredicate field="model_year" operator="equal" value="82"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="23">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.14520798979157754">
+						<True/>
+						<Node score="-0.027873443683673595">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.21975051045417784">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="18.65"/>
+							</Node>
+							<Node score="0.04246368195861578">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.149999999999999"/>
+								<Node score="0.23068485990166665">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.5"/>
+								</Node>
+							</Node>
+							<Node score="0.09037863285839559">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="16.65"/>
+							</Node>
+						</Node>
+						<Node score="0.018032256247741834">
+							<SimplePredicate field="cylinders" operator="equal" value="4"/>
+							<Node score="-0.00866949477765177">
+								<SimplePredicate field="displacement" operator="greaterThan" value="111.5"/>
+								<Node score="-0.05436391960194503">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="15.55"/>
+								</Node>
+							</Node>
+							<Node score="0.11463962403627544">
+								<SimplePredicate field="origin" operator="equal" value="3"/>
+							</Node>
+							<Node score="0.07118188627064229">
+								<SimplePredicate field="weight" operator="greaterThan" value="2108.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.08931470686802641">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">76 77 78</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.02785081122070551">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="109.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.14439897962535422">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="172.5"/>
+						</Node>
+						<Node score="-0.05958534164921098">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 72</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.07824224783107639">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
+						</Node>
+						<Node score="-0.08213821668177844">
+							<SimplePredicate field="weight" operator="greaterThan" value="4042.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="24">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.09739509006806961">
+						<True/>
+						<Node score="0.06946524478495121">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.20963741129636768">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
+							</Node>
+							<Node score="0.010155480690300464">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="112.5"/>
+							</Node>
+							<Node score="0.12360180154442789">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="145.5"/>
+							</Node>
+						</Node>
+						<Node score="0.06950679032071945">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2755.0"/>
+							<Node score="-0.06795987775921822">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.11213741934409849">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">78 79</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="0.08683083317106745">
+								<SimplePredicate field="origin" operator="equal" value="3"/>
+							</Node>
+							<Node score="-0.06376357570290565">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="75.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.13070562412233458">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="17.75"/>
+						</Node>
+						<Node score="-0.05175771925132722">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">75 76 77 78 79</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.0843839878482478">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3211.0"/>
+							</Node>
+							<Node score="0.025162976607680323">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.05584424177184702">
+							<SimplePredicate field="cylinders" operator="equal" value="6"/>
+						</Node>
+						<Node score="-0.14363862505881117">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.1"/>
+						</Node>
+						<Node score="-0.06695290468633175">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="166.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="25">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.03701926813948722">
+						<True/>
+						<Node score="0.10314833808828283">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.030990450280277356">
+								<SimplePredicate field="origin" operator="equal" value="1"/>
+							</Node>
+							<Node score="0.22061024971306323">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
+							</Node>
+						</Node>
+						<Node score="0.06200393348932266">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2755.0"/>
+							<Node score="-0.061163891382515434">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.011797334365546704">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="93.5"/>
+							</Node>
+							<Node score="0.12568301102146506">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">77 78 79</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.01270236510783434">
+								<SimplePredicate field="origin" operator="equal" value="2"/>
+							</Node>
+						</Node>
+						<Node score="-0.11763506162425746">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="17.75"/>
+						</Node>
+						<Node score="-0.0098986296231548">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="111.0"/>
+							<Node score="-0.050046278983354564">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3039.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.014502225613687187">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">78 79</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.14267667622669886">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.55"/>
+						</Node>
+						<Node score="-0.10446188203666523">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4055.0"/>
+						</Node>
+						<Node score="-0.07413016676902771">
+							<SimplePredicate field="weight" operator="greaterThan" value="4382.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="26">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.04813077551397411">
+						<True/>
+						<Node score="-0.04192901172771536">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.17714539352804423">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="18.65"/>
+							</Node>
+							<Node score="0.02974874231498689">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.149999999999999"/>
+								<Node score="0.18573143856134267">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.5"/>
+								</Node>
+							</Node>
+							<Node score="0.06779976445436478">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="16.65"/>
+							</Node>
+						</Node>
+						<Node score="0.08130722095568976">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2288.0"/>
+							<Node score="0.01221679504428591">
+								<SimplePredicate field="weight" operator="greaterThan" value="2100.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.13951937543849152">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="17.75"/>
+						</Node>
+						<Node score="-0.003040988519787789">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="96.5"/>
+							<Node score="0.048961063101887706">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.023099539323399466">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">75 78</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.04229096911537151">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="107.5"/>
+						</Node>
+						<Node score="-0.12069450904216086">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.1"/>
+						</Node>
+						<Node score="-0.08264550665127379">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4055.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="27">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.0348733372365435">
+						<True/>
+						<Node score="0.16073636612721853">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.01869597854939374">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="85.5"/>
+							</Node>
+						</Node>
+						<Node score="0.060038582265377054">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2702.0"/>
+							<Node score="-0.06819986653598872">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="18.65"/>
+							</Node>
+							<Node score="0.09263330901158043">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="70.5"/>
+							</Node>
+							<Node score="-0.02133112769573927">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="97.75"/>
+							</Node>
+							<Node score="0.09271709354860443">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="113.5"/>
+							</Node>
+							<Node score="-0.038374749074379606">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2515.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.008047858191033205">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="106.0"/>
+							<Node score="0.018518023654108956">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="198.5"/>
+							</Node>
+							<Node score="-0.07919348202969717">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3278.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.015740515145918597">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">78 79</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.10790093006456601">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.55"/>
+						</Node>
+						<Node score="-0.03321060580015183">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 72</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.11964377835392953">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4154.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="28">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.04914706588941486">
+						<True/>
+						<Node score="0.14466272920370102">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.016826381737535652">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="85.5"/>
+							</Node>
+						</Node>
+						<Node score="0.10112992724403741">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2702.0"/>
+							<Node score="-0.06137987876480277">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="18.65"/>
+							</Node>
+							<Node score="0.09997078584168445">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">76 79</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.010732555985450747">
+								<SimplePredicate field="weight" operator="greaterThan" value="2288.0"/>
+								<Node score="-0.03647767191752792">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="93.5"/>
+								</Node>
+							</Node>
+							<Node score="0.01380617900027169">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.55"/>
+							</Node>
+						</Node>
+						<Node score="0.016645251442484247">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="106.0"/>
+							<Node score="-0.058662384683671215">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="88.5"/>
+							</Node>
+							<Node score="-0.024447585163371907">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3211.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.11400447422293601">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 73 76</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.049394373476505285">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.149999999999999"/>
+							</Node>
+						</Node>
+						<Node score="-0.08741589948534967">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 4 5 6</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="0.019117310004574912">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4080.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="29">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.05687225453795926">
+						<True/>
+						<Node score="-0.022988613418170385">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.1525455787596293">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="17.85"/>
+							</Node>
+							<Node score="0.10954141832888127">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.149999999999999"/>
+							</Node>
+						</Node>
+						<Node score="0.06156681772853648">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2755.0"/>
+							<Node score="-0.0527333756685257">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 73</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.011176517009735107">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="93.5"/>
+							</Node>
+							<Node score="0.11555301807820798">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">77 78</Array>
+								</SimpleSetPredicate>
+							</Node>
+							<Node score="-0.02360545141249895">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2108.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.0952957271039486">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="190.5"/>
+						</Node>
+						<Node score="-0.03260524837921063">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">76 78 79</Array>
+							</SimpleSetPredicate>
+							<Node score="0.023098366124474485">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3570.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.09921162234885353">
+							<SimplePredicate field="horsepower" operator="greaterThan" value="177.5"/>
+						</Node>
+						<Node score="-0.08546853799372911">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.05"/>
+						</Node>
+						<Node score="0.0054721712507307535">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 75</Array>
+							</SimpleSetPredicate>
+						</Node>
+						<Node score="-0.0337613344902084">
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="306.0"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="30">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="cylinders"/>
+						<MiningField name="model_year"/>
+						<MiningField name="origin"/>
+						<MiningField name="displacement"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.044493198183339994">
+						<True/>
+						<Node score="0.1412711267625647">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="61.5"/>
+						</Node>
+						<Node score="-0.022975779533386233">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">79 80 81 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.021370792165398597">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.149999999999999"/>
+								<Node score="0.14062183432281017">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.5"/>
+								</Node>
+							</Node>
+							<Node score="0.10580105104524157">
+								<SimplePredicate field="weight" operator="greaterThan" value="2890.0"/>
+							</Node>
+							<Node score="-0.07294778004288674">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.45"/>
+							</Node>
+						</Node>
+						<Node score="0.06443116640852344">
+							<SimplePredicate field="cylinders" operator="equal" value="4"/>
+							<Node score="-0.002500870651923693">
+								<SimplePredicate field="displacement" operator="greaterThan" value="111.5"/>
+								<Node score="-0.03878605936964353">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2515.0"/>
+								</Node>
+							</Node>
+							<Node score="-3.5121144638175056E-4">
+								<SimplePredicate field="origin" operator="equal" value="2"/>
+							</Node>
+						</Node>
+						<Node score="-0.07614934921264649">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="16.95"/>
+						</Node>
+						<Node score="-0.07658975879351299">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3169.0"/>
+						</Node>
+						<Node score="0.013206951979261179">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3570.0"/>
+						</Node>
+						<Node score="-0.07857288747009906">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.75"/>
+						</Node>
+						<Node score="-0.017515492368312107">
+							<SimplePredicate field="displacement" operator="greaterThan" value="386.5"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="31">
+				<True/>
+				<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+					<MiningSchema>
+						<MiningField name="model_year"/>
+						<MiningField name="horsepower"/>
+						<MiningField name="weight"/>
+						<MiningField name="acceleration"/>
+					</MiningSchema>
+					<Node score="-0.006150108231947973">
+						<True/>
+						<Node score="0.12129888907074929">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">80 82</Array>
+							</SimpleSetPredicate>
+							<Node score="0.004175081188705835">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="85.5"/>
+							</Node>
+						</Node>
+						<Node score="0.09601932264864445">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="1937.0"/>
+						</Node>
+						<Node score="-0.06830629625398181">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">71 73</Array>
+							</SimpleSetPredicate>
+							<Node score="-0.0915739730000496">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2634.0"/>
+							</Node>
+							<Node score="-0.026657044179737566">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="13.1"/>
+							</Node>
+						</Node>
+						<Node score="-0.01325521349650005">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2702.0"/>
+							<Node score="-0.05306181797514791">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.5"/>
+							</Node>
+							<Node score="0.081143678329885">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2220.0"/>
+							</Node>
+							<Node score="0.06760229338770328">
+								<SimplePredicate field="weight" operator="greaterThan" value="2515.0"/>
+							</Node>
+						</Node>
+						<Node score="-0.065426029920578">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2990.0"/>
+						</Node>
+						<Node score="-0.022052706703543663">
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="115.5"/>
+							<Node score="0.041823959410456676">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="102.5"/>
+							</Node>
+						</Node>
+						<Node score="-0.07140196821651566">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.3"/>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+		</Segmentation>
+		<ModelVerification recordCount="3">
+			<VerificationFields>
+				<VerificationField field="cylinders" column="data:cylinders"/>
+				<VerificationField field="displacement" column="data:displacement"/>
+				<VerificationField field="horsepower" column="data:horsepower"/>
+				<VerificationField field="weight" column="data:weight"/>
+				<VerificationField field="acceleration" column="data:acceleration"/>
+				<VerificationField field="model_year" column="data:model_year"/>
+				<VerificationField field="origin" column="data:origin"/>
+				<VerificationField field="mpg" column="data:mpg" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+			</VerificationFields>
+			<InlineTable>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>258.0</data:displacement>
+					<data:horsepower>110.0</data:horsepower>
+					<data:weight>2962.0</data:weight>
+					<data:acceleration>13.5</data:acceleration>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:mpg>18.954874495459674</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>198.0</data:displacement>
+					<data:horsepower>95.0</data:horsepower>
+					<data:weight>2904.0</data:weight>
+					<data:acceleration>16.0</data:acceleration>
+					<data:model_year>73.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:mpg>19.95945183477222</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>8.0</data:cylinders>
+					<data:displacement>350.0</data:displacement>
+					<data:horsepower>165.0</data:horsepower>
+					<data:weight>4209.0</data:weight>
+					<data:acceleration>12.0</data:acceleration>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:mpg>14.543506738956177</data:mpg>
+				</row>
+			</InlineTable>
+		</ModelVerification>
+	</MiningModel>
+</PMML>

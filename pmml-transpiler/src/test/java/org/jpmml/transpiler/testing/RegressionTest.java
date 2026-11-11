@@ -44,6 +44,11 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateHistGradientBoostingAuto() throws Exception {
+		evaluate(HIST_GRADIENT_BOOSTING, AUTO);
+	}
+
+	@Test
 	public void evaluateIsotonicRegressionAuto() throws Exception {
 		evaluate("IsotonicRegression", AUTO);
 	}
