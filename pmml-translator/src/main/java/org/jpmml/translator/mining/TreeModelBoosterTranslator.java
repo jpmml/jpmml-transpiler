@@ -102,10 +102,7 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 			True _true = segment.requirePredicate(True.class);
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
-			if(treeModel.getMathContext() != mathContext){
-				throw new UnsupportedAttributeException(treeModel, treeModel.getMathContext());
-			}
-
+			checkMathContext(treeModel, mathContext);
 			checkMiningSchema(treeModel);
 			checkTargets(treeModel);
 			checkOutput(treeModel);

@@ -19,7 +19,6 @@
 package org.jpmml.translator.mining;
 
 import java.util.List;
-import java.util.Objects;
 
 import com.google.common.collect.Iterables;
 import com.sun.codemodel.JExpression;
@@ -98,11 +97,7 @@ public class ModelChainTranslator extends MiningModelTranslator {
 					throw new UnsupportedAttributeException(model, modelMiningFunction);
 			}
 
-			MathContext modelMathContext = model.getMathContext();
-			if(!Objects.equals(mathContext, modelMathContext)){
-				throw new UnsupportedAttributeException(model, modelMathContext);
-			}
-
+			checkMathContext(model, mathContext);
 			checkMiningSchema(model);
 
 			Output modelOutput = model.getOutput();
@@ -151,11 +146,7 @@ public class ModelChainTranslator extends MiningModelTranslator {
 					throw new UnsupportedAttributeException(regressionModel, modelMiningFunction);
 			}
 
-			MathContext modelMathContext = regressionModel.getMathContext();
-			if(!Objects.equals(mathContext, modelMathContext)){
-				throw new UnsupportedAttributeException(regressionModel, modelMathContext);
-			}
-
+			checkMathContext(regressionModel, mathContext);
 			checkMiningSchema(regressionModel);
 			checkLocalTransformations(regressionModel);
 			checkTargets(regressionModel);

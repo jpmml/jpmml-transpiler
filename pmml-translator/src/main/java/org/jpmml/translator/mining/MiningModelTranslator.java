@@ -19,9 +19,11 @@
 package org.jpmml.translator.mining;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.dmg.pmml.EmbeddedModel;
 import org.dmg.pmml.LocalTransformations;
+import org.dmg.pmml.MathContext;
 import org.dmg.pmml.MiningField;
 import org.dmg.pmml.MiningSchema;
 import org.dmg.pmml.Model;
@@ -33,6 +35,7 @@ import org.dmg.pmml.mining.MiningModel;
 import org.dmg.pmml.mining.Segment;
 import org.dmg.pmml.mining.Segmentation;
 import org.jpmml.evaluator.InputFieldUtil;
+import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.model.UnsupportedElementListException;
 import org.jpmml.translator.ModelTranslator;
@@ -80,6 +83,15 @@ public class MiningModelTranslator extends ModelTranslator<MiningModel> {
 		}
 
 		return null;
+	}
+
+	static
+	public void checkMathContext(Model model, MathContext parentMathContext){
+		MathContext mathContext = model.getMathContext();
+
+		if(!Objects.equals(parentMathContext, mathContext)){
+			throw new UnsupportedAttributeException(model, mathContext);
+		}
 	}
 
 	static
