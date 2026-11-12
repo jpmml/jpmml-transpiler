@@ -117,6 +117,8 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
 		}
 
+		checkSoleTargetField(treeModel);
+
 		Node root = treeModel.requireNode();
 
 		@SuppressWarnings("unused")

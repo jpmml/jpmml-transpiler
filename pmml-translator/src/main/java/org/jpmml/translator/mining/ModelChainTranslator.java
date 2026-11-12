@@ -69,6 +69,8 @@ public class ModelChainTranslator extends MiningModelTranslator {
 				throw new UnsupportedAttributeException(miningModel, miningFunction);
 		}
 
+		checkSoleTargetField(miningModel);
+
 		MathContext mathContext = miningModel.getMathContext();
 
 		Segmentation segmentation = miningModel.requireSegmentation();

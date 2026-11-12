@@ -95,6 +95,8 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 				throw new UnsupportedAttributeException(regressionModel, miningFunction);
 		}
 
+		checkSoleTargetField(regressionModel);
+
 		List<RegressionTable> regressionTables = regressionModel.requireRegressionTables();
 		for(RegressionTable regressionTable : regressionTables){
 

@@ -50,6 +50,7 @@ import org.dmg.pmml.DerivedField;
 import org.dmg.pmml.Expression;
 import org.dmg.pmml.Field;
 import org.dmg.pmml.MathContext;
+import org.dmg.pmml.MiningField;
 import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.MiningSchema;
 import org.dmg.pmml.Model;
@@ -70,6 +71,7 @@ import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.IndexableUtil;
 import org.jpmml.model.PMMLException;
 import org.jpmml.model.UnsupportedAttributeException;
+import org.jpmml.model.UnsupportedElementListException;
 import org.jpmml.model.visitors.ActiveFieldFinder;
 import org.jpmml.model.visitors.FieldResolver;
 
@@ -340,6 +342,34 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			dataFieldsField.set(this, ImmutableMap.copyOf(IndexableUtil.buildMap(dataDictionary.getDataFields())));
 		} catch(ReflectiveOperationException roe){
 			throw new RuntimeException(roe);
+		}
+	}
+
+	static
+	public void checkSoleTargetField(Model model){
+		MiningSchema miningSchema = model.requireMiningSchema();
+
+		if(miningSchema.hasMiningFields()){
+			List<MiningField> miningFields = miningSchema.getMiningFields();
+
+			List<MiningField> targetMiningFields = new ArrayList<>();
+
+			for(MiningField miningField : miningFields){
+				MiningField.UsageType usageType = miningField.getUsageType();
+
+				switch(usageType){
+					case TARGET:
+						break;
+					default:
+						continue;
+				}
+
+				targetMiningFields.add(miningField);
+			}
+
+			if(targetMiningFields.size() > 1){
+				throw new UnsupportedElementListException(targetMiningFields);
+			}
 		}
 	}
 

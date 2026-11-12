@@ -84,6 +84,8 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 				throw new UnsupportedAttributeException(miningModel, miningFunction);
 		}
 
+		checkSoleTargetField(miningModel);
+
 		MathContext mathContext = miningModel.getMathContext();
 
 		Segmentation segmentation = miningModel.requireSegmentation();
