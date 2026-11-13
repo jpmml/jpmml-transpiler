@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.134.0"/>
+		<Timestamp>2026-11-12T20:52:06Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="acceleration" optype="continuous" dataType="double"/>
+		<DataField name="mpg" optype="continuous" dataType="double"/>
+		<DataField name="cylinders" optype="categorical" dataType="integer">
+			<Value value="3"/>
+			<Value value="4"/>
+			<Value value="5"/>
+			<Value value="6"/>
+			<Value value="8"/>
+		</DataField>
+		<DataField name="model_year" optype="categorical" dataType="integer">
+			<Value value="70"/>
+			<Value value="71"/>
+			<Value value="72"/>
+			<Value value="73"/>
+			<Value value="74"/>
+			<Value value="75"/>
+			<Value value="76"/>
+			<Value value="77"/>
+			<Value value="78"/>
+			<Value value="79"/>
+			<Value value="80"/>
+			<Value value="81"/>
+			<Value value="82"/>
+		</DataField>
+		<DataField name="origin" optype="categorical" dataType="integer">
+			<Value value="1"/>
+			<Value value="2"/>
+			<Value value="3"/>
+		</DataField>
+		<DataField name="displacement" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="68.0" rightMargin="455.0"/>
+		</DataField>
+		<DataField name="horsepower" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="46.0" rightMargin="230.0"/>
+		</DataField>
+		<DataField name="weight" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="1613.0" rightMargin="5140.0"/>
+		</DataField>
+	</DataDictionary>
+	<RegressionModel functionName="regression" algorithmName="sklearn.linear_model._base.LinearRegression">
+		<MiningSchema>
+			<MiningField name="acceleration" usageType="target"/>
+			<MiningField name="mpg" usageType="target"/>
+			<MiningField name="cylinders" missingValueTreatment="returnInvalid"/>
+			<MiningField name="model_year" missingValueTreatment="returnInvalid"/>
+			<MiningField name="origin" missingValueTreatment="returnInvalid"/>
+			<MiningField name="displacement" missingValueTreatment="asIs"/>
+			<MiningField name="horsepower" missingValueTreatment="asIs"/>
+			<MiningField name="weight" missingValueTreatment="asIs"/>
+		</MiningSchema>
+		<ModelStats>
+			<UnivariateStats field="cylinders">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">3 4 5 6 8</Array>
+					<Array type="int">4 199 3 83 103</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="model_year">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">70 71 72 73 74 75 76 77 78 79 80 81 82</Array>
+					<Array type="int">29 27 28 40 26 30 34 28 36 29 27 28 30</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="origin">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">1 2 3</Array>
+					<Array type="int">245 68 79</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="displacement">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="68.0" maximum="455.0" mean="194.41198979591837" standardDeviation="104.51044418133284" median="151.0" interQuartileRange="170.75"/>
+			</UnivariateStats>
+			<UnivariateStats field="horsepower">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="46.0" maximum="230.0" mean="104.46938775510205" standardDeviation="38.44203271442593" median="93.5" interQuartileRange="51.0"/>
+			</UnivariateStats>
+			<UnivariateStats field="weight">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="1613.0" maximum="5140.0" mean="2977.5841836734694" standardDeviation="848.3184465698362" median="2803.5" interQuartileRange="1389.5"/>
+			</UnivariateStats>
+		</ModelStats>
+		<RegressionTable intercept="15.725087113335736" x-targetField="acceleration">
+			<NumericPredictor name="displacement" coefficient="-0.008777422573924137"/>
+			<NumericPredictor name="horsepower" coefficient="-0.0892649364952001"/>
+			<NumericPredictor name="weight" coefficient="0.003508092497422788"/>
+			<CategoricalPredictor name="cylinders" value="3" coefficient="-1.736941219917626"/>
+			<CategoricalPredictor name="cylinders" value="4" coefficient="0.7746855556081622"/>
+			<CategoricalPredictor name="cylinders" value="5" coefficient="0.7590509632175308"/>
+			<CategoricalPredictor name="cylinders" value="6" coefficient="0.41210281917850416"/>
+			<CategoricalPredictor name="cylinders" value="8" coefficient="-0.20889811808678108"/>
+			<CategoricalPredictor name="model_year" value="70" coefficient="0.9928270194234489"/>
+			<CategoricalPredictor name="model_year" value="71" coefficient="-0.3038861716920571"/>
+			<CategoricalPredictor name="model_year" value="72" coefficient="0.48547427303010193"/>
+			<CategoricalPredictor name="model_year" value="73" coefficient="0.3907706548185229"/>
+			<CategoricalPredictor name="model_year" value="74" coefficient="-0.2226140625752788"/>
+			<CategoricalPredictor name="model_year" value="75" coefficient="-0.3892822990292525"/>
+			<CategoricalPredictor name="model_year" value="76" coefficient="-0.18800794876279417"/>
+			<CategoricalPredictor name="model_year" value="77" coefficient="-0.06522068918053497"/>
+			<CategoricalPredictor name="model_year" value="78" coefficient="0.02968887848977608"/>
+			<CategoricalPredictor name="model_year" value="79" coefficient="-0.09223792264935615"/>
+			<CategoricalPredictor name="model_year" value="80" coefficient="-0.0224376635070732"/>
+			<CategoricalPredictor name="model_year" value="81" coefficient="-0.518565219879606"/>
+			<CategoricalPredictor name="model_year" value="82" coefficient="-0.09650884848589576"/>
+			<CategoricalPredictor name="origin" value="1" coefficient="-0.059405511804968156"/>
+			<CategoricalPredictor name="origin" value="2" coefficient="-0.08705017967603895"/>
+			<CategoricalPredictor name="origin" value="3" coefficient="0.14645569148100537"/>
+		</RegressionTable>
+		<RegressionTable intercept="40.05064088228859" x-targetField="mpg">
+			<NumericPredictor name="displacement" coefficient="0.011792923083997042"/>
+			<NumericPredictor name="horsepower" coefficient="-0.03955434791139119"/>
+			<NumericPredictor name="weight" coefficient="-0.005167522223865184"/>
+			<CategoricalPredictor name="cylinders" value="3" coefficient="-4.854622731756316"/>
+			<CategoricalPredictor name="cylinders" value="4" coefficient="2.094360734518203"/>
+			<CategoricalPredictor name="cylinders" value="5" coefficient="1.7921137577087773"/>
+			<CategoricalPredictor name="cylinders" value="6" coefficient="-0.5495551117473165"/>
+			<CategoricalPredictor name="cylinders" value="8" coefficient="1.517703351276309"/>
+			<CategoricalPredictor name="model_year" value="70" coefficient="-2.8963881975906824"/>
+			<CategoricalPredictor name="model_year" value="71" coefficient="-1.990638203293862"/>
+			<CategoricalPredictor name="model_year" value="72" coefficient="-3.3885248718432446"/>
+			<CategoricalPredictor name="model_year" value="73" coefficient="-3.4514537975263875"/>
+			<CategoricalPredictor name="model_year" value="74" coefficient="-1.6587758945376132"/>
+			<CategoricalPredictor name="model_year" value="75" coefficient="-2.0309732465873234"/>
+			<CategoricalPredictor name="model_year" value="76" coefficient="-1.4039888447547866"/>
+			<CategoricalPredictor name="model_year" value="77" coefficient="0.09849112968757957"/>
+			<CategoricalPredictor name="model_year" value="78" coefficient="0.07391516590414124"/>
+			<CategoricalPredictor name="model_year" value="79" coefficient="1.9958732351542328"/>
+			<CategoricalPredictor name="model_year" value="80" coefficient="6.1588803125151905"/>
+			<CategoricalPredictor name="model_year" value="81" coefficient="3.556316757789677"/>
+			<CategoricalPredictor name="model_year" value="82" coefficient="4.937266455083079"/>
+			<CategoricalPredictor name="origin" value="1" coefficient="-1.3289517045467807"/>
+			<CategoricalPredictor name="origin" value="2" coefficient="0.36423388773120663"/>
+			<CategoricalPredictor name="origin" value="3" coefficient="0.9647178168155708"/>
+		</RegressionTable>
+		<ModelVerification recordCount="3">
+			<VerificationFields>
+				<VerificationField field="cylinders" column="data:cylinders"/>
+				<VerificationField field="displacement" column="data:displacement"/>
+				<VerificationField field="horsepower" column="data:horsepower"/>
+				<VerificationField field="weight" column="data:weight"/>
+				<VerificationField field="model_year" column="data:model_year"/>
+				<VerificationField field="origin" column="data:origin"/>
+				<VerificationField field="acceleration" column="data:acceleration" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+				<VerificationField field="mpg" column="data:mpg" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+			</VerificationFields>
+			<InlineTable>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>258.0</data:displacement>
+					<data:horsepower>110.0</data:horsepower>
+					<data:weight>2962.0</data:weight>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>14.081150187839073</data:acceleration>
+					<data:mpg>19.56689092103016</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>198.0</data:displacement>
+					<data:horsepower>95.0</data:horsepower>
+					<data:weight>2904.0</data:weight>
+					<data:model_year>73.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>16.43795705136258</data:acceleration>
+					<data:mpg>18.29153144941286</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>8.0</data:cylinders>
+					<data:displacement>350.0</data:displacement>
+					<data:horsepower>165.0</data:horsepower>
+					<data:weight>4209.0</data:weight>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>12.117646210822977</data:acceleration>
+					<data:mpg>14.099708959495114</data:mpg>
+				</row>
+			</InlineTable>
+		</ModelVerification>
+	</RegressionModel>
+</PMML>

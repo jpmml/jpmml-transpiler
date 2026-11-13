@@ -69,6 +69,11 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateMultiLinearRegressionAuto() throws Exception {
+		evaluate("MultiLinearRegression", AUTO);
+	}
+
+	@Test
 	public void evaluateRandomForestAuto() throws Exception {
 		evaluate(RANDOM_FOREST, AUTO);
 	}

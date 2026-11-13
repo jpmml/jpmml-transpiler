@@ -319,6 +319,28 @@ if "Auto" in datasets:
 	build_auto(VotingRegressor(estimators = [("major", DecisionTreeRegressor(max_depth = 8, random_state = 13)), ("minor", ExtraTreeRegressor(max_depth = 5, random_state = 13))], weights = [0.7, 0.3]), "VotingEnsembleAuto")
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAuto", compact = True, input_float = True)
 
+def build_multi_auto(regressor, name):
+	cat_columns = ["cylinders", "model_year", "origin"]
+	cont_columns = ["displacement", "horsepower", "weight"]
+	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
+	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
+	mappings = cat_mappings + cont_mappings
+	mapper = DataFrameMapper(mappings)
+	pipeline = PMMLPipeline([
+		("mapper", mapper),
+		("regressor", regressor)
+	])
+	auto_multi_X = auto_X.drop(["acceleration"], axis = 1)
+	auto_multi_y = pandas.concat((auto_X["acceleration"], auto_y), axis = 1)
+	pipeline.fit(auto_multi_X, auto_multi_y)
+	pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13))
+	store_pmml(pipeline, name)
+	acceleration_mpg = DataFrame(pipeline.predict(auto_multi_X), columns = ["acceleration", "mpg"])
+	store_csv(acceleration_mpg, name)
+
+if "Auto" in datasets:
+	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
+
 sparsify("Auto")
 
 auto_X, auto_y = load_auto("AutoNA")
