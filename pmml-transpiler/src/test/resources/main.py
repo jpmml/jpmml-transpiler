@@ -349,10 +349,16 @@ if "Auto" in datasets:
 def build_multi_auto(regressor, name, **pmml_options):
 	cat_columns = ["cylinders", "model_year", "origin"]
 	cont_columns = ["displacement", "horsepower", "weight"]
-	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
+	if isinstance(regressor, XGBRegressor):
+		cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	else:
+		cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
 	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
 	mappings = cat_mappings + cont_mappings
-	mapper = DataFrameMapper(mappings)
+	if isinstance(regressor, XGBRegressor):
+		mapper = DataFrameMapper(mappings, input_df = True, df_out = True)
+	else:
+		mapper = DataFrameMapper(mappings)
 	pipeline = PMMLPipeline([
 		("mapper", mapper),
 		("regressor", regressor)
@@ -360,7 +366,10 @@ def build_multi_auto(regressor, name, **pmml_options):
 	auto_multi_X = auto_X.drop(["acceleration"], axis = 1)
 	auto_multi_y = pandas.concat((auto_X["acceleration"], auto_y), axis = 1)
 	pipeline.fit(auto_multi_X, auto_multi_y)
-	pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13))
+	if isinstance(regressor, XGBRegressor):
+		pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13), precision = 1e-5, zeroThreshold = 1e-5)
+	else:
+		pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13))
 	pipeline.configure(**pmml_options)
 	store_pmml(pipeline, name)
 	acceleration_mpg = DataFrame(pipeline.predict(auto_multi_X), columns = ["acceleration", "mpg"])
@@ -370,6 +379,8 @@ if "Auto" in datasets:
 	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAuto", compact = False, flat = True)
 	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
 	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto", compact = False, flat = False)
+	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuto", compact = True, input_float = True)
+	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuto", compact = True, input_float = True)
 
 sparsify("Auto")
 

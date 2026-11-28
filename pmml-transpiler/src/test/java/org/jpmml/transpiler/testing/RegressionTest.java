@@ -84,6 +84,16 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateMultiScalarLeafXGBoostAuto() throws Exception {
+		evaluate("MultiScalarLeafXGBoost", AUTO, new FloatEquivalence(2));
+	}
+
+	@Test
+	public void evaluateMultiVectorLeafXGBoostAuto() throws Exception {
+		evaluate("MultiVectorLeafXGBoost", AUTO, new FloatEquivalence(2));
+	}
+
+	@Test
 	public void evaluateRandomForestAuto() throws Exception {
 		evaluate(RANDOM_FOREST, AUTO);
 	}

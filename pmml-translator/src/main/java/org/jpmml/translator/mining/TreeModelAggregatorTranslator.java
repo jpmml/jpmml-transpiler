@@ -478,6 +478,28 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JFieldVar methodsVar = codeInitializer.initLambdas(IdentifierUtil.create("methods", segmentation), modelFuncInterface, methods);
 
+		switch(multipleModelMethod){
+			case SUM:
+				{
+					for(int i = 0; i < targetFields.size(); i++){
+						TargetField targetField = targetFields.get(i);
+						AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
+
+						Target target = targetField.getTarget();
+						if(target != null){
+							Number intercept = extractIntercept(target);
+
+							if(intercept != null){
+								aggregatorBuilder.update("add", intercept);
+							}
+						}
+					}
+				}
+				break;
+			default:
+				break;
+		}
+
 		JBlock block = context.block();
 
 		try {
