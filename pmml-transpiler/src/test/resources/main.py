@@ -140,6 +140,31 @@ if "Audit" in datasets:
 	build_audit(SelectFirstClassifier([("private", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['Consultant', 'Private', 'SelfEmp']"), ("public", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['PSFederal', 'PSLocal', 'PSState', 'Volunteer']")]), "SelectFirstAudit")
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAudit", compact = True, input_float = True)
 
+def build_multi_audit(classifier, name):
+	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
+	cont_columns = ["Age", "Income", "Hours"]
+	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
+	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
+	mappings = cat_mappings + cont_mappings
+	mapper = DataFrameMapper(mappings)
+	pipeline = PMMLPipeline([
+		("mapper", mapper),
+		("classifier", classifier)
+	])
+	audit_multi_X = audit_X.drop(["Gender"], axis = 1)
+	audit_multi_y = pandas.concat((audit_X["Gender"], audit_y.astype(str)), axis = 1)
+	pipeline.fit(audit_multi_X, audit_multi_y)
+	store_pmml(pipeline, name)
+	gender_adjusted = DataFrame(pipeline.predict(audit_multi_X), columns = ["Gender", "Adjusted"])
+	gender_adjusted_proba = pipeline.predict_proba(audit_multi_X)
+	for i, column in enumerate(["Gender", "Adjusted"]):
+		proba = DataFrame(gender_adjusted_proba[i], columns = ["probability(" + column + ", " + str(value) + ")" for value in classifier.classes_[i]])
+		gender_adjusted = pandas.concat((gender_adjusted, proba), axis = 1)
+	store_csv(gender_adjusted, name)
+
+if "Audit" in datasets:
+	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 2, random_state = 13), "MultiDecisionTreeAudit")
+
 sparsify("Audit")
 
 audit_X, audit_y = load_audit("AuditNA")
