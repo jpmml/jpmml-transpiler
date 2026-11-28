@@ -21,6 +21,7 @@ package org.jpmml.translator;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,7 @@ import javax.xml.namespace.QName;
 import com.google.common.collect.Iterables;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
+import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JFormatter;
@@ -145,6 +147,20 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	public JFieldVar initNumberArray(String name, Class<? extends Number> clazz, Number[] values){
+		TranslationContext context = getContext();
+
+		JClass type = context.ref(clazz);
+
+		JFieldVar constant = createConstant(name, type.array(), context);
+
+		JInvocation invocation = initObjectArray(type, toNumbers(clazz, values));
+
+		assign(constant, invocation);
+
+		return constant;
+	}
+
 	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements){
 		TranslationContext context = getContext();
 
@@ -157,6 +173,27 @@ public class JResourceInitializer extends JClassInitializer {
 			.collect(Collectors.toList());
 
 		assign(constant, initNumberArrayList(type, elements));
+
+		return constant;
+	}
+
+	public JFieldVar initNumberMatrix(String name, Class<? extends Number> clazz, Number[][] values, int length){
+		TranslationContext context = getContext();
+
+		JClass type = (context.ref(clazz)).array().array();
+
+		JFieldVar constant = createConstant(name, type, context);
+
+		Number[][] element = Arrays.stream(values)
+			.map(row -> toNumbers(clazz, row))
+			.toArray(Number[][]::new);
+
+		JInvocation invocation = initNumberMatrixList(type, Collections.singletonList(element), length);
+
+		// XXX
+		invocation = invocation.invoke("get").arg(JExpr.lit(0));
+
+		assign(constant, invocation);
 
 		return constant;
 	}
@@ -263,33 +300,6 @@ public class JResourceInitializer extends JClassInitializer {
 		}
 
 		return defaultClazz;
-	}
-
-	static
-	private Number[] toNumbers(Class<? extends Number> clazz, Number[] values){
-		return Arrays.stream(values)
-			.map(value -> toNumber(clazz, value))
-			.toArray(Number[]::new);
-	}
-
-	static
-	private Number toNumber(Class<? extends Number> clazz, Number value){
-
-		if(Objects.equals(Integer.class, clazz)){
-			return value.intValue();
-		} else
-
-		if(Objects.equals(Float.class, clazz)){
-			return value.floatValue();
-		} else
-
-		if(Objects.equals(Double.class, clazz)){
-			return value.doubleValue();
-		} else
-
-		{
-			throw new IllegalArgumentException();
-		}
 	}
 
 	static

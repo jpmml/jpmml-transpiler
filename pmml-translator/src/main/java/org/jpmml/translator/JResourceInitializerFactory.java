@@ -69,9 +69,36 @@ public class JResourceInitializerFactory {
 	}
 
 	static
+	public boolean isEnabled(int count){
+		int threshold = getThreshold();
+
+		if(threshold <= 0){
+			return false;
+		}
+
+		return (count > threshold);
+	}
+
+	static
+	public int getThreshold(){
+		String thresholdProperty = System.getProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", String.valueOf(JResourceInitializerFactory.DEFAULT_THRESHOLD));
+
+		return Integer.parseInt(thresholdProperty);
+	}
+
+	static
+	public void setThreshold(Integer threshold){
+		String thresholdProperty = threshold != null ? threshold.toString() : null;
+
+		System.setProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", thresholdProperty);
+	}
+
+	static
 	public JResourceInitializerFactory getInstance(){
 		return JResourceInitializerFactory.INSTANCE;
 	}
 
 	private static final JResourceInitializerFactory INSTANCE = new JResourceInitializerFactory();
+
+	private static final int DEFAULT_THRESHOLD = 1000;
 }

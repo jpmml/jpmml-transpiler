@@ -18,6 +18,7 @@
  */
 package org.jpmml.translator;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -79,5 +80,32 @@ class JClassInitializer {
 		} catch(IllegalArgumentException iae){
 			return context.getOwner(JavaModel.class);
 		}
+	}
+
+	static
+	protected Number toNumber(Class<? extends Number> clazz, Number value){
+
+		if(Objects.equals(Integer.class, clazz)){
+			return value.intValue();
+		} else
+
+		if(Objects.equals(Float.class, clazz)){
+			return value.floatValue();
+		} else
+
+		if(Objects.equals(Double.class, clazz)){
+			return value.doubleValue();
+		} else
+
+		{
+			throw new IllegalArgumentException();
+		}
+	}
+
+	static
+	protected Number[] toNumbers(Class<? extends Number> clazz, Number[] values){
+		return Arrays.stream(values)
+			.map(value -> toNumber(clazz, value))
+			.toArray(Number[]::new);
 	}
 }

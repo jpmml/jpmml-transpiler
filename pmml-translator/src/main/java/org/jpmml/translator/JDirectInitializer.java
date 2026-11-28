@@ -22,6 +22,7 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
+import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
@@ -30,6 +31,7 @@ import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JStatement;
+import com.sun.codemodel.JType;
 
 public class JDirectInitializer extends JClassInitializer {
 
@@ -74,6 +76,78 @@ public class JDirectInitializer extends JClassInitializer {
 		constant.init(context.staticInvoke(Arrays.class, "asList", (Object[])literals));
 
 		return constant;
+	}
+
+	public JFieldVar initNumberList(String name, Class<? extends Number> clazz, List<? extends Number> values){
+		TranslationContext context = getContext();
+
+		JClass type = context.ref(clazz);
+
+		JFieldVar constant = createListConstant(name, type, context);
+
+		JArray array = createNumberArray(type, toNumbers(clazz, values.toArray(new Number[values.size()])), context);
+
+		constant.init(context.staticInvoke(Arrays.class, "asList", array));
+
+		return constant;
+	}
+
+	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements){
+		TranslationContext context = getContext();
+
+		JClass type = (context.ref(clazz)).array();
+
+		JFieldVar constant = createListConstant(name, type, context);
+
+		JArray array = JExpr.newArray(type);
+
+		for(Number[] element : elements){
+			array.add(createNumberArray(type.elementType(), toNumbers(clazz, element), context));
+		}
+
+		constant.init(context.staticInvoke(Arrays.class, "asList", array));
+
+		return constant;
+	}
+
+	public JFieldVar initNumberMatrixList(String name, Class<? extends Number> clazz, List<Number[][]> elements, int length){
+		TranslationContext context = getContext();
+
+		JClass type = (context.ref(clazz)).array().array();
+
+		JFieldVar constant = createListConstant(name, type, context);
+
+		JArray array = JExpr.newArray(type);
+
+		for(Number[][] element : elements){
+			JArray matrixArray = JExpr.newArray(type.elementType());
+
+			for(Number[] row : element){
+
+				if(row.length != length){
+					throw new IllegalArgumentException();
+				}
+
+				matrixArray.add(createNumberArray((type.elementType()).elementType(), toNumbers(clazz, row), context));
+			}
+
+			array.add(matrixArray);
+		}
+
+		constant.init(context.staticInvoke(Arrays.class, "asList", array));
+
+		return constant;
+	}
+
+	static
+	private JArray createNumberArray(JType type, Number[] values, TranslationContext context){
+		JArray result = JExpr.newArray(type);
+
+		for(Number value : values){
+			result.add(PMMLObjectUtil.createExpression(value, context));
+		}
+
+		return result;
 	}
 
 	static
