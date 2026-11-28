@@ -36,7 +36,6 @@ import com.google.common.base.Functions;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Streams;
-import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
@@ -95,7 +94,6 @@ import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
 import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
-import org.jpmml.translator.ValueFactoryRef;
 
 public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
@@ -154,14 +152,14 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					{
 						JMethod multiRegressorMethod = translateMultiRegressor(context);
 
-						createEvaluateRegressionMethod(multiRegressorMethod, targetFields, context);
+						createEvaluateMultiRegressionMethod(multiRegressorMethod, targetFields, context);
 					}
 					break;
 				case CLASSIFICATION:
 					{
 						JMethod multiClassifierMethod = translateMultiClassifier(context);
 
-						createEvaluateClassificationMethod(multiClassifierMethod, targetFields, context);
+						createEvaluateMultiClassificationMethod(multiClassifierMethod, targetFields, context);
 					}
 					break;
 				default:
@@ -379,46 +377,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return evaluateTreeModelMethod;
-	}
-
-	private JMethod createEvaluateClassificationMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
-		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateClassificationMethod));
-
-			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
-
-			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
-
-			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
-
-			ensureCreateValueMapMethod(context);
-
-			JMethod createProbabilityDistributionMethod = ensureCreateProbabilityDistributionMethod(context);
-
-			int offset = 0;
-
-			for(TargetField targetField : targetFields){
-				List<?> categories = targetField.getCategories();
-
-				JInvocation valuesInvocation = createValueMapInvocation(categories.toArray(new Object[categories.size()]), scoresVar, offset, context);
-
-				JInvocation classificationInvocation = JExpr.invoke(createProbabilityDistributionMethod)
-					.arg(valuesInvocation)
-					.arg(PMMLObjectUtil.createExpression(targetField.getDataType(), context));
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationInvocation));
-
-				offset += categories.size();
-			}
-
-			context._return(resultsVar);
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateClassificationMethod;
 	}
 
 	static
@@ -920,27 +878,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		scoreManager.initArray();
 
 		return scoreManager.getArrayVar();
-	}
-
-	static
-	private JInvocation createValueMapInvocation(Object[] categories, JVar scoresVar, int offset, TranslationContext context){
-		JMethod createValueMapMethod = ensureCreateValueMapMethod(context);
-
-		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
-
-		JArray categoriesArray = JExpr.newArray(context.ref(Object.class));
-
-		for(Object category : categories){
-			categoriesArray.add(PMMLObjectUtil.createExpression(category, context));
-		}
-
-		JInvocation result = JExpr.invoke(createValueMapMethod)
-			.arg(valueFactoryRef.getExpression())
-			.arg(categoriesArray)
-			.arg(scoresVar)
-			.arg(JExpr.lit(offset));
-
-		return result;
 	}
 
 	static

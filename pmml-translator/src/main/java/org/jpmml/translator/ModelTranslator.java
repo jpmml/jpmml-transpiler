@@ -34,6 +34,7 @@ import java.util.regex.Pattern;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
+import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JClassAlreadyExistsException;
@@ -201,7 +202,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		return evaluateRegressionMethod;
 	}
 
-	public JMethod createEvaluateRegressionMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
+	public JMethod createEvaluateMultiRegressionMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
 		M model = getModel();
 
 		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
@@ -242,6 +243,53 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		return evaluateRegressionMethod;
 	}
 
+	public JMethod createEvaluateMultiRegressionMethod(Map<TargetField, JMethod> evaluateMethods, TranslationContext context){
+		M model = getModel();
+
+		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateRegressionMethod));
+
+			JDefinedClass argumentsClazz = ensureArgumentsType(context);
+
+			EvaluationContextRef contextRef = context.getContextVariable();
+
+			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			Collection<Map.Entry<TargetField, JMethod>> entries = evaluateMethods.entrySet();
+			for(Map.Entry<TargetField, JMethod> entry : entries){
+				TargetField targetField = entry.getKey();
+				JMethod evaluateMethod = entry.getValue();
+
+				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+				ValueBuilder valueBuilder = new ValueBuilder(context)
+					.declare(IdentifierUtil.create("value", targetField.getName()), methodInvocation);
+
+				Target target = targetField.getTarget();
+				if(target != null){
+					translateRegressorTarget(model, target, valueBuilder);
+				}
+
+				JVar valueVar = valueBuilder.getVariable();
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
+			}
+
+			// XXX
+			model.setTargets(null);
+
+			context._return(resultsVar);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateRegressionMethod;
+	}
+
 	public JMethod createEvaluateClassificationMethod(JMethod evaluateMethod, TranslationContext context){
 		M model = getModel();
 
@@ -257,6 +305,84 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 				.computeResult(targetField.getDataType());
 
 			context._return(context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), classificationBuilder));
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateClassificationMethod;
+	}
+
+	public JMethod createEvaluateMultiClassificationMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
+		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateClassificationMethod));
+
+			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			ensureCreateValueMapMethod(context);
+
+			JMethod createProbabilityDistributionMethod = ensureCreateProbabilityDistributionMethod(context);
+
+			int offset = 0;
+
+			for(TargetField targetField : targetFields){
+				List<?> categories = targetField.getCategories();
+
+				JInvocation valuesInvocation = createValueMapInvocation(categories.toArray(new Object[categories.size()]), scoresVar, offset, context);
+
+				JInvocation classificationInvocation = JExpr.invoke(createProbabilityDistributionMethod)
+					.arg(valuesInvocation)
+					.arg(PMMLObjectUtil.createExpression(targetField.getDataType(), context));
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationInvocation));
+
+				offset += categories.size();
+			}
+
+			context._return(resultsVar);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateClassificationMethod;
+	}
+
+	public JMethod createEvaluateMultiClassificationMethod(Map<TargetField, JMethod> evaluateMethods, TranslationContext context){
+		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateClassificationMethod));
+
+			JDefinedClass argumentsClazz = ensureArgumentsType(context);
+
+			EvaluationContextRef contextRef = context.getContextVariable();
+
+			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			Collection<Map.Entry<TargetField, JMethod>> entries = evaluateMethods.entrySet();
+			for(Map.Entry<TargetField, JMethod> entry : entries){
+				TargetField targetField = entry.getKey();
+				JMethod evaluateMethod = entry.getValue();
+
+				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
+					.declare(IdentifierUtil.create("classification", targetField.getName()), methodInvocation)
+					.computeResult(targetField.getDataType());
+
+				JVar classificationVar = classificationBuilder.getVariable();
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
+			}
+
+			context._return(resultsVar);
 		} finally {
 			context.popScope();
 		}
@@ -684,6 +810,27 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		block._return(resultVar);
 
 		return method;
+	}
+
+	static
+	public JInvocation createValueMapInvocation(Object[] categories, JVar scoresVar, int offset, TranslationContext context){
+		JMethod createValueMapMethod = ensureCreateValueMapMethod(context);
+
+		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+
+		JArray categoriesArray = JExpr.newArray(context.ref(Object.class));
+
+		for(Object category : categories){
+			categoriesArray.add(PMMLObjectUtil.createExpression(category, context));
+		}
+
+		JInvocation result = JExpr.invoke(createValueMapMethod)
+			.arg(valueFactoryRef.getExpression())
+			.arg(categoriesArray)
+			.arg(scoresVar)
+			.arg(JExpr.lit(offset));
+
+		return result;
 	}
 
 	static

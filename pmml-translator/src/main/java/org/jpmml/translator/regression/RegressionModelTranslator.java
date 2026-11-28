@@ -43,12 +43,10 @@ import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JForEach;
 import com.sun.codemodel.JForLoop;
-import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JVar;
 import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.PMML;
-import org.dmg.pmml.Target;
 import org.dmg.pmml.TextIndex;
 import org.dmg.pmml.regression.CategoricalPredictor;
 import org.dmg.pmml.regression.NumericPredictor;
@@ -67,8 +65,6 @@ import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementListException;
 import org.jpmml.translator.ArgumentsRef;
-import org.jpmml.translator.ClassificationBuilder;
-import org.jpmml.translator.EvaluationContextRef;
 import org.jpmml.translator.FieldInfo;
 import org.jpmml.translator.FieldInfoMap;
 import org.jpmml.translator.FunctionInvocation;
@@ -137,14 +133,14 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 					{
 						Map<TargetField, JMethod> regressorMethods = translateMultiRegressor(context);
 
-						createEvaluateRegressionMethod(regressorMethods, context);
+						createEvaluateMultiRegressionMethod(regressorMethods, context);
 					}
 					break;
 				case CLASSIFICATION:
 					{
 						Map<TargetField, JMethod> classifierMethods = translateMultiClassifier(context);
 
-						createEvaluateClassificationMethod(classifierMethods, context);
+						createEvaluateMultiClassificationMethod(classifierMethods, context);
 					}
 					break;
 				default:
@@ -249,53 +245,6 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		return result;
 	}
 
-	private JMethod createEvaluateRegressionMethod(Map<TargetField, JMethod> evaluateMethods, TranslationContext context){
-		RegressionModel regressionModel = getModel();
-
-		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateRegressionMethod));
-
-			JDefinedClass argumentsClazz = ensureArgumentsType(context);
-
-			EvaluationContextRef contextRef = context.getContextVariable();
-
-			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
-
-			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
-
-			Collection<Map.Entry<TargetField, JMethod>> entries = evaluateMethods.entrySet();
-			for(Map.Entry<TargetField, JMethod> entry : entries){
-				TargetField targetField = entry.getKey();
-				JMethod evaluateMethod = entry.getValue();
-
-				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
-
-				ValueBuilder valueBuilder = new ValueBuilder(context)
-					.declare(IdentifierUtil.create("value", targetField.getName()), methodInvocation);
-
-				Target target = targetField.getTarget();
-				if(target != null){
-					translateRegressorTarget(regressionModel, target, valueBuilder);
-				}
-
-				JVar valueVar = valueBuilder.getVariable();
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
-			}
-
-			// XXX
-			regressionModel.setTargets(null);
-
-			context._return(resultsVar);
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateRegressionMethod;
-	}
-
 	private Map<TargetField, JMethod> translateMultiClassifier(TranslationContext context){
 		RegressionModel regressionModel = getModel();
 
@@ -342,44 +291,6 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		}
 
 		return result;
-	}
-
-	private JMethod createEvaluateClassificationMethod(Map<TargetField, JMethod> evaluateMethods, TranslationContext context){
-		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateClassificationMethod));
-
-			JDefinedClass argumentsClazz = ensureArgumentsType(context);
-
-			EvaluationContextRef contextRef = context.getContextVariable();
-
-			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
-
-			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
-
-			Collection<Map.Entry<TargetField, JMethod>> entries = evaluateMethods.entrySet();
-			for(Map.Entry<TargetField, JMethod> entry : entries){
-				TargetField targetField = entry.getKey();
-				JMethod evaluateMethod = entry.getValue();
-
-				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
-
-				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
-					.declare(IdentifierUtil.create("classification", targetField.getName()), methodInvocation)
-					.computeResult(targetField.getDataType());
-
-				JVar classificationVar = classificationBuilder.getVariable();
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
-			}
-
-			context._return(resultsVar);
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateClassificationMethod;
 	}
 
 	static

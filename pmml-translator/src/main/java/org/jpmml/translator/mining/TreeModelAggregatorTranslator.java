@@ -154,12 +154,12 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 					{
 						JMethod multiRegressorMethod = translateMultiRegressor(context);
 
-						createEvaluateRegressionMethod(multiRegressorMethod, targetFields, context);
+						createEvaluateMultiRegressionMethod(multiRegressorMethod, targetFields, context);
 					}
 					break;
 				case CLASSIFICATION:
 					{
-						createEvaluateClassificationMethod(targetFields, context);
+						translateMultiClassifier(context);
 					}
 					break;
 				default:
@@ -704,8 +704,10 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		context._return(context._new(ProbabilityDistribution.class, valueMapInit));
 	}
 
-	private JMethod createEvaluateClassificationMethod(List<TargetField> targetFields, TranslationContext context){
+	private JMethod translateMultiClassifier(TranslationContext context){
 		MiningModel miningModel = getModel();
+
+		List<TargetField> targetFields = getMultipleTargetFields();
 
 		Segmentation segmentation = miningModel.requireSegmentation();
 
