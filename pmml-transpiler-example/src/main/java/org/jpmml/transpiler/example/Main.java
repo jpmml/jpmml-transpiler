@@ -71,10 +71,17 @@ public class Main {
 	private String resourceInitializer = null;
 
 	@Parameter (
+		names = {"--resource-threshold"},
+		description = "Externalize arrays that have more elements than this. Values less than or equal to 0 mean always inline",
+		order = 5
+	)
+	private Integer resourceThreshold = null;
+
+	@Parameter (
 		names = {"--translate-models"},
 		description = "Translate PMML models to Java",
 		arity = 1,
-		order = 5
+		order = 6
 	)
 	private Boolean translateModels = null;
 
@@ -82,7 +89,7 @@ public class Main {
 		names = {"--translate-expressions"},
 		description = "Translate PMML expressions to Java",
 		arity = 1,
-		order = 6
+		order = 7
 	)
 	private Boolean translateExpressions = null;
 
@@ -148,6 +155,10 @@ public class Main {
 
 		if(this.resourceInitializer != null){
 			JResourceInitializerFactory.setImplementationClass(this.resourceInitializer);
+		} // End if
+
+		if(this.resourceThreshold != null){
+			JResourceInitializerFactory.setThreshold(this.resourceThreshold);
 		} // End if
 
 		if(this.translateModels != null){
