@@ -165,6 +165,7 @@ def build_multi_audit(classifier, name, **pmml_options):
 
 if "Audit" in datasets:
 	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAudit", compact = False, flat = True)
+	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAudit", compact = False, flat = False)
 
 sparsify("Audit")
 

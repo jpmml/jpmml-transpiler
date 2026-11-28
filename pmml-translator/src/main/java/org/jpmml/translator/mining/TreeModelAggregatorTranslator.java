@@ -21,8 +21,10 @@ package org.jpmml.translator.mining;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -58,6 +60,7 @@ import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.translator.AggregatorBuilder;
 import org.jpmml.translator.ArrayInfoMap;
+import org.jpmml.translator.EvaluationContextRef;
 import org.jpmml.translator.FieldInfoMap;
 import org.jpmml.translator.IdentifierUtil;
 import org.jpmml.translator.JDirectInitializer;
@@ -70,6 +73,7 @@ import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TranslationContext;
 import org.jpmml.translator.ValueFactoryRef;
+import org.jpmml.translator.tree.NodeMultiScoreDistributionManager;
 import org.jpmml.translator.tree.NodeMultiScoreManager;
 import org.jpmml.translator.tree.NodeScoreDistributionManager;
 import org.jpmml.translator.tree.NodeScoreManager;
@@ -84,9 +88,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		MiningFunction miningFunction = miningModel.requireMiningFunction();
 		switch(miningFunction){
 			case REGRESSION:
-				break;
 			case CLASSIFICATION:
-				checkSoleTargetField(miningModel);
 				break;
 			default:
 				throw new UnsupportedAttributeException(miningModel, miningFunction);
@@ -153,6 +155,11 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 						JMethod multiRegressorMethod = translateMultiRegressor(context);
 
 						createEvaluateRegressionMethod(multiRegressorMethod, targetFields, context);
+					}
+					break;
+				case CLASSIFICATION:
+					{
+						createEvaluateClassificationMethod(targetFields, context);
 					}
 					break;
 				default:
@@ -679,6 +686,237 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		}
 
 		context._return(context._new(ProbabilityDistribution.class, valueMapInit));
+	}
+
+	private JMethod createEvaluateClassificationMethod(List<TargetField> targetFields, TranslationContext context){
+		MiningModel miningModel = getModel();
+
+		Segmentation segmentation = miningModel.requireSegmentation();
+
+		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateClassificationMethod));
+
+			JDefinedClass argumentsClazz = ensureArgumentsType(context);
+
+			EvaluationContextRef contextRef = context.getContextVariable();
+
+			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
+
+			translateMultiProbabilityAggregatorSegmentation(segmentation, targetFields, context);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateClassificationMethod;
+	}
+
+	private void translateMultiProbabilityAggregatorSegmentation(Segmentation segmentation, List<TargetField> targetFields, TranslationContext context){
+		MiningModel miningModel = getModel();
+
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+		List<Segment> segments = segmentation.requireSegments();
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+
+		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+
+		Map<String, Object[]> targetCategories = new LinkedHashMap<>();
+
+		for(TargetField targetField : targetFields){
+			List<?> categories = targetField.getCategories();
+
+			targetCategories.put(targetField.getName(), categories.toArray(new Object[categories.size()]));
+		}
+
+		List<AggregatorBuilder> aggregatorBuilders = new ArrayList<>();
+
+		for(TargetField targetField : targetFields){
+			AggregatorBuilder aggregatorBuilder = new AggregatorBuilder(context);
+
+			String name = IdentifierUtil.create("aggregator", targetField.getName());
+
+			switch(multipleModelMethod){
+				case AVERAGE:
+					aggregatorBuilder.construct(ProbabilityAggregator.Average.class, name, valueFactoryRef);
+					break;
+				case WEIGHTED_AVERAGE:
+					aggregatorBuilder.construct(ProbabilityAggregator.WeightedAverage.class, name, valueFactoryRef);
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+
+			aggregatorBuilders.add(aggregatorBuilder);
+		}
+
+		List<NodeMultiScoreDistributionManager<?>> multiScoreDistributionManagers = new ArrayList<>();
+
+		List<Number> weights = null;
+
+		List<JMethod> methods = new ArrayList<>();
+
+		for(Segment segment : segments){
+			True _true = segment.requirePredicate(True.class);
+			TreeModel treeModel = segment.requireModel(TreeModel.class);
+
+			Node node = treeModel.getNode();
+
+			NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<Number>(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories){
+
+				private ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
+
+
+				@Override
+				public ValueFactory<Number> getValueFactory(){
+					return this.valueFactory;
+				}
+			};
+
+			multiScoreDistributionManagers.add(multiScoreDistributionManager);
+
+			switch(multipleModelMethod){
+				case AVERAGE:
+					break;
+				case WEIGHTED_AVERAGE:
+					{
+						if(weights == null){
+							weights = new ArrayList<>();
+						}
+
+						weights.add(segment.getWeight());
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+
+			JMethod method = createEvaluatorMethod(treeModel, node, multiScoreDistributionManager, fieldInfos, context);
+
+			methods.add(method);
+
+			pullUpDerivedFields(miningModel, treeModel);
+		}
+
+		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
+
+		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
+
+		List<Number[][]> scoreValues = multiScoreDistributionManagers.stream()
+			.map(multiScoreDistributionManager -> multiScoreDistributionManager.getValues())
+			.collect(Collectors.toList());
+
+		int size = 0;
+
+		for(Object[] categories : targetCategories.values()){
+			size += categories.length;
+		}
+
+		JFieldVar scoresVar = resourceInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, size);
+
+		JFieldVar weightsVar = null;
+
+		if(weights != null){
+			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+		}
+
+		JDirectInitializer codeInitializer = new JDirectInitializer(context);
+
+		JFieldVar methodsVar = codeInitializer.initLambdas(IdentifierUtil.create("methods", segmentation), modelFuncInterface, methods);
+
+		for(int i = 0; i < targetFields.size(); i++){
+			TargetField targetField = targetFields.get(i);
+			AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
+
+			Object[] categories = targetCategories.get(targetField.getName());
+
+			JFieldVar categoriesVar = codeInitializer.initTargetCategories(IdentifierUtil.create("targetCategories", targetField.getName()), Arrays.asList(categories));
+
+			aggregatorBuilder.update("init", categoriesVar);
+		}
+
+		JBlock block = context.block();
+
+		try {
+			JForLoop forLoop = block._for();
+
+			JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
+			forLoop.test(loopVar.lt(JExpr.lit(segments.size())));
+			forLoop.update(loopVar.incr());
+
+			JBlock forBlock = forLoop.body();
+
+			context.pushScope(new Scope(forBlock));
+
+			JVar indexExpr = context.declare(int.class, "index", (methodsVar.invoke("get").arg(loopVar)).invoke("apply").arg((context.getArgumentsVariable()).getExpression()));
+
+			context._returnIf(indexExpr.eq(NodeMultiScoreDistributionManager.RESULT_MISSING), JExpr._null());
+
+			JVar scoreVar = context.declare(Number[].class, "score", (scoresVar.invoke("get").arg(loopVar)).component(indexExpr));
+
+			int offset = 0;
+
+			for(int i = 0; i < targetFields.size(); i++){
+				TargetField targetField = targetFields.get(i);
+				AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
+
+				Object[] categories = targetCategories.get(targetField.getName());
+
+				JInvocation probabilitiesInvocation = context.staticInvoke(Arrays.class, "copyOfRange", scoreVar, JExpr.lit(offset), JExpr.lit(offset + categories.length));
+
+				switch(multipleModelMethod){
+					case AVERAGE:
+						aggregatorBuilder.update("add", probabilitiesInvocation);
+						break;
+					case WEIGHTED_AVERAGE:
+						JExpression weightExpr = weightsVar.invoke("get").arg(loopVar);
+
+						aggregatorBuilder.update("add", probabilitiesInvocation, weightExpr);
+						break;
+					default:
+						throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+				}
+
+				offset += categories.length;
+			}
+		} finally {
+			context.popScope();
+		}
+
+		JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+		JMethod createProbabilityDistributionMethod = ensureCreateProbabilityDistributionMethod(context);
+
+		for(int i = 0; i < targetFields.size(); i++){
+			TargetField targetField = targetFields.get(i);
+			AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
+
+			JVar aggregatorVar = aggregatorBuilder.getVariable();
+
+			JInvocation valueMapInit;
+
+			switch(multipleModelMethod){
+				case AVERAGE:
+					valueMapInit = aggregatorVar.invoke("averageMap");
+					break;
+				case WEIGHTED_AVERAGE:
+					valueMapInit = aggregatorVar.invoke("weightedAverageMap");
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+
+			JInvocation classificationInvocation = JExpr.invoke(createProbabilityDistributionMethod)
+				.arg(valueMapInit)
+				.arg(PMMLObjectUtil.createExpression(targetField.getDataType(), context));
+
+			context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationInvocation));
+		}
+
+		context._return(resultsVar);
 	}
 
 	private <S> JMethod createEvaluatorMethod(TreeModel treeModel, Node node, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){

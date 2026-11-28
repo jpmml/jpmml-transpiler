@@ -69,6 +69,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateMultiRandomForestAudit() throws Exception {
+		evaluate("MultiRandomForest", AUDIT);
+	}
+
+	@Test
 	public void evaluateRandomForestAudit() throws Exception {
 		evaluate(RANDOM_FOREST, AUDIT);
 	}
