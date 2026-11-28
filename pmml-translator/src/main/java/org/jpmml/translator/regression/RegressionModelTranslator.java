@@ -67,6 +67,7 @@ import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementListException;
 import org.jpmml.translator.ArgumentsRef;
+import org.jpmml.translator.ClassificationBuilder;
 import org.jpmml.translator.EvaluationContextRef;
 import org.jpmml.translator.FieldInfo;
 import org.jpmml.translator.FieldInfoMap;
@@ -102,6 +103,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 		switch(miningFunction){
 			case REGRESSION:
+			case CLASSIFICATION:
 				break;
 			default:
 				checkSoleTargetField(regressionModel);
@@ -127,9 +129,27 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		} else
 
 		{
-			Map<TargetField, JMethod> regressorMethods = translateMultiRegressor(context);
+			RegressionModel regressionModel = getModel();
 
-			createEvaluateRegressionMethod(regressorMethods, context);
+			MiningFunction miningFunction = regressionModel.requireMiningFunction();
+			switch(miningFunction){
+				case REGRESSION:
+					{
+						Map<TargetField, JMethod> regressorMethods = translateMultiRegressor(context);
+
+						createEvaluateRegressionMethod(regressorMethods, context);
+					}
+					break;
+				case CLASSIFICATION:
+					{
+						Map<TargetField, JMethod> classifierMethods = translateMultiClassifier(context);
+
+						createEvaluateClassificationMethod(classifierMethods, context);
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(regressionModel, miningFunction);
+			}
 		}
 	}
 
@@ -276,6 +296,92 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		return evaluateRegressionMethod;
 	}
 
+	private Map<TargetField, JMethod> translateMultiClassifier(TranslationContext context){
+		RegressionModel regressionModel = getModel();
+
+		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
+
+		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables));
+
+		Map<TargetField, JMethod> result = new LinkedHashMap<>();
+
+		List<TargetField> targetFields = getMultipleTargetFields();
+		for(TargetField targetField : targetFields){
+			List<RegressionTable> targetRegressionTables = getRegressionTables(regressionTables, targetField);
+
+			JMethod evaluateListMethod = createEvaluatorMethod(Classification.class, targetRegressionTables, true, context);
+
+			try {
+				context.pushScope(new MethodScope(evaluateListMethod));
+
+				ValueMapBuilder valueMapBuilder = new ValueMapBuilder(context)
+					.construct("values");
+
+				for(RegressionTable regressionTable : targetRegressionTables){
+					JMethod evaluateMethod = createEvaluatorMethod(Value.class, regressionTable, true, context);
+
+					try {
+						context.pushScope(new MethodScope(evaluateMethod));
+
+						ValueBuilder valueBuilder = translateRegressionTable(regressionModel, regressionTable, fieldInfos, context);
+
+						context._return(valueBuilder.getVariable());
+					} finally {
+						context.popScope();
+					}
+
+					valueMapBuilder.update("put", regressionTable.getTargetCategory(), createEvaluatorMethodInvocation(evaluateMethod, context));
+				}
+
+				computeClassification(valueMapBuilder, regressionModel, targetRegressionTables, context);
+			} finally {
+				context.popScope();
+			}
+
+			result.put(targetField, evaluateListMethod);
+		}
+
+		return result;
+	}
+
+	private JMethod createEvaluateClassificationMethod(Map<TargetField, JMethod> evaluateMethods, TranslationContext context){
+		JMethod evaluateClassificationMethod = createEvaluatorMethod("evaluateClassification", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateClassificationMethod));
+
+			JDefinedClass argumentsClazz = ensureArgumentsType(context);
+
+			EvaluationContextRef contextRef = context.getContextVariable();
+
+			context.declare(argumentsClazz, Scope.VAR_ARGUMENTS, context._new(argumentsClazz, contextRef.getExpression()));
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			Collection<Map.Entry<TargetField, JMethod>> entries = evaluateMethods.entrySet();
+			for(Map.Entry<TargetField, JMethod> entry : entries){
+				TargetField targetField = entry.getKey();
+				JMethod evaluateMethod = entry.getValue();
+
+				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
+					.declare(IdentifierUtil.create("classification", targetField.getName()), methodInvocation)
+					.computeResult(targetField.getDataType());
+
+				JVar classificationVar = classificationBuilder.getVariable();
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
+			}
+
+			context._return(resultsVar);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateClassificationMethod;
+	}
+
 	static
 	private RegressionTable getRegressionTable(List<RegressionTable> regressionTables, TargetField targetField){
 		String name = targetField.getName();
@@ -288,6 +394,26 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		}
 
 		throw new IllegalArgumentException();
+	}
+
+	static
+	private List<RegressionTable> getRegressionTables(List<RegressionTable> regressionTables, TargetField targetField){
+		String name = targetField.getName();
+
+		List<RegressionTable> result = new ArrayList<>();
+
+		for(RegressionTable regressionTable : regressionTables){
+
+			if(Objects.equals(regressionTable.getTargetField(), name)){
+				result.add(regressionTable);
+			}
+		}
+
+		if(result.isEmpty()){
+			throw new IllegalArgumentException();
+		}
+
+		return result;
 	}
 
 	static
@@ -307,8 +433,14 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 	static
 	public void computeClassification(ValueMapBuilder valueMapBuilder, RegressionModel regressionModel, TranslationContext context){
-		RegressionModel.NormalizationMethod normalizationMethod = regressionModel.getNormalizationMethod();
 		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
+
+		computeClassification(valueMapBuilder, regressionModel, regressionTables, context);
+	}
+
+	static
+	public void computeClassification(ValueMapBuilder valueMapBuilder, RegressionModel regressionModel, List<RegressionTable> regressionTables, TranslationContext context){
+		RegressionModel.NormalizationMethod normalizationMethod = regressionModel.getNormalizationMethod();
 
 		if(regressionTables.size() == 2){
 

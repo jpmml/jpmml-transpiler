@@ -74,6 +74,16 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateMultiScalarLeafXGBoostAudit() throws Exception {
+		evaluate("MultiScalarLeafXGBoost", AUDIT, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(8 + 1));
+	}
+
+	@Test
+	public void evaluateMultiVectorLeafXGBoostAudit() throws Exception {
+		evaluate("MultiVectorLeafXGBoost", AUDIT, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(8));
+	}
+
+	@Test
 	public void evaluateRandomForestAudit() throws Exception {
 		evaluate(RANDOM_FOREST, AUDIT);
 	}

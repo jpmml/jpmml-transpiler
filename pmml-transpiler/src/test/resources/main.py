@@ -143,29 +143,47 @@ if "Audit" in datasets:
 def build_multi_audit(classifier, name, **pmml_options):
 	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
 	cont_columns = ["Age", "Income", "Hours"]
-	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
+	if isinstance(classifier, XGBClassifier):
+		cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	else:
+		cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
 	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
 	mappings = cat_mappings + cont_mappings
-	mapper = DataFrameMapper(mappings)
+	if isinstance(classifier, XGBClassifier):
+		mapper = DataFrameMapper(mappings, input_df = True, df_out = True)
+	else:
+		mapper = DataFrameMapper(mappings)
 	pipeline = PMMLPipeline([
 		("mapper", mapper),
 		("classifier", classifier)
 	])
 	audit_multi_X = audit_X.drop(["Gender"], axis = 1)
-	audit_multi_y = pandas.concat((audit_X["Gender"], audit_y.astype(str)), axis = 1)
+	if isinstance(classifier, XGBClassifier):
+		audit_multi_y = pandas.concat((audit_X["Gender"].map({"Female" : 0, "Male" : 1}), audit_y), axis = 1)
+	else:
+		audit_multi_y = pandas.concat((audit_X["Gender"], audit_y.astype(str)), axis = 1)
 	pipeline.fit(audit_multi_X, audit_multi_y)
+	classes = classifier.classes_
+	if isinstance(classifier, XGBClassifier):
+		# XXX
+		classes = [classes, classes]
+		classifier.pmml_classes_ = classes
 	pipeline.configure(**pmml_options)
 	store_pmml(pipeline, name)
 	gender_adjusted = DataFrame(pipeline.predict(audit_multi_X), columns = ["Gender", "Adjusted"])
 	gender_adjusted_proba = pipeline.predict_proba(audit_multi_X)
+	if isinstance(classifier, XGBClassifier):
+		gender_adjusted_proba = [numpy.column_stack((1 - gender_adjusted_proba[:, i], gender_adjusted_proba[:, i])) for i in range(2)]
 	for i, column in enumerate(["Gender", "Adjusted"]):
-		proba = DataFrame(gender_adjusted_proba[i], columns = ["probability(" + column + ", " + str(value) + ")" for value in classifier.classes_[i]])
+		proba = DataFrame(gender_adjusted_proba[i], columns = ["probability(" + column + ", " + str(value) + ")" for value in classes[i]])
 		gender_adjusted = pandas.concat((gender_adjusted, proba), axis = 1)
 	store_csv(gender_adjusted, name)
 
 if "Audit" in datasets:
 	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAudit", compact = False, flat = True)
 	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAudit", compact = False, flat = False)
+	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAudit", compact = True, input_float = True)
+	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAudit", compact = True, input_float = True)
 
 sparsify("Audit")
 
