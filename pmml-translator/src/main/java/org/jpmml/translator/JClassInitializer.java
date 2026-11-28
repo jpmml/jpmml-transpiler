@@ -31,7 +31,7 @@ import org.jpmml.evaluator.JavaExpression;
 import org.jpmml.evaluator.java.JavaModel;
 
 abstract
-class JClassInitializer {
+public class JClassInitializer {
 
 	private TranslationContext context = null;
 
@@ -42,6 +42,15 @@ class JClassInitializer {
 
 	abstract
 	public void add(JStatement statement);
+
+	abstract
+	public JFieldVar initNumberList(String name, Class<? extends Number> clazz, List<? extends Number> values);
+
+	abstract
+	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements);
+
+	abstract
+	public JFieldVar initNumberMatrixList(String name, Class<? extends Number> clazz, List<Number[][]> elements, int length);
 
 	public TranslationContext getContext(){
 		return this.context;

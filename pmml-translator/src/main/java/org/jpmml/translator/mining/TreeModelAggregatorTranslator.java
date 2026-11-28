@@ -63,8 +63,8 @@ import org.jpmml.translator.ArrayInfoMap;
 import org.jpmml.translator.EvaluationContextRef;
 import org.jpmml.translator.FieldInfoMap;
 import org.jpmml.translator.IdentifierUtil;
+import org.jpmml.translator.JClassInitializer;
 import org.jpmml.translator.JDirectInitializer;
-import org.jpmml.translator.JResourceInitializer;
 import org.jpmml.translator.JResourceInitializerFactory;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
@@ -290,20 +290,18 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
-
 		List<Number[]> scoreValues = scoreManagers.stream()
 			.map(scoreManager -> scoreManager.getValues())
 			.collect(Collectors.toList());
 
-		JFieldVar scoresVar = resourceInitializer.initNumberArrayList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues);
+		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, context);
+
+		JFieldVar scoresVar = valuesInitializer.initNumberArrayList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues);
 
 		JFieldVar weightsVar = null;
 
 		if(weights != null){
-			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+			weightsVar = valuesInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
 		}
 
 		JDirectInitializer codeInitializer = new JDirectInitializer(context);
@@ -458,20 +456,18 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
-
 		List<Number[][]> scoreValues = multiScoreManagers.stream()
 			.map(multiScoreManager -> multiScoreManager.getValues())
 			.collect(Collectors.toList());
 
-		JFieldVar scoresVar = resourceInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, targetFields.size());
+		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, targetFields.size(), context);
+
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, targetFields.size());
 
 		JFieldVar weightsVar = null;
 
 		if(weights != null){
-			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+			weightsVar = valuesInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
 		}
 
 		JDirectInitializer codeInitializer = new JDirectInitializer(context);
@@ -633,20 +629,18 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
-
 		List<Number[][]> scoreValues = scoreDistributionManagers.stream()
 			.map(scoreDistributionManager -> scoreDistributionManager.getValues())
 			.collect(Collectors.toList());
 
-		JFieldVar scoresVar = resourceInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.length);
+		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, categories.length, context);
+
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.length);
 
 		JFieldVar weightsVar = null;
 
 		if(weights != null){
-			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+			weightsVar = valuesInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
 		}
 
 		JDirectInitializer codeInitializer = new JDirectInitializer(context);
@@ -823,10 +817,6 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
-
 		List<Number[][]> scoreValues = multiScoreDistributionManagers.stream()
 			.map(multiScoreDistributionManager -> multiScoreDistributionManager.getValues())
 			.collect(Collectors.toList());
@@ -837,12 +827,14 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			size += categories.length;
 		}
 
-		JFieldVar scoresVar = resourceInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, size);
+		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, size, context);
+
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, size);
 
 		JFieldVar weightsVar = null;
 
 		if(weights != null){
-			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+			weightsVar = valuesInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
 		}
 
 		JDirectInitializer codeInitializer = new JDirectInitializer(context);
@@ -961,6 +953,40 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		} finally {
 			context.popOwner();
 		}
+	}
+
+	static
+	private JClassInitializer createClassInitializer(Segmentation segmentation, List<Number[]> scoreValues, TranslationContext context){
+		int count = 0;
+
+		for(Number[] scoreValue : scoreValues){
+			count += scoreValue.length;
+		}
+
+		return createClassInitializer(segmentation, count, context);
+	}
+
+	static
+	private JClassInitializer createClassInitializer(Segmentation segmentation, List<Number[][]> scoreValues, int length, TranslationContext context){
+		int count = 0;
+
+		for(Number[][] scoreValue : scoreValues){
+			count += (scoreValue.length * length);
+		}
+
+		return createClassInitializer(segmentation, count, context);
+	}
+
+	static
+	private JClassInitializer createClassInitializer(Segmentation segmentation, int count, TranslationContext context){
+
+		if(JResourceInitializerFactory.isEnabled(count)){
+			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+			return resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
+		}
+
+		return new JDirectInitializer(context);
 	}
 
 	static

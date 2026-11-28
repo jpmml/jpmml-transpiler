@@ -78,6 +78,7 @@ public class JDirectInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
 	public JFieldVar initNumberList(String name, Class<? extends Number> clazz, List<? extends Number> values){
 		TranslationContext context = getContext();
 
@@ -92,6 +93,7 @@ public class JDirectInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
 	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements){
 		TranslationContext context = getContext();
 
@@ -110,6 +112,7 @@ public class JDirectInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
 	public JFieldVar initNumberMatrixList(String name, Class<? extends Number> clazz, List<Number[][]> elements, int length){
 		TranslationContext context = getContext();
 

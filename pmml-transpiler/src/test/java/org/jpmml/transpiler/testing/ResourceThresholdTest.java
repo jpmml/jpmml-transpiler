@@ -18,6 +18,7 @@
  */
 package org.jpmml.transpiler.testing;
 
+import org.jpmml.evaluator.testing.FloatEquivalence;
 import org.jpmml.evaluator.testing.PMMLEquivalence;
 import org.jpmml.translator.JResourceInitializerFactory;
 import org.junit.jupiter.api.AfterEach;
@@ -51,6 +52,21 @@ public class ResourceThresholdTest extends TranspilerBatchTest implements Algori
 	}
 
 	@Test
+	public void evaluateMultiRandomForestAudit() throws Exception {
+		evaluate("MultiRandomForest", AUDIT);
+	}
+
+	@Test
+	public void evaluateRandomForestAudit() throws Exception {
+		evaluate(RANDOM_FOREST, AUDIT);
+	}
+
+	@Test
+	public void evaluateAdaBoostAuto() throws Exception {
+		evaluate(ADA_BOOST, AUTO);
+	}
+
+	@Test
 	public void evaluateDecisionTreeAuto() throws Exception {
 		evaluate(DECISION_TREE, AUTO);
 	}
@@ -58,5 +74,24 @@ public class ResourceThresholdTest extends TranspilerBatchTest implements Algori
 	@Test
 	public void evaluateMultiDecisionTreeAuto() throws Exception {
 		evaluate("MultiDecisionTree", AUTO);
+	}
+
+	@Test
+	public void evaluateMultiVectorLeafXGBoostAuto() throws Exception {
+		JResourceInitializerFactory.setThreshold(0);
+
+		evaluate("MultiVectorLeafXGBoost", AUTO, new FloatEquivalence(0));
+	}
+
+	@Test
+	public void evaluateVotingEnsembleAuto() throws Exception {
+		evaluate(VOTING_ENSEMBLE, AUTO);
+	}
+
+	@Test
+	public void evaluateGradientBoostingIris() throws Exception {
+		JResourceInitializerFactory.setThreshold(64);
+
+		evaluate(GRADIENT_BOOSTING, IRIS);
 	}
 }
