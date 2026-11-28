@@ -60,6 +60,7 @@ import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.model.visitors.AbstractVisitor;
 import org.jpmml.model.visitors.NodeFilterer;
+import org.jpmml.translator.ConfigurationUtil;
 import org.jpmml.translator.FieldInfoMap;
 import org.jpmml.translator.JCompoundAssignment;
 import org.jpmml.translator.MethodScope;
@@ -553,5 +554,5 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 		return treeModel;
 	}
 
-	public static final int NODE_COUNT_LIMIT = Integer.getInteger(TreeModelBoosterTranslator.class.getName() + "#" + "NODE_COUNT_LIMIT", 1000);
+	public static final int NODE_COUNT_LIMIT = Integer.parseInt(ConfigurationUtil.getProperty(TreeModelBoosterTranslator.class.getName() + "#" + "NODE_COUNT_LIMIT", "1000"));
 }

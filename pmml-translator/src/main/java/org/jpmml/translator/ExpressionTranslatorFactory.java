@@ -76,7 +76,7 @@ public class ExpressionTranslatorFactory extends ServiceFactory<Expression, Expr
 
 	static
 	public boolean isEnabled(){
-		String enabledProperty = System.getProperty(ExpressionTranslatorFactory.class.getName() + "#ENABLED", "true");
+		String enabledProperty = ConfigurationUtil.getProperty(ExpressionTranslatorFactory.class.getName() + "#ENABLED", "true");
 
 		return Boolean.parseBoolean(enabledProperty);
 	}
@@ -85,7 +85,7 @@ public class ExpressionTranslatorFactory extends ServiceFactory<Expression, Expr
 	public void setEnabled(Boolean enabled){
 		String enabledProperty = enabled != null ? enabled.toString() : null;
 
-		System.setProperty(ExpressionTranslatorFactory.class.getName() + "#ENABLED", enabledProperty);
+		ConfigurationUtil.setProperty(ExpressionTranslatorFactory.class.getName() + "#ENABLED", enabledProperty);
 	}
 
 	static

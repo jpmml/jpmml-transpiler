@@ -37,6 +37,7 @@ import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.SimpleArchiveBatch;
 import org.jpmml.model.JavaSerializer;
 import org.jpmml.model.SerializationUtil;
+import org.jpmml.translator.ConfigurationUtil;
 import org.jpmml.translator.visitors.ModelTranslatorVisitorBattery;
 import org.jpmml.transpiler.InMemoryTranspiler;
 import org.jpmml.transpiler.Transpiler;
@@ -45,7 +46,7 @@ import org.jpmml.transpiler.TranspilerTransformer;
 abstract
 public class TranspilerBatch extends SimpleArchiveBatch {
 
-	private String explodedArchiveDir = System.getProperty(TranspilerBatch.class.getName() + "." + "explodedArchiveDir", null);
+	private String explodedArchiveDir = ConfigurationUtil.getProperty(TranspilerBatch.class.getName() + "." + "explodedArchiveDir", null);
 
 
 	public TranspilerBatch(String algorithm, String dataset, Predicate<ResultField> columnFilter, Equivalence<Object> equivalence){

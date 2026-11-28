@@ -55,7 +55,7 @@ public class ModelTranslatorFactory extends ModelManagerFactory<ModelTranslator<
 
 	static
 	public boolean isEnabled(){
-		String enabledProperty = System.getProperty(ModelTranslatorFactory.class.getName() + "#ENABLED", "true");
+		String enabledProperty = ConfigurationUtil.getProperty(ModelTranslatorFactory.class.getName() + "#ENABLED", "true");
 
 		return Boolean.parseBoolean(enabledProperty);
 	}
@@ -64,7 +64,7 @@ public class ModelTranslatorFactory extends ModelManagerFactory<ModelTranslator<
 	public void setEnabled(Boolean enabled){
 		String enabledProperty = enabled != null ? enabled.toString() : null;
 
-		System.setProperty(ModelTranslatorFactory.class.getName() + "#ENABLED", enabledProperty);
+		ConfigurationUtil.setProperty(ModelTranslatorFactory.class.getName() + "#ENABLED", enabledProperty);
 	}
 
 	static

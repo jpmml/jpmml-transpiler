@@ -37,8 +37,7 @@ public class ResourceThresholdTest extends TranspilerBatchTest implements Algori
 
 	@AfterEach
 	public void tearDown(){
-		// XXX
-		System.clearProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD");
+		JResourceInitializerFactory.setThreshold(null);
 	}
 
 	@Test

@@ -40,7 +40,7 @@ public class JResourceInitializerFactory {
 
 	static
 	public Class<? extends JResourceInitializer> getImplementationClass() throws ClassNotFoundException {
-		String implementationClassProperty = System.getProperty(JResourceInitializerFactory.class.getName() + "#IMPLEMENTATION_CLASS", JBinaryFileInitializer.class.getName());
+		String implementationClassProperty = ConfigurationUtil.getProperty(JResourceInitializerFactory.class.getName() + "#IMPLEMENTATION_CLASS", JBinaryFileInitializer.class.getName());
 
 		return (Class)Class.forName(implementationClassProperty);
 	}
@@ -65,7 +65,7 @@ public class JResourceInitializerFactory {
 	public void setImplementationClass(Class<? extends JResourceInitializer> implementationClazz){
 		String implementationClassProperty = implementationClazz != null ? implementationClazz.getName() : null;
 
-		System.setProperty(JResourceInitializerFactory.class.getName() + "#IMPLEMENTATION_CLASS", implementationClassProperty);
+		ConfigurationUtil.setProperty(JResourceInitializerFactory.class.getName() + "#IMPLEMENTATION_CLASS", implementationClassProperty);
 	}
 
 	static
@@ -81,7 +81,7 @@ public class JResourceInitializerFactory {
 
 	static
 	public int getThreshold(){
-		String thresholdProperty = System.getProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", String.valueOf(JResourceInitializerFactory.DEFAULT_THRESHOLD));
+		String thresholdProperty = ConfigurationUtil.getProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", String.valueOf(JResourceInitializerFactory.DEFAULT_THRESHOLD));
 
 		return Integer.parseInt(thresholdProperty);
 	}
@@ -90,7 +90,7 @@ public class JResourceInitializerFactory {
 	public void setThreshold(Integer threshold){
 		String thresholdProperty = threshold != null ? threshold.toString() : null;
 
-		System.setProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", thresholdProperty);
+		ConfigurationUtil.setProperty(JResourceInitializerFactory.class.getName() + "#THRESHOLD", thresholdProperty);
 	}
 
 	static
