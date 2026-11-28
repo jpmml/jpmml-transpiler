@@ -176,7 +176,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		NodeScoreManager scoreManager = new NodeScoreManager(context.ref(Number.class), IdentifierUtil.create("scores", node));
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 
 		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
 
@@ -226,7 +226,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			}
 		};
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 
 		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
 
@@ -262,15 +262,15 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	@Override
-	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects){
-		FieldInfoMap fieldInfos = super.getFieldInfos(bodyObjects);
+	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects, TranslationContext context){
+		FieldInfoMap fieldInfos = super.getFieldInfos(bodyObjects, context);
 
 		ArrayInfoMap arrayInfos = getArrayInfos();
 		if(!arrayInfos.isEmpty()){
 			declareArrayFields(arrayInfos.values());
 		}
 
-		fieldInfos = TreeModelTranslator.enhanceFieldInfos(bodyObjects, fieldInfos, arrayInfos);
+		fieldInfos = TreeModelTranslator.enhanceFieldInfos(bodyObjects, fieldInfos, arrayInfos, context);
 
 		return fieldInfos;
 	}
@@ -286,7 +286,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetFieldNames);
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 
 		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
 
@@ -342,7 +342,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			}
 		};
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 
 		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
 
@@ -668,18 +668,16 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	public FieldInfoMap enhanceFieldInfos(Set<? extends PMMLObject> bodyObjects, FieldInfoMap fieldInfos, ArrayInfoMap arrayInfos){
+	public FieldInfoMap enhanceFieldInfos(Set<? extends PMMLObject> bodyObjects, FieldInfoMap fieldInfos, ArrayInfoMap arrayInfos, TranslationContext context){
 		CountingActiveFieldFinder countingActiveFieldFinder = new CountingActiveFieldFinder();
-		DiscreteValueFinder discreteValueFinder = new DiscreteValueFinder();
 
 		for(PMMLObject bodyObject : bodyObjects){
 			Node node = (Node)bodyObject;
 
 			countingActiveFieldFinder.applyTo(node);
-			discreteValueFinder.applyTo(node);
 		}
 
-		Map<String, Set<Object>> discreteFieldValues = discreteValueFinder.getFieldValues();
+		Map<String, Set<Object>> discreteFieldValues = context.getDiscreteFieldValues();
 
 		Map<ArrayInfo, List<DataField>> arrayInfoElements = new HashMap<>();
 

@@ -207,7 +207,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 	}
 
 	@Override
-	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects){
+	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects, TranslationContext context){
 		Segmentation segmentation = (Segmentation)Iterables.getOnlyElement(bodyObjects);
 
 		Set<Node> nodes = new LinkedHashSet<>();
@@ -221,14 +221,14 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			nodes.add(node);
 		}
 
-		FieldInfoMap fieldInfos = super.getFieldInfos(nodes);
+		FieldInfoMap fieldInfos = super.getFieldInfos(nodes, context);
 
 		ArrayInfoMap arrayInfos = getArrayInfos();
 		if(!arrayInfos.isEmpty()){
 			declareArrayFields(arrayInfos.values());
 		}
 
-		fieldInfos = TreeModelTranslator.enhanceFieldInfos(nodes, fieldInfos, arrayInfos);
+		fieldInfos = TreeModelTranslator.enhanceFieldInfos(nodes, fieldInfos, arrayInfos, context);
 
 		return fieldInfos;
 	}
@@ -241,7 +241,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
 		List<Segment> segments = segmentation.requireSegments();
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation), context);
 
 		AggregatorBuilder aggregatorBuilder = createValueAggregatorBuilder(segmentation, "aggregator", context);
 
@@ -395,7 +395,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
 		List<Segment> segments = segmentation.requireSegments();
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation), context);
 
 		List<TargetField> targetFields = getMultipleTargetFields();
 
@@ -560,7 +560,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
 		List<Segment> segments = segmentation.requireSegments();
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation), context);
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
 
@@ -736,7 +736,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
 		List<Segment> segments = segmentation.requireSegments();
 
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation), context);
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
 

@@ -66,6 +66,7 @@ import org.dmg.pmml.PMML;
 import org.jpmml.evaluator.JavaExpression;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueMap;
+import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.PMMLException;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.translator.tree.TreeModelTranslator;
@@ -87,6 +88,8 @@ public class TranslationContext {
 	private Map<Model, TranslatedModel> translations = new IdentityHashMap<>();
 
 	private Set<String> activeFieldNames = new LinkedHashSet<>();
+
+	private Map<JDefinedClass, Map<String, Set<Object>>> discreteFieldValues = new IdentityHashMap<>();
 
 
 	public TranslationContext(PMML pmml, JCodeModel codeModel){
@@ -738,6 +741,21 @@ public class TranslationContext {
 
 	public Set<String> getActiveFieldNames(){
 		return this.activeFieldNames;
+	}
+
+	public Map<String, Set<Object>> getDiscreteFieldValues(){
+		JDefinedClass owner = getOwner(JavaModel.class);
+
+		Map<String, Set<Object>> result = this.discreteFieldValues.get(owner);
+		if(result == null){
+			throw new IllegalStateException();
+		}
+
+		return result;
+	}
+
+	public void putDiscreteFieldValues(JDefinedClass owner, Map<String, Set<Object>> fieldValues){
+		this.discreteFieldValues.put(owner, fieldValues);
 	}
 
 	static

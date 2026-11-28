@@ -155,7 +155,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
 
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables));
+		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
 
 		RegressionTable regressionTable = Iterables.getOnlyElement(regressionTables);
 
@@ -180,7 +180,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
 
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables));
+		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
 
 		JMethod evaluateListMethod = createEvaluatorMethod(Classification.class, regressionTables, true, context);
 
@@ -219,7 +219,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
 
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables));
+		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
 
 		Map<TargetField, JMethod> result = new LinkedHashMap<>();
 
@@ -250,7 +250,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
 
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables));
+		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
 
 		Map<TargetField, JMethod> result = new LinkedHashMap<>();
 

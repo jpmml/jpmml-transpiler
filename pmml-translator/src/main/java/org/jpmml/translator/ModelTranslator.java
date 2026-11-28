@@ -83,6 +83,7 @@ import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementListException;
 import org.jpmml.model.visitors.ActiveFieldFinder;
 import org.jpmml.model.visitors.FieldResolver;
+import org.jpmml.translator.tree.DiscreteValueFinder;
 
 abstract
 public class ModelTranslator<M extends Model> extends ModelManager<M> {
@@ -106,6 +107,11 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		JDefinedClass javaModelClazz = PMMLObjectUtil.createMemberClass(Modifiers.PUBLIC_STATIC_FINAL, IdentifierUtil.create(JavaModel.class.getSimpleName(), model), context);
 
 		javaModelClazz._extends(JavaModel.class);
+
+		DiscreteValueFinder discreteValueFinder = new DiscreteValueFinder();
+		discreteValueFinder.applyTo(model);
+
+		context.putDiscreteFieldValues(javaModelClazz, discreteValueFinder.getFieldValues());
 
 		Set<String> activeFieldNames = context.getActiveFieldNames();
 		activeFieldNames.clear();
@@ -390,7 +396,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		return evaluateClassificationMethod;
 	}
 
-	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects){
+	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects, TranslationContext context){
 		PMML pmml = getPMML();
 		M model = getModel();
 
@@ -435,7 +441,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			result.create(field);
 		}
 
-		FunctionInvocationContext context = new FunctionInvocationContext(){
+		FunctionInvocationContext functionInvocationContext = new FunctionInvocationContext(){
 
 			@Override
 			public DefineFunction getDefineFunction(String name){
@@ -445,7 +451,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 		Collection<FieldInfo> fieldInfos = new ArrayList<>(result.values());
 		for(FieldInfo fieldInfo : fieldInfos){
-			enhanceFieldInfo(fieldInfo, miningSchema, bodyFields, result, context);
+			enhanceFieldInfo(fieldInfo, miningSchema, bodyFields, result, functionInvocationContext);
 		}
 
 		return result;

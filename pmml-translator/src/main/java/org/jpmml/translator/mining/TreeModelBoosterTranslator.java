@@ -167,7 +167,7 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 
 		Node root = treeModel.getNode();
 
-		FieldInfoMap fieldInfos = modelTranslator.getFieldInfos(Collections.singleton(root));
+		FieldInfoMap fieldInfos = modelTranslator.getFieldInfos(Collections.singleton(root), context);
 
 		JMethod evaluateNodeMethod = createEvaluatorMethod(Value.class, root, true, context);
 
