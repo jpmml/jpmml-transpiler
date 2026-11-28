@@ -497,6 +497,14 @@ public class TranslationContext {
 				block._return(mapField.invoke("getOrDefault").arg(valueExpr).arg(PMMLObjectUtil.createExpression(defaultResult, this)));
 			} else
 
+			if(isFloatingPoint(resultMap.keySet())){
+				JDirectInitializer codeInitializer = new JDirectInitializer(this);
+
+				JFieldVar mapField = codeInitializer.initMap(IdentifierUtil.create("map", Collections.singletonList(resultMap)), resultMap);
+
+				block._return(mapField.invoke("getOrDefault").arg(valueExpr).arg(PMMLObjectUtil.createExpression(defaultResult, this)));
+			} else
+
 			{
 				boolean stringKeys = true;
 
@@ -756,6 +764,23 @@ public class TranslationContext {
 
 	public void putDiscreteFieldValues(JDefinedClass owner, Map<String, Set<Object>> fieldValues){
 		this.discreteFieldValues.put(owner, fieldValues);
+	}
+
+	static
+	private boolean isFloatingPoint(Collection<?> values){
+		Class<?> valueClazz = JResourceInitializer.getValueClass(values);
+
+		if(Objects.equals(Float.class, valueClazz)){
+			return true;
+		} else
+
+		if(Objects.equals(Double.class, valueClazz)){
+			return true;
+		} else
+
+		{
+			return false;
+		}
 	}
 
 	static

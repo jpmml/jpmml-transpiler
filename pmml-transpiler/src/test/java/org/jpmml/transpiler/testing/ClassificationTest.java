@@ -18,6 +18,10 @@
  */
 package org.jpmml.transpiler.testing;
 
+import java.util.function.Predicate;
+
+import com.google.common.base.Equivalence;
+import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.FloatEquivalence;
 import org.jpmml.evaluator.testing.PMMLEquivalence;
 import org.junit.jupiter.api.Test;
@@ -26,6 +30,28 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 
 	public ClassificationTest(){
 		super(new PMMLEquivalence(1e-13, 1e-13));
+	}
+
+	@Override
+	public TranspilerBatch createBatch(String algorithm, String dataset, Predicate<ResultField> columnFilter, Equivalence<Object> equivalence){
+		TranspilerBatch result = new TranspilerBatch(algorithm, dataset, columnFilter, equivalence){
+
+			@Override
+			public ClassificationTest getArchiveBatchTest(){
+				return ClassificationTest.this;
+			}
+
+			@Override
+			public String getInputCsvPath(){
+				String path = super.getInputCsvPath();
+
+				path = path.replace("Cat", "");
+
+				return path;
+			}
+		};
+
+		return result;
 	}
 
 	@Test
@@ -171,6 +197,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateHistGradientBoostingIris() throws Exception {
 		evaluate(HIST_GRADIENT_BOOSTING, IRIS);
+	}
+
+	@Test
+	public void evaluateHistGradientBoostingIrisCat() throws Exception {
+		evaluate(HIST_GRADIENT_BOOSTING, IRIS + "Cat");
 	}
 
 	@Test

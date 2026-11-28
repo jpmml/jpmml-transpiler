@@ -20,7 +20,10 @@ package org.jpmml.translator;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
@@ -74,6 +77,28 @@ public class JDirectInitializer extends JClassInitializer {
 			.toArray(JExpression[]::new);
 
 		constant.init(context.staticInvoke(Arrays.class, "asList", (Object[])literals));
+
+		return constant;
+	}
+
+	public JFieldVar initMap(String name, Map<?, ?> map){
+		TranslationContext context = getContext();
+
+		Class<?> keyClazz = JResourceInitializer.getValueClass(map.keySet());
+		Class<?> valueClazz = JResourceInitializer.getValueClass(map.values());
+
+		JFieldVar constant = createMapConstant(name, context.ref(keyClazz), context.ref(valueClazz), context);
+
+		constant.init(context._new(LinkedHashMap.class));
+
+		JDefinedClass owner = getResourceOwner(context);
+
+		JBlock init = owner.init();
+
+		Collection<? extends Map.Entry<?, ?>> entries = map.entrySet();
+		for(Map.Entry<?, ?> entry : entries){
+			init.add(constant.invoke("put").arg(PMMLObjectUtil.createExpression(entry.getKey(), context)).arg(PMMLObjectUtil.createExpression(entry.getValue(), context)));
+		}
 
 		return constant;
 	}
