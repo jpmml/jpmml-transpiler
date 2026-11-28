@@ -59,7 +59,6 @@ import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Predicate;
 import org.dmg.pmml.SimplePredicate;
 import org.dmg.pmml.SimpleSetPredicate;
-import org.dmg.pmml.Target;
 import org.dmg.pmml.TextIndex;
 import org.dmg.pmml.True;
 import org.dmg.pmml.tree.Node;
@@ -96,7 +95,6 @@ import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
 import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
-import org.jpmml.translator.ValueBuilder;
 import org.jpmml.translator.ValueFactoryRef;
 
 public class TreeModelTranslator extends ModelTranslator<TreeModel> {
@@ -336,47 +334,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return evaluateTreeModelMethod;
-	}
-
-	private JMethod createEvaluateRegressionMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
-		TreeModel treeModel = getModel();
-
-		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateRegressionMethod));
-
-			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
-
-			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
-
-			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
-
-			for(int i = 0; i < targetFields.size(); i++){
-				TargetField targetField = targetFields.get(i);
-
-				ValueBuilder valueBuilder = new ValueBuilder(context)
-					.declare(IdentifierUtil.create("value", targetField.getName()), context.getValueFactoryVariable().newValue(scoresVar.component(JExpr.lit(i))));
-
-				Target target = targetField.getTarget();
-				if(target != null){
-					translateRegressorTarget(treeModel, target, valueBuilder);
-				}
-
-				JVar valueVar = valueBuilder.getVariable();
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
-			}
-
-			// XXX
-			treeModel.setTargets(null);
-
-			context._return(resultsVar);
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateRegressionMethod;
 	}
 
 	private JMethod translateMultiClassifier(TranslationContext context){

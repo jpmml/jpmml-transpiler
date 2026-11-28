@@ -366,6 +366,7 @@ def build_multi_auto(regressor, name):
 if "Auto" in datasets:
 	build_multi_auto(DecisionTreeRegressor(min_samples_leaf = 2, random_state = 13), "MultiDecisionTreeAuto")
 	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
+	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto")
 
 sparsify("Auto")
 

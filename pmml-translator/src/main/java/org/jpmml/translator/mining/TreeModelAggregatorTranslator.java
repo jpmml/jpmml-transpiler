@@ -27,6 +27,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.google.common.collect.Iterables;
+import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
@@ -69,6 +70,7 @@ import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TranslationContext;
 import org.jpmml.translator.ValueFactoryRef;
+import org.jpmml.translator.tree.NodeMultiScoreManager;
 import org.jpmml.translator.tree.NodeScoreDistributionManager;
 import org.jpmml.translator.tree.NodeScoreManager;
 import org.jpmml.translator.tree.Scorer;
@@ -82,13 +84,13 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		MiningFunction miningFunction = miningModel.requireMiningFunction();
 		switch(miningFunction){
 			case REGRESSION:
+				break;
 			case CLASSIFICATION:
+				checkSoleTargetField(miningModel);
 				break;
 			default:
 				throw new UnsupportedAttributeException(miningModel, miningFunction);
 		}
-
-		checkSoleTargetField(miningModel);
 
 		MathContext mathContext = miningModel.getMathContext();
 
@@ -129,6 +131,33 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			@SuppressWarnings("unused")
 			ModelTranslator<?> modelTranslator = newModelTranslator(treeModel);
+		}
+	}
+
+	@Override
+	public void createEvaluateMethod(TranslationContext context){
+
+		if(hasSoleTargetField()){
+			super.createEvaluateMethod(context);
+		} else
+
+		{
+			MiningModel miningModel = getModel();
+
+			List<TargetField> targetFields = getMultipleTargetFields();
+
+			MiningFunction miningFunction = miningModel.requireMiningFunction();
+			switch(miningFunction){
+				case REGRESSION:
+					{
+						JMethod multiRegressorMethod = translateMultiRegressor(context);
+
+						createEvaluateRegressionMethod(multiRegressorMethod, targetFields, context);
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(miningModel, miningFunction);
+			}
 		}
 	}
 
@@ -207,28 +236,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
 
-		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
-
-		AggregatorBuilder aggregatorBuilder = new AggregatorBuilder(context);
-
-		switch(multipleModelMethod){
-			case SUM:
-			case AVERAGE:
-				aggregatorBuilder.construct(ValueAggregator.UnivariateStatistic.class, "aggregator", valueFactoryRef);
-				break;
-			case MEDIAN:
-				aggregatorBuilder.construct(ValueAggregator.Median.class, "aggregator", valueFactoryRef, segments.size());
-				break;
-			case WEIGHTED_SUM:
-			case WEIGHTED_AVERAGE:
-				aggregatorBuilder.construct(ValueAggregator.WeightedUnivariateStatistic.class, "aggregator", valueFactoryRef);
-				break;
-			case WEIGHTED_MEDIAN:
-				aggregatorBuilder.construct(ValueAggregator.WeightedMedian.class, "aggregator", valueFactoryRef, segments.size());
-				break;
-			default:
-				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
-		}
+		AggregatorBuilder aggregatorBuilder = createValueAggregatorBuilder(segmentation, "aggregator", context);
 
 		List<NodeScoreManager> scoreManagers = new ArrayList<>();
 
@@ -353,34 +361,170 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			context.popScope();
 		}
 
-		JVar aggregatorVar = aggregatorBuilder.getVariable();
-
-		JInvocation valueInit;
-
-		switch(multipleModelMethod){
-			case SUM:
-				valueInit = aggregatorVar.invoke("sum");
-				break;
-			case WEIGHTED_SUM:
-				valueInit = aggregatorVar.invoke("weightedSum");
-				break;
-			case AVERAGE:
-				valueInit = aggregatorVar.invoke("average");
-				break;
-			case WEIGHTED_AVERAGE:
-				valueInit = aggregatorVar.invoke("weightedAverage");
-				break;
-			case MEDIAN:
-				valueInit = aggregatorVar.invoke("median");
-				break;
-			case WEIGHTED_MEDIAN:
-				valueInit = aggregatorVar.invoke("weightedMedian");
-				break;
-			default:
-				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
-		}
+		JInvocation valueInit = createValueAggregatorInvocation(segmentation, aggregatorBuilder);
 
 		context._return(valueInit);
+	}
+
+	private JMethod translateMultiRegressor(TranslationContext context){
+		MiningModel miningModel = getModel();
+
+		Segmentation segmentation = miningModel.requireSegmentation();
+
+		JMethod evaluateMethod = createEvaluatorMethod(Number[].class, segmentation, true, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateMethod));
+
+			translateMultiValueAggregatorSegmentation(segmentation, context);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateMethod;
+	}
+
+	private void translateMultiValueAggregatorSegmentation(Segmentation segmentation, TranslationContext context){
+		MiningModel miningModel = getModel();
+
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+		List<Segment> segments = segmentation.requireSegments();
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation));
+
+		List<TargetField> targetFields = getMultipleTargetFields();
+
+		List<String> targetFieldNames = targetFields.stream()
+			.map(TargetField::getName)
+			.collect(Collectors.toList());
+
+		List<AggregatorBuilder> aggregatorBuilders = new ArrayList<>();
+
+		for(TargetField targetField : targetFields){
+			AggregatorBuilder aggregatorBuilder = createValueAggregatorBuilder(segmentation, IdentifierUtil.create("aggregator", targetField.getName()), context);
+
+			aggregatorBuilders.add(aggregatorBuilder);
+		}
+
+		List<NodeMultiScoreManager> multiScoreManagers = new ArrayList<>();
+
+		List<Number> weights = null;
+
+		List<JMethod> methods = new ArrayList<>();
+
+		for(Segment segment : segments){
+			True _true = segment.requirePredicate(True.class);
+			TreeModel treeModel = segment.requireModel(TreeModel.class);
+
+			Node node = treeModel.getNode();
+
+			NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetFieldNames);
+
+			multiScoreManagers.add(multiScoreManager);
+
+			switch(multipleModelMethod){
+				case SUM:
+				case AVERAGE:
+				case MEDIAN:
+					break;
+				case WEIGHTED_SUM:
+				case WEIGHTED_AVERAGE:
+				case WEIGHTED_MEDIAN:
+					{
+						if(weights == null){
+							weights = new ArrayList<>();
+						}
+
+						weights.add(segment.getWeight());
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+
+			JMethod method = createEvaluatorMethod(treeModel, node, multiScoreManager, fieldInfos, context);
+
+			methods.add(method);
+
+			pullUpDerivedFields(miningModel, treeModel);
+		}
+
+		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
+
+		JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+		JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Segmentation.class.getSimpleName(), segmentation), context);
+
+		List<Number[][]> scoreValues = multiScoreManagers.stream()
+			.map(multiScoreManager -> multiScoreManager.getValues())
+			.collect(Collectors.toList());
+
+		JFieldVar scoresVar = resourceInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, targetFields.size());
+
+		JFieldVar weightsVar = null;
+
+		if(weights != null){
+			weightsVar = resourceInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+		}
+
+		JDirectInitializer codeInitializer = new JDirectInitializer(context);
+
+		JFieldVar methodsVar = codeInitializer.initLambdas(IdentifierUtil.create("methods", segmentation), modelFuncInterface, methods);
+
+		JBlock block = context.block();
+
+		try {
+			JForLoop forLoop = block._for();
+
+			JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
+			forLoop.test(loopVar.lt(JExpr.lit(segments.size())));
+			forLoop.update(loopVar.incr());
+
+			JBlock forBlock = forLoop.body();
+
+			context.pushScope(new Scope(forBlock));
+
+			JVar indexExpr = context.declare(int.class, "index", (methodsVar.invoke("get").arg(loopVar)).invoke("apply").arg((context.getArgumentsVariable()).getExpression()));
+
+			context._returnIf(indexExpr.eq(NodeMultiScoreManager.RESULT_MISSING), JExpr._null());
+
+			JVar scoreVar = context.declare(Number[].class, "score", (scoresVar.invoke("get").arg(loopVar)).component(indexExpr));
+
+			for(int i = 0; i < aggregatorBuilders.size(); i++){
+				AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
+
+				JExpression scoreExpr = scoreVar.component(JExpr.lit(i));
+
+				switch(multipleModelMethod){
+					case SUM:
+					case AVERAGE:
+					case MEDIAN:
+						aggregatorBuilder.update("add", scoreExpr);
+						break;
+					case WEIGHTED_SUM:
+					case WEIGHTED_AVERAGE:
+					case WEIGHTED_MEDIAN:
+						JExpression weightExpr = weightsVar.invoke("get").arg(loopVar);
+
+						aggregatorBuilder.update("add", scoreExpr, weightExpr);
+						break;
+					default:
+						throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+				}
+			}
+		} finally {
+			context.popScope();
+		}
+
+		JArray resultArray = JExpr.newArray(context.ref(Number.class));
+
+		for(AggregatorBuilder aggregatorBuilder : aggregatorBuilders){
+			JInvocation valueInit = createValueAggregatorInvocation(segmentation, aggregatorBuilder);
+
+			resultArray.add(valueInit.invoke("getValue"));
+		}
+
+		context._return(resultArray);
 	}
 
 	private void translateProbabilityAggregatorSegmentation(Segmentation segmentation, TranslationContext context){
@@ -556,6 +700,61 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			}
 		} finally {
 			context.popOwner();
+		}
+	}
+
+	static
+	private AggregatorBuilder createValueAggregatorBuilder(Segmentation segmentation, String name, TranslationContext context){
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+		List<Segment> segments = segmentation.requireSegments();
+
+		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+
+		AggregatorBuilder aggregatorBuilder = new AggregatorBuilder(context);
+
+		switch(multipleModelMethod){
+			case SUM:
+			case AVERAGE:
+				aggregatorBuilder.construct(ValueAggregator.UnivariateStatistic.class, name, valueFactoryRef);
+				break;
+			case MEDIAN:
+				aggregatorBuilder.construct(ValueAggregator.Median.class, name, valueFactoryRef, segments.size());
+				break;
+			case WEIGHTED_SUM:
+			case WEIGHTED_AVERAGE:
+				aggregatorBuilder.construct(ValueAggregator.WeightedUnivariateStatistic.class, name, valueFactoryRef);
+				break;
+			case WEIGHTED_MEDIAN:
+				aggregatorBuilder.construct(ValueAggregator.WeightedMedian.class, name, valueFactoryRef, segments.size());
+				break;
+			default:
+				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+		}
+
+		return aggregatorBuilder;
+	}
+
+	static
+	private JInvocation createValueAggregatorInvocation(Segmentation segmentation, AggregatorBuilder aggregatorBuilder){
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+
+		JVar aggregatorVar = aggregatorBuilder.getVariable();
+
+		switch(multipleModelMethod){
+			case SUM:
+				return aggregatorVar.invoke("sum");
+			case WEIGHTED_SUM:
+				return aggregatorVar.invoke("weightedSum");
+			case AVERAGE:
+				return aggregatorVar.invoke("average");
+			case WEIGHTED_AVERAGE:
+				return aggregatorVar.invoke("weightedAverage");
+			case MEDIAN:
+				return aggregatorVar.invoke("median");
+			case WEIGHTED_MEDIAN:
+				return aggregatorVar.invoke("weightedMedian");
+			default:
+				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
 		}
 	}
 }

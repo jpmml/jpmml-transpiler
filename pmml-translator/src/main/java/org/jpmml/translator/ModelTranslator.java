@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -192,6 +193,47 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			JVar valueVar = valueBuilder.getVariable();
 
 			context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), valueVar.invoke("getValue")));
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateRegressionMethod;
+	}
+
+	public JMethod createEvaluateRegressionMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
+		M model = getModel();
+
+		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateRegressionMethod));
+
+			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			for(int i = 0; i < targetFields.size(); i++){
+				TargetField targetField = targetFields.get(i);
+
+				ValueBuilder valueBuilder = new ValueBuilder(context)
+					.declare(IdentifierUtil.create("value", targetField.getName()), context.getValueFactoryVariable().newValue(scoresVar.component(JExpr.lit(i))));
+
+				Target target = targetField.getTarget();
+				if(target != null){
+					translateRegressorTarget(model, target, valueBuilder);
+				}
+
+				JVar valueVar = valueBuilder.getVariable();
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
+			}
+
+			// XXX
+			model.setTargets(null);
+
+			context._return(resultsVar);
 		} finally {
 			context.popScope();
 		}
