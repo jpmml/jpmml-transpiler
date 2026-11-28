@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.134.0"/>
+		<Timestamp>2026-11-27T20:19:37Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="acceleration" optype="continuous" dataType="double"/>
+		<DataField name="mpg" optype="continuous" dataType="double"/>
+		<DataField name="cylinders" optype="categorical" dataType="integer">
+			<Value value="3"/>
+			<Value value="4"/>
+			<Value value="5"/>
+			<Value value="6"/>
+			<Value value="8"/>
+		</DataField>
+		<DataField name="model_year" optype="categorical" dataType="integer">
+			<Value value="70"/>
+			<Value value="71"/>
+			<Value value="72"/>
+			<Value value="73"/>
+			<Value value="74"/>
+			<Value value="75"/>
+			<Value value="76"/>
+			<Value value="77"/>
+			<Value value="78"/>
+			<Value value="79"/>
+			<Value value="80"/>
+			<Value value="81"/>
+			<Value value="82"/>
+		</DataField>
+		<DataField name="origin" optype="categorical" dataType="integer">
+			<Value value="1"/>
+			<Value value="2"/>
+			<Value value="3"/>
+		</DataField>
+		<DataField name="displacement" optype="continuous" dataType="float">
+			<Interval closure="closedClosed" leftMargin="68.0" rightMargin="455.0"/>
+		</DataField>
+		<DataField name="horsepower" optype="continuous" dataType="float">
+			<Interval closure="closedClosed" leftMargin="46.0" rightMargin="230.0"/>
+		</DataField>
+		<DataField name="weight" optype="continuous" dataType="float">
+			<Interval closure="closedClosed" leftMargin="1613.0" rightMargin="5140.0"/>
+		</DataField>
+	</DataDictionary>
+	<TreeModel functionName="regression" algorithmName="sklearn.tree._classes.DecisionTreeRegressor" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+		<MiningSchema>
+			<MiningField name="acceleration" usageType="target"/>
+			<MiningField name="mpg" usageType="target"/>
+			<MiningField name="cylinders" missingValueTreatment="returnInvalid"/>
+			<MiningField name="model_year" missingValueTreatment="returnInvalid"/>
+			<MiningField name="origin" missingValueTreatment="returnInvalid"/>
+			<MiningField name="displacement" missingValueTreatment="asIs"/>
+			<MiningField name="horsepower" missingValueTreatment="asIs"/>
+			<MiningField name="weight" missingValueTreatment="asIs"/>
+		</MiningSchema>
+		<ModelStats>
+			<UnivariateStats field="cylinders">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">3 4 5 6 8</Array>
+					<Array type="int">4 199 3 83 103</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="model_year">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">70 71 72 73 74 75 76 77 78 79 80 81 82</Array>
+					<Array type="int">29 27 28 40 26 30 34 28 36 29 27 28 30</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="origin">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<DiscrStats>
+					<Array type="string">1 2 3</Array>
+					<Array type="int">245 68 79</Array>
+				</DiscrStats>
+			</UnivariateStats>
+			<UnivariateStats field="displacement">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="68.0" maximum="455.0" mean="194.41198979591837" standardDeviation="104.51044418133284" median="151.0" interQuartileRange="170.75"/>
+			</UnivariateStats>
+			<UnivariateStats field="horsepower">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="46.0" maximum="230.0" mean="104.46938775510205" standardDeviation="38.44203271442593" median="93.5" interQuartileRange="51.0"/>
+			</UnivariateStats>
+			<UnivariateStats field="weight">
+				<Counts totalFreq="392" missingFreq="0" invalidFreq="0"/>
+				<NumericInfo minimum="1613.0" maximum="5140.0" mean="2977.5841836734694" standardDeviation="848.3184465698362" median="2803.5" interQuartileRange="1389.5"/>
+			</UnivariateStats>
+		</ModelStats>
+		<Node>
+			<True/>
+			<X-Score targetField="acceleration" value="13.600000000000001"/>
+			<X-Score targetField="mpg" value="24.450000000000003"/>
+			<Node>
+				<SimplePredicate field="cylinders" operator="equal" value="4"/>
+				<X-Score targetField="acceleration" value="23.35"/>
+				<X-Score targetField="mpg" value="23.1"/>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="70.5"/>
+					<X-Score targetField="acceleration" value="17.75"/>
+					<X-Score targetField="mpg" value="30.5"/>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="80"/>
+						<X-Score targetField="acceleration" value="18.433333333333334"/>
+						<X-Score targetField="mpg" value="31.96666666666667"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="94.0"/>
+							<X-Score targetField="acceleration" value="18.549999999999997"/>
+							<X-Score targetField="mpg" value="43.7"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2052.0"/>
+								<X-Score targetField="acceleration" value="15.1"/>
+								<X-Score targetField="mpg" value="40.900000000000006"/>
+								<Node>
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="63.5"/>
+									<X-Score targetField="acceleration" value="17.05"/>
+									<X-Score targetField="mpg" value="33.95"/>
+								</Node>
+							</Node>
+							<Node>
+								<SimplePredicate field="origin" operator="equal" value="2"/>
+								<X-Score targetField="acceleration" value="22.7"/>
+								<X-Score targetField="mpg" value="43.849999999999994"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="72"/>
+						<X-Score targetField="acceleration" value="20.75"/>
+						<X-Score targetField="mpg" value="24.5"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="47.0"/>
+						<X-Score targetField="acceleration" value="20.75"/>
+						<X-Score targetField="mpg" value="26"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="82"/>
+						<X-Score targetField="acceleration" value="17.1"/>
+						<X-Score targetField="mpg" value="35"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="65.0"/>
+							<X-Score targetField="acceleration" value="19.65"/>
+							<X-Score targetField="mpg" value="41"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="1982.5"/>
+							<X-Score targetField="acceleration" value="16.099999999999998"/>
+							<X-Score targetField="mpg" value="33.666666666666664"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="94.5"/>
+							<X-Score targetField="acceleration" value="17.2"/>
+							<X-Score targetField="mpg" value="37.5"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="81"/>
+						<X-Score targetField="acceleration" value="17.8"/>
+						<X-Score targetField="mpg" value="32.3"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="90.0"/>
+							<X-Score targetField="acceleration" value="18.35"/>
+							<X-Score targetField="mpg" value="37.35"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="1925.0"/>
+								<X-Score targetField="acceleration" value="16.466666666666665"/>
+								<X-Score targetField="mpg" value="37.733333333333334"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2055.0"/>
+							<X-Score targetField="acceleration" value="16.1"/>
+							<X-Score targetField="mpg" value="34.25"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="78"/>
+						<X-Score targetField="acceleration" value="16.55"/>
+						<X-Score targetField="mpg" value="29.75"/>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2102.5"/>
+							<X-Score targetField="acceleration" value="19.833333333333332"/>
+							<X-Score targetField="mpg" value="38.43333333333333"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="1892.5"/>
+								<X-Score targetField="acceleration" value="15.399999999999999"/>
+								<X-Score targetField="mpg" value="36.1"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="79"/>
+						<X-Score targetField="acceleration" value="14.266666666666666"/>
+						<X-Score targetField="mpg" value="35.333333333333336"/>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2075.0"/>
+							<X-Score targetField="acceleration" value="17.2"/>
+							<X-Score targetField="mpg" value="32.95"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="origin" operator="equal" value="1"/>
+						<X-Score targetField="acceleration" value="18.75"/>
+						<X-Score targetField="mpg" value="28.25"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="61.5"/>
+							<X-Score targetField="acceleration" value="22.15"/>
+							<X-Score targetField="mpg" value="26.75"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="1829.5"/>
+						<X-Score targetField="acceleration" value="18.533333333333335"/>
+						<X-Score targetField="mpg" value="34"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="55.5"/>
+							<X-Score targetField="acceleration" value="17.133333333333333"/>
+							<X-Score targetField="mpg" value="32.333333333333336"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="origin" operator="equal" value="3"/>
+						<X-Score targetField="acceleration" value="16.9"/>
+						<X-Score targetField="mpg" value="32.75"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="74"/>
+							<X-Score targetField="acceleration" value="19.666666666666668"/>
+							<X-Score targetField="mpg" value="31.666666666666668"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.0"/>
+							<X-Score targetField="acceleration" value="17.45"/>
+							<X-Score targetField="mpg" value="30.75"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="63.5"/>
+						<X-Score targetField="acceleration" value="19.25"/>
+						<X-Score targetField="mpg" value="28"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="1981.5"/>
+						<X-Score targetField="acceleration" value="14.566666666666668"/>
+						<X-Score targetField="mpg" value="28"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="2219.5"/>
+					<X-Score targetField="acceleration" value="15.9"/>
+					<X-Score targetField="mpg" value="28"/>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="80"/>
+						<X-Score targetField="acceleration" value="15.25"/>
+						<X-Score targetField="mpg" value="37.9"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="82"/>
+						<X-Score targetField="acceleration" value="14.766666666666666"/>
+						<X-Score targetField="mpg" value="36"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2087.5"/>
+						<X-Score targetField="acceleration" value="15.15"/>
+						<X-Score targetField="mpg" value="34.6"/>
+						<Node>
+							<SimplePredicate field="origin" operator="equal" value="2"/>
+							<X-Score targetField="acceleration" value="13.35"/>
+							<X-Score targetField="mpg" value="29.25"/>
+							<Node>
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="93.0"/>
+								<X-Score targetField="acceleration" value="14.466666666666667"/>
+								<X-Score targetField="mpg" value="31.133333333333336"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="81"/>
+						<X-Score targetField="acceleration" value="14.3"/>
+						<X-Score targetField="mpg" value="33.35"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="77"/>
+						<X-Score targetField="acceleration" value="14.45"/>
+						<X-Score targetField="mpg" value="30.25"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2161.0"/>
+						<X-Score targetField="acceleration" value="15.5"/>
+						<X-Score targetField="mpg" value="27"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="84.0"/>
+							<X-Score targetField="acceleration" value="15.966666666666667"/>
+							<X-Score targetField="mpg" value="27"/>
+							<Node>
+								<SimplePredicate field="origin" operator="equal" value="2"/>
+								<X-Score targetField="acceleration" value="15.5"/>
+								<X-Score targetField="mpg" value="24"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="71"/>
+							<X-Score targetField="acceleration" value="14.25"/>
+							<X-Score targetField="mpg" value="27.5"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="81.5"/>
+						<X-Score targetField="acceleration" value="15.5"/>
+						<X-Score targetField="mpg" value="28.5"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="model_year" operator="equal" value="80"/>
+					<X-Score targetField="acceleration" value="19.1"/>
+					<X-Score targetField="mpg" value="25.35"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2610.0"/>
+						<X-Score targetField="acceleration" value="15.05"/>
+						<X-Score targetField="mpg" value="36"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="81.5"/>
+							<X-Score targetField="acceleration" value="16.566666666666666"/>
+							<X-Score targetField="mpg" value="31.966666666666665"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2835.0"/>
+						<X-Score targetField="acceleration" value="15.466666666666667"/>
+						<X-Score targetField="mpg" value="28.566666666666666"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="model_year" operator="equal" value="82"/>
+					<X-Score targetField="acceleration" value="17.65"/>
+					<X-Score targetField="mpg" value="27"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2460.0"/>
+						<X-Score targetField="acceleration" value="14.200000000000001"/>
+						<X-Score targetField="mpg" value="34"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="127.5"/>
+						<X-Score targetField="acceleration" value="19.1"/>
+						<X-Score targetField="mpg" value="27.5"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="86.5"/>
+							<X-Score targetField="acceleration" value="18.066666666666666"/>
+							<X-Score targetField="mpg" value="30"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2700.0"/>
+						<X-Score targetField="acceleration" value="14.799999999999999"/>
+						<X-Score targetField="mpg" value="29"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="145.5"/>
+						<X-Score targetField="acceleration" value="16"/>
+						<X-Score targetField="mpg" value="25.5"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="model_year" operator="equal" value="81"/>
+					<X-Score targetField="acceleration" value="19.35"/>
+					<X-Score targetField="mpg" value="29.85"/>
+					<Node>
+						<SimplePredicate field="origin" operator="equal" value="1"/>
+						<X-Score targetField="acceleration" value="15.399999999999999"/>
+						<X-Score targetField="mpg" value="26.200000000000003"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="143.0"/>
+							<X-Score targetField="acceleration" value="14.3"/>
+							<X-Score targetField="mpg" value="28.6"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="119.5"/>
+						<X-Score targetField="acceleration" value="15.8"/>
+						<X-Score targetField="mpg" value="32.65"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="2775.0"/>
+					<X-Score targetField="acceleration" value="13.85"/>
+					<X-Score targetField="mpg" value="25.75"/>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="79"/>
+						<X-Score targetField="acceleration" value="14.733333333333334"/>
+						<X-Score targetField="mpg" value="29.766666666666666"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="73"/>
+						<X-Score targetField="acceleration" value="14"/>
+						<X-Score targetField="mpg" value="22"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.0"/>
+							<X-Score targetField="acceleration" value="19"/>
+							<X-Score targetField="mpg" value="20"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2480.5"/>
+							<X-Score targetField="acceleration" value="16"/>
+							<X-Score targetField="mpg" value="24"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="111.5"/>
+						<X-Score targetField="acceleration" value="15.166666666666666"/>
+						<X-Score targetField="mpg" value="28.3"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="70"/>
+							<X-Score targetField="acceleration" value="16.5"/>
+							<X-Score targetField="mpg" value="24.666666666666668"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="101.5"/>
+							<X-Score targetField="acceleration" value="17.633333333333333"/>
+							<X-Score targetField="mpg" value="26.666666666666668"/>
+							<Node>
+								<SimplePredicate field="origin" operator="equal" value="2"/>
+								<X-Score targetField="acceleration" value="15.5"/>
+								<X-Score targetField="mpg" value="25.5"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="72"/>
+						<X-Score targetField="acceleration" value="18.75"/>
+						<X-Score targetField="mpg" value="21"/>
+						<Node>
+							<SimplePredicate field="origin" operator="equal" value="3"/>
+							<X-Score targetField="acceleration" value="15"/>
+							<X-Score targetField="mpg" value="23.5"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2401.5"/>
+							<X-Score targetField="acceleration" value="16.25"/>
+							<X-Score targetField="mpg" value="21.5"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2336.0"/>
+						<X-Score targetField="acceleration" value="15.233333333333334"/>
+						<X-Score targetField="mpg" value="26.900000000000002"/>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="2231.0"/>
+							<X-Score targetField="acceleration" value="14.966666666666667"/>
+							<X-Score targetField="mpg" value="24.333333333333332"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="origin" operator="equal" value="2"/>
+							<X-Score targetField="acceleration" value="13.25"/>
+							<X-Score targetField="mpg" value="26"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="origin" operator="equal" value="1"/>
+						<X-Score targetField="acceleration" value="16.35"/>
+						<X-Score targetField="mpg" value="23.85"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="76"/>
+							<X-Score targetField="acceleration" value="14.25"/>
+							<X-Score targetField="mpg" value="25.75"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="79.0"/>
+							<X-Score targetField="acceleration" value="18.166666666666668"/>
+							<X-Score targetField="mpg" value="23.333333333333332"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="145.5"/>
+							<X-Score targetField="acceleration" value="15.600000000000001"/>
+							<X-Score targetField="mpg" value="25.3"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2679.5"/>
+								<X-Score targetField="acceleration" value="16.75"/>
+								<X-Score targetField="mpg" value="24.5"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2552.5"/>
+						<X-Score targetField="acceleration" value="15.666666666666666"/>
+						<X-Score targetField="mpg" value="24"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="78"/>
+							<X-Score targetField="acceleration" value="14.850000000000001"/>
+							<X-Score targetField="mpg" value="22.5"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="origin" operator="equal" value="2"/>
+						<X-Score targetField="acceleration" value="13.766666666666666"/>
+						<X-Score targetField="mpg" value="23.166666666666668"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="3170.0"/>
+					<X-Score targetField="acceleration" value="15.1"/>
+					<X-Score targetField="mpg" value="21"/>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="93.0"/>
+						<X-Score targetField="acceleration" value="17.15"/>
+						<X-Score targetField="mpg" value="22.65"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="87.5"/>
+							<X-Score targetField="acceleration" value="18.55"/>
+							<X-Score targetField="mpg" value="22.4"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="2939.0"/>
+						<X-Score targetField="acceleration" value="15.233333333333334"/>
+						<X-Score targetField="mpg" value="19.533333333333335"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node>
+				<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
+				<X-Score targetField="acceleration" value="15.3"/>
+				<X-Score targetField="mpg" value="16"/>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="3018.0"/>
+					<X-Score targetField="acceleration" value="16"/>
+					<X-Score targetField="mpg" value="19.5"/>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="87.5"/>
+						<X-Score targetField="acceleration" value="17.3"/>
+						<X-Score targetField="mpg" value="31"/>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3001.0"/>
+							<X-Score targetField="acceleration" value="17"/>
+							<X-Score targetField="mpg" value="20"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2957.5"/>
+								<X-Score targetField="acceleration" value="17.95"/>
+								<X-Score targetField="mpg" value="28.7"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="79"/>
+						<X-Score targetField="acceleration" value="12.100000000000001"/>
+						<X-Score targetField="mpg" value="27.8"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="81"/>
+						<X-Score targetField="acceleration" value="13"/>
+						<X-Score targetField="mpg" value="24.366666666666664"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="82"/>
+						<X-Score targetField="acceleration" value="15.549999999999999"/>
+						<X-Score targetField="mpg" value="23.5"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="198.5"/>
+						<X-Score targetField="acceleration" value="15.75"/>
+						<X-Score targetField="mpg" value="22.5"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="184.5"/>
+							<X-Score targetField="acceleration" value="15.299999999999999"/>
+							<X-Score targetField="mpg" value="19.099999999999998"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="2822.5"/>
+								<X-Score targetField="acceleration" value="13.666666666666666"/>
+								<X-Score targetField="mpg" value="20.833333333333332"/>
+								<Node>
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2375.0"/>
+									<X-Score targetField="acceleration" value="13.5"/>
+									<X-Score targetField="mpg" value="18.5"/>
+								</Node>
+								<Node>
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.5"/>
+									<X-Score targetField="acceleration" value="13.5"/>
+									<X-Score targetField="mpg" value="22.85"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="71"/>
+						<X-Score targetField="acceleration" value="13.25"/>
+						<X-Score targetField="mpg" value="18.5"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="73"/>
+						<X-Score targetField="acceleration" value="15.5"/>
+						<X-Score targetField="mpg" value="18"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="70"/>
+						<X-Score targetField="acceleration" value="15.25"/>
+						<X-Score targetField="mpg" value="19.5"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="model_year" operator="equal" value="81"/>
+					<X-Score targetField="acceleration" value="17.133333333333336"/>
+					<X-Score targetField="mpg" value="22.2"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="3287.5"/>
+						<X-Score targetField="acceleration" value="18.35"/>
+						<X-Score targetField="mpg" value="25.45"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="model_year" operator="equal" value="79"/>
+					<X-Score targetField="acceleration" value="16.2"/>
+					<X-Score targetField="mpg" value="21.1"/>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="100.0"/>
+						<X-Score targetField="acceleration" value="20.166666666666668"/>
+						<X-Score targetField="mpg" value="23.166666666666668"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="cylinders" operator="equal" value="6"/>
+						<X-Score targetField="acceleration" value="16"/>
+						<X-Score targetField="mpg" value="21.05"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="3431.0"/>
+					<X-Score targetField="acceleration" value="14"/>
+					<X-Score targetField="mpg" value="21"/>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
+						<X-Score targetField="acceleration" value="14.3"/>
+						<X-Score targetField="mpg" value="19"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="76"/>
+							<X-Score targetField="acceleration" value="16.5"/>
+							<X-Score targetField="mpg" value="22.25"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="107.5"/>
+							<X-Score targetField="acceleration" value="17.799999999999997"/>
+							<X-Score targetField="mpg" value="19.8"/>
+							<Node>
+								<SimplePredicate field="model_year" operator="equal" value="78"/>
+								<X-Score targetField="acceleration" value="16.5"/>
+								<X-Score targetField="mpg" value="20"/>
+								<Node>
+									<SimplePredicate field="displacement" operator="lessOrEqual" value="228.0"/>
+									<X-Score targetField="acceleration" value="17.366666666666664"/>
+									<X-Score targetField="mpg" value="20.599999999999998"/>
+								</Node>
+							</Node>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3334.5"/>
+								<X-Score targetField="acceleration" value="16"/>
+								<X-Score targetField="mpg" value="18"/>
+								<Node>
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="97.5"/>
+									<X-Score targetField="acceleration" value="16.5"/>
+									<X-Score targetField="mpg" value="19.333333333333332"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="102.5"/>
+						<X-Score targetField="acceleration" value="18.099999999999998"/>
+						<X-Score targetField="mpg" value="15.833333333333334"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="71"/>
+							<X-Score targetField="acceleration" value="15.5"/>
+							<X-Score targetField="mpg" value="18"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3292.0"/>
+								<X-Score targetField="acceleration" value="14.75"/>
+								<X-Score targetField="mpg" value="18.5"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="73"/>
+							<X-Score targetField="acceleration" value="17.25"/>
+							<X-Score targetField="mpg" value="17"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="78"/>
+						<X-Score targetField="acceleration" value="15.3"/>
+						<X-Score targetField="mpg" value="19"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="86.5"/>
+					<X-Score targetField="acceleration" value="21"/>
+					<X-Score targetField="mpg" value="16.5"/>
+				</Node>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="115.0"/>
+					<X-Score targetField="acceleration" value="19"/>
+					<X-Score targetField="mpg" value="16"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="3690.5"/>
+						<X-Score targetField="acceleration" value="17.2"/>
+						<X-Score targetField="mpg" value="19.166666666666668"/>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3522.5"/>
+							<X-Score targetField="acceleration" value="15.966666666666667"/>
+							<X-Score targetField="mpg" value="17.166666666666668"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="74"/>
+							<X-Score targetField="acceleration" value="17.25"/>
+							<X-Score targetField="mpg" value="17"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3625.0"/>
+							<X-Score targetField="acceleration" value="18.96666666666667"/>
+							<X-Score targetField="mpg" value="18.76666666666667"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="240.5"/>
+						<X-Score targetField="acceleration" value="20"/>
+						<X-Score targetField="mpg" value="17.5"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="254.0"/>
+						<X-Score targetField="acceleration" value="17.75"/>
+						<X-Score targetField="mpg" value="16"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node>
+				<SimplePredicate field="origin" operator="equal" value="1"/>
+				<X-Score targetField="acceleration" value="10.666666666666666"/>
+				<X-Score targetField="mpg" value="13"/>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="156.5"/>
+					<X-Score targetField="acceleration" value="13"/>
+					<X-Score targetField="mpg" value="12"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="3745.0"/>
+						<X-Score targetField="acceleration" value="11.5"/>
+						<X-Score targetField="mpg" value="15.5"/>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="78"/>
+							<X-Score targetField="acceleration" value="13"/>
+							<X-Score targetField="mpg" value="19.799999999999997"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3497.5"/>
+								<X-Score targetField="acceleration" value="12.2"/>
+								<X-Score targetField="mpg" value="18.65"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3416.0"/>
+							<X-Score targetField="acceleration" value="11.5"/>
+							<X-Score targetField="mpg" value="14"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="135.0"/>
+							<X-Score targetField="acceleration" value="12.7"/>
+							<X-Score targetField="mpg" value="17.8"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3560.5"/>
+							<X-Score targetField="acceleration" value="11.166666666666666"/>
+							<X-Score targetField="mpg" value="17"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="79"/>
+						<X-Score targetField="acceleration" value="13.5"/>
+						<X-Score targetField="mpg" value="16.833333333333332"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="350.5"/>
+							<X-Score targetField="acceleration" value="15.166666666666666"/>
+							<X-Score targetField="mpg" value="17.366666666666667"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="4226.0"/>
+						<X-Score targetField="acceleration" value="13.25"/>
+						<X-Score targetField="mpg" value="14"/>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="138.5"/>
+							<X-Score targetField="acceleration" value="14.5"/>
+							<X-Score targetField="mpg" value="13.333333333333334"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="horsepower" operator="lessOrEqual" value="142.5"/>
+							<X-Score targetField="acceleration" value="13.566666666666668"/>
+							<X-Score targetField="mpg" value="17"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="77"/>
+							<X-Score targetField="acceleration" value="13.1"/>
+							<X-Score targetField="mpg" value="16.5"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4066.0"/>
+							<X-Score targetField="acceleration" value="12.75"/>
+							<X-Score targetField="mpg" value="14"/>
+							<Node>
+								<SimplePredicate field="model_year" operator="equal" value="76"/>
+								<X-Score targetField="acceleration" value="13.066666666666668"/>
+								<X-Score targetField="mpg" value="13"/>
+							</Node>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3834.5"/>
+								<X-Score targetField="acceleration" value="11"/>
+								<X-Score targetField="mpg" value="15"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="model_year" operator="equal" value="76"/>
+							<X-Score targetField="acceleration" value="12.9"/>
+							<X-Score targetField="mpg" value="15.25"/>
+						</Node>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="350.5"/>
+							<X-Score targetField="acceleration" value="13"/>
+							<X-Score targetField="mpg" value="14.5"/>
+							<Node>
+								<SimplePredicate field="model_year" operator="equal" value="72"/>
+								<X-Score targetField="acceleration" value="13.75"/>
+								<X-Score targetField="mpg" value="14.5"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="displacement" operator="lessOrEqual" value="375.5"/>
+						<X-Score targetField="acceleration" value="13.833333333333334"/>
+						<X-Score targetField="mpg" value="13.333333333333334"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="311.0"/>
+							<X-Score targetField="acceleration" value="15.45"/>
+							<X-Score targetField="mpg" value="14.5"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="4294.5"/>
+								<X-Score targetField="acceleration" value="15.75"/>
+								<X-Score targetField="mpg" value="13.5"/>
+							</Node>
+						</Node>
+						<Node>
+							<SimplePredicate field="weight" operator="lessOrEqual" value="4500.0"/>
+							<X-Score targetField="acceleration" value="14.25"/>
+							<X-Score targetField="mpg" value="15.5"/>
+							<Node>
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="334.0"/>
+								<X-Score targetField="acceleration" value="14.166666666666666"/>
+								<X-Score targetField="mpg" value="14.666666666666666"/>
+							</Node>
+						</Node>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="weight" operator="lessOrEqual" value="4358.5"/>
+					<X-Score targetField="acceleration" value="11.649999999999999"/>
+					<X-Score targetField="mpg" value="15.75"/>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="70"/>
+						<X-Score targetField="acceleration" value="9.166666666666666"/>
+						<X-Score targetField="mpg" value="14"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="434.5"/>
+							<X-Score targetField="acceleration" value="10"/>
+							<X-Score targetField="mpg" value="15"/>
+							<Node>
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3651.0"/>
+								<X-Score targetField="acceleration" value="9"/>
+								<X-Score targetField="mpg" value="14.5"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="73"/>
+						<X-Score targetField="acceleration" value="10.25"/>
+						<X-Score targetField="mpg" value="14.5"/>
+						<Node>
+							<SimplePredicate field="displacement" operator="lessOrEqual" value="355.0"/>
+							<X-Score targetField="acceleration" value="12"/>
+							<X-Score targetField="mpg" value="12"/>
+						</Node>
+					</Node>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="4187.0"/>
+						<X-Score targetField="acceleration" value="12.4"/>
+						<X-Score targetField="mpg" value="16.6"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="172.5"/>
+						<X-Score targetField="acceleration" value="12"/>
+						<X-Score targetField="mpg" value="13.5"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="displacement" operator="lessOrEqual" value="312.5"/>
+					<X-Score targetField="acceleration" value="16.75"/>
+					<X-Score targetField="mpg" value="9.5"/>
+				</Node>
+				<Node>
+					<SimplePredicate field="displacement" operator="lessOrEqual" value="371.5"/>
+					<X-Score targetField="acceleration" value="13"/>
+					<X-Score targetField="mpg" value="12.333333333333334"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="4381.0"/>
+						<X-Score targetField="acceleration" value="12.55"/>
+						<X-Score targetField="mpg" value="14.75"/>
+					</Node>
+					<Node>
+						<SimplePredicate field="model_year" operator="equal" value="70"/>
+						<X-Score targetField="acceleration" value="13.75"/>
+						<X-Score targetField="mpg" value="10.5"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="177.5"/>
+					<X-Score targetField="acceleration" value="12.166666666666666"/>
+					<X-Score targetField="mpg" value="12.666666666666666"/>
+					<Node>
+						<SimplePredicate field="weight" operator="lessOrEqual" value="4707.0"/>
+						<X-Score targetField="acceleration" value="11.666666666666666"/>
+						<X-Score targetField="mpg" value="14.666666666666666"/>
+					</Node>
+				</Node>
+				<Node>
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="211.5"/>
+					<X-Score targetField="acceleration" value="11.25"/>
+					<X-Score targetField="mpg" value="11.5"/>
+					<Node>
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="194.0"/>
+						<X-Score targetField="acceleration" value="12"/>
+						<X-Score targetField="mpg" value="12.5"/>
+					</Node>
+				</Node>
+			</Node>
+		</Node>
+		<ModelVerification recordCount="3">
+			<VerificationFields>
+				<VerificationField field="cylinders" column="data:cylinders"/>
+				<VerificationField field="displacement" column="data:displacement"/>
+				<VerificationField field="horsepower" column="data:horsepower"/>
+				<VerificationField field="weight" column="data:weight"/>
+				<VerificationField field="model_year" column="data:model_year"/>
+				<VerificationField field="origin" column="data:origin"/>
+				<VerificationField field="acceleration" column="data:acceleration" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+				<VerificationField field="mpg" column="data:mpg" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+			</VerificationFields>
+			<InlineTable>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>258.0</data:displacement>
+					<data:horsepower>110.0</data:horsepower>
+					<data:weight>2962.0</data:weight>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>13.25</data:acceleration>
+					<data:mpg>18.5</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>6.0</data:cylinders>
+					<data:displacement>198.0</data:displacement>
+					<data:horsepower>95.0</data:horsepower>
+					<data:weight>2904.0</data:weight>
+					<data:model_year>73.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>15.75</data:acceleration>
+					<data:mpg>22.5</data:mpg>
+				</row>
+				<row>
+					<data:cylinders>8.0</data:cylinders>
+					<data:displacement>350.0</data:displacement>
+					<data:horsepower>165.0</data:horsepower>
+					<data:weight>4209.0</data:weight>
+					<data:model_year>71.0</data:model_year>
+					<data:origin>1.0</data:origin>
+					<data:acceleration>12.0</data:acceleration>
+					<data:mpg>13.5</data:mpg>
+				</row>
+			</InlineTable>
+		</ModelVerification>
+	</TreeModel>
+</PMML>

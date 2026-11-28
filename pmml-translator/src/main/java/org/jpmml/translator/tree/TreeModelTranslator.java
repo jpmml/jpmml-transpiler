@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +41,7 @@ import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
+import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
@@ -49,12 +51,14 @@ import org.dmg.pmml.DataType;
 import org.dmg.pmml.False;
 import org.dmg.pmml.Field;
 import org.dmg.pmml.HasFieldReference;
+import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.OpType;
 import org.dmg.pmml.PMML;
 import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Predicate;
 import org.dmg.pmml.SimplePredicate;
 import org.dmg.pmml.SimpleSetPredicate;
+import org.dmg.pmml.Target;
 import org.dmg.pmml.TextIndex;
 import org.dmg.pmml.True;
 import org.dmg.pmml.tree.Node;
@@ -62,6 +66,7 @@ import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.evaluator.Classification;
 import org.jpmml.evaluator.ProbabilityDistribution;
+import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TokenizedString;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.java.JavaModel;
@@ -91,6 +96,7 @@ import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
 import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
+import org.jpmml.translator.ValueBuilder;
 import org.jpmml.translator.ValueFactoryRef;
 import org.jpmml.translator.ValueMapBuilder;
 
@@ -117,12 +123,35 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
 		}
 
-		checkSoleTargetField(treeModel);
+		MiningFunction miningFunction = treeModel.requireMiningFunction();
+		switch(miningFunction){
+			case REGRESSION:
+				break;
+			default:
+				checkSoleTargetField(treeModel);
+				break;
+		}
 
 		Node root = treeModel.requireNode();
 
 		@SuppressWarnings("unused")
 		True _true = root.requirePredicate(True.class);
+	}
+
+	@Override
+	public void createEvaluateMethod(TranslationContext context){
+
+		if(hasSoleTargetField()){
+			super.createEvaluateMethod(context);
+		} else
+
+		{
+			List<TargetField> targetFields = getMultipleTargetFields();
+
+			JMethod multiRegressorMethod = translateMultiRegressor(context);
+
+			createEvaluateRegressionMethod(multiRegressorMethod, targetFields, context);
+		}
 	}
 
 	@Override
@@ -241,6 +270,95 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		fieldInfos = TreeModelTranslator.enhanceFieldInfos(bodyObjects, fieldInfos, arrayInfos);
 
 		return fieldInfos;
+	}
+
+	private JMethod translateMultiRegressor(TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		Node node = treeModel.getNode();
+
+		List<String> targetFieldNames = getMultipleTargetFields().stream()
+			.map(TargetField::getName)
+			.collect(Collectors.toList());
+
+		JDefinedClass owner = context.getOwner();
+
+		NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetFieldNames){
+
+			{
+				initArrayVar(owner);
+				initArray();
+			}
+		};
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node));
+
+		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateNodeMethod));
+
+			translateNode(treeModel, node, multiScoreManager, fieldInfos, context);
+		} finally {
+			context.popScope();
+		}
+
+		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Number[].class, treeModel, false, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateTreeModelMethod));
+
+			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
+
+			context._returnIf(indexVar.eq(NodeMultiScoreManager.RESULT_MISSING), JExpr._null());
+
+			context._return(multiScoreManager.getComponent(indexVar));
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateTreeModelMethod;
+	}
+
+	private JMethod createEvaluateRegressionMethod(JMethod evaluateMethod, List<TargetField> targetFields, TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		JMethod evaluateRegressionMethod = createEvaluatorMethod("evaluateRegression", context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateRegressionMethod));
+
+			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
+
+			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
+
+			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
+
+			for(int i = 0; i < targetFields.size(); i++){
+				TargetField targetField = targetFields.get(i);
+
+				ValueBuilder valueBuilder = new ValueBuilder(context)
+					.declare(IdentifierUtil.create("value", targetField.getName()), context.getValueFactoryVariable().newValue(scoresVar.component(JExpr.lit(i))));
+
+				Target target = targetField.getTarget();
+				if(target != null){
+					translateRegressorTarget(treeModel, target, valueBuilder);
+				}
+
+				JVar valueVar = valueBuilder.getVariable();
+
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
+			}
+
+			// XXX
+			treeModel.setTargets(null);
+
+			context._return(resultsVar);
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateRegressionMethod;
 	}
 
 	static

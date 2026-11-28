@@ -339,6 +339,7 @@ def build_multi_auto(regressor, name):
 	store_csv(acceleration_mpg, name)
 
 if "Auto" in datasets:
+	build_multi_auto(DecisionTreeRegressor(min_samples_leaf = 2, random_state = 13), "MultiDecisionTreeAuto")
 	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
 
 sparsify("Auto")
