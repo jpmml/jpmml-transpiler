@@ -39,6 +39,11 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateDecisionTreeAutoNA() throws Exception {
+		evaluate(DECISION_TREE, AUTO_NA);
+	}
+
+	@Test
 	public void evaluateGradientBoostingAuto() throws Exception {
 		evaluate(GRADIENT_BOOSTING, AUTO);
 	}
@@ -74,6 +79,11 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateMultiDecisionTreeAutoNA() throws Exception {
+		evaluate("MultiDecisionTree", AUTO_NA);
+	}
+
+	@Test
 	public void evaluateMultiLinearRegressionAuto() throws Exception {
 		evaluate("MultiLinearRegression", AUTO);
 	}
@@ -84,18 +94,38 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateMultiRandomForestAutoNA() throws Exception {
+		evaluate("MultiRandomForest", AUTO_NA);
+	}
+
+	@Test
 	public void evaluateMultiScalarLeafXGBoostAuto() throws Exception {
-		evaluate("MultiScalarLeafXGBoost", AUTO, new FloatEquivalence(2));
+		evaluate("MultiScalarLeafXGBoost", AUTO, new FloatEquivalence(0));
+	}
+
+	@Test
+	public void evaluateMultiScalarLeafXGBoostAutoNA() throws Exception {
+		evaluate("MultiScalarLeafXGBoost", AUTO_NA, new FloatEquivalence(0));
 	}
 
 	@Test
 	public void evaluateMultiVectorLeafXGBoostAuto() throws Exception {
-		evaluate("MultiVectorLeafXGBoost", AUTO, new FloatEquivalence(2));
+		evaluate("MultiVectorLeafXGBoost", AUTO, new FloatEquivalence(0));
+	}
+
+	@Test
+	public void evaluateMultiVectorLeafXGBoostAutoNA() throws Exception {
+		evaluate("MultiVectorLeafXGBoost", AUTO_NA, new FloatEquivalence(0));
 	}
 
 	@Test
 	public void evaluateRandomForestAuto() throws Exception {
 		evaluate(RANDOM_FOREST, AUTO);
+	}
+
+	@Test
+	public void evaluateRandomForestAutoNA() throws Exception {
+		evaluate(RANDOM_FOREST, AUTO_NA);
 	}
 
 	@Test
@@ -110,11 +140,11 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 
 	@Test
 	public void evaluateXGBoostAuto() throws Exception {
-		evaluate(XGBOOST, AUTO, new FloatEquivalence(2));
+		evaluate(XGBOOST, AUTO, new FloatEquivalence(0));
 	}
 
 	@Test
 	public void evaluateXGBoostAutoNA() throws Exception {
-		evaluate(XGBOOST, AUTO_NA, new FloatEquivalence(2));
+		evaluate(XGBOOST, AUTO_NA, new FloatEquivalence(0));
 	}
 }

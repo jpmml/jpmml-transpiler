@@ -39,6 +39,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateDecisionTreeAuditNA() throws Exception {
+		evaluate(DECISION_TREE, AUDIT_NA);
+	}
+
+	@Test
 	public void evaluateGradientBoostingAudit() throws Exception {
 		evaluate(GRADIENT_BOOSTING, AUDIT);
 	}
@@ -69,13 +74,28 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateMultiDecisionTreeAuditNA() throws Exception {
+		evaluate("MultiDecisionTree", AUDIT_NA);
+	}
+
+	@Test
 	public void evaluateMultiRandomForestAudit() throws Exception {
 		evaluate("MultiRandomForest", AUDIT);
 	}
 
 	@Test
+	public void evaluateMultiRandomForestAuditNA() throws Exception {
+		evaluate("MultiRandomForest", AUDIT_NA);
+	}
+
+	@Test
 	public void evaluateMultiScalarLeafXGBoostAudit() throws Exception {
-		evaluate("MultiScalarLeafXGBoost", AUDIT, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(8 + 1));
+		evaluate("MultiScalarLeafXGBoost", AUDIT, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(9));
+	}
+
+	@Test
+	public void evaluateMultiScalarLeafXGBoostAuditNA() throws Exception {
+		evaluate("MultiScalarLeafXGBoost", AUDIT_NA, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(10));
 	}
 
 	@Test
@@ -84,8 +104,18 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateMultiVectorLeafXGBoostAuditNA() throws Exception {
+		evaluate("MultiVectorLeafXGBoost", AUDIT_NA, excludeFields("probability(Gender, 0)", "probability(Adjusted, 0)"), new FloatEquivalence(8));
+	}
+
+	@Test
 	public void evaluateRandomForestAudit() throws Exception {
 		evaluate(RANDOM_FOREST, AUDIT);
+	}
+
+	@Test
+	public void evaluateRandomForestAuditNA() throws Exception {
+		evaluate(RANDOM_FOREST, AUDIT_NA);
 	}
 
 	@Test
@@ -95,12 +125,12 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 
 	@Test
 	public void evaluateXGBoostAudit() throws Exception {
-		evaluate(XGBOOST, AUDIT, excludeFields(AUDIT_PROBABILITY_FALSE), new FloatEquivalence(8 + 4));
+		evaluate(XGBOOST, AUDIT, excludeFields(AUDIT_PROBABILITY_FALSE), new FloatEquivalence(9));
 	}
 
 	@Test
 	public void evaluateXGBoostAuditNA() throws Exception {
-		evaluate(XGBOOST, AUDIT_NA, excludeFields(AUDIT_PROBABILITY_FALSE), new FloatEquivalence(8 + 4));
+		evaluate(XGBOOST, AUDIT_NA, excludeFields(AUDIT_PROBABILITY_FALSE), new FloatEquivalence(9));
 	}
 
 	@Test
@@ -125,7 +155,7 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 
 	@Test
 	public void evaluateXGBoostSentiment() throws Exception {
-		evaluate(XGBOOST, SENTIMENT, excludeFields(SENTIMENT_PROBABILITY_FALSE), new FloatEquivalence(8 + 4));
+		evaluate(XGBOOST, SENTIMENT, excludeFields(SENTIMENT_PROBABILITY_FALSE), new FloatEquivalence(11));
 	}
 
 	@Test
@@ -160,6 +190,6 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 
 	@Test
 	public void evaluateXGBoostIris() throws Exception {
-		evaluate(XGBOOST, IRIS, new FloatEquivalence(8 + 2));
+		evaluate(XGBOOST, IRIS, new FloatEquivalence(7));
 	}
 }

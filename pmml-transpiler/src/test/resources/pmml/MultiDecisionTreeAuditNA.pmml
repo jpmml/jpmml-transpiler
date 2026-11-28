@@ -1,0 +1,1457 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.134.0"/>
+		<Timestamp>2026-11-28T12:22:58Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="Gender" optype="categorical" dataType="string">
+			<Value value="Female"/>
+			<Value value="Male"/>
+		</DataField>
+		<DataField name="Adjusted" optype="categorical" dataType="integer">
+			<Value value="0"/>
+			<Value value="1"/>
+		</DataField>
+		<DataField name="Employment" optype="categorical" dataType="string"/>
+		<DataField name="Education" optype="categorical" dataType="string"/>
+		<DataField name="Marital" optype="categorical" dataType="string"/>
+		<DataField name="Occupation" optype="categorical" dataType="string"/>
+		<DataField name="Age" optype="continuous" dataType="float"/>
+		<DataField name="Income" optype="continuous" dataType="float"/>
+		<DataField name="Hours" optype="continuous" dataType="float"/>
+	</DataDictionary>
+	<TreeModel functionName="classification" algorithmName="sklearn.tree._classes.DecisionTreeClassifier" noTrueChildStrategy="returnLastPrediction">
+		<MiningSchema>
+			<MiningField name="Gender" usageType="target"/>
+			<MiningField name="Adjusted" usageType="target"/>
+			<MiningField name="Employment" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Education" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Marital" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Occupation" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Age" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Income" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Hours" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+		</MiningSchema>
+		<Output>
+			<OutputField name="probability(Gender, Female)" optype="continuous" dataType="double" targetField="Gender" feature="probability" value="Female"/>
+			<OutputField name="probability(Gender, Male)" optype="continuous" dataType="double" targetField="Gender" feature="probability" value="Male"/>
+			<OutputField name="probability(Adjusted, 0)" optype="continuous" dataType="double" targetField="Adjusted" feature="probability" value="0"/>
+			<OutputField name="probability(Adjusted, 1)" optype="continuous" dataType="double" targetField="Adjusted" feature="probability" value="1"/>
+		</Output>
+		<Node recordCount="13">
+			<True/>
+			<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+			<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+			<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="13"/>
+			<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+			<Node recordCount="7">
+				<SimplePredicate field="Marital" operator="equal" value="Married"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+				<Node recordCount="7">
+					<SimplePredicate field="Income" operator="greaterThan" value="79680.65"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					<Node recordCount="9">
+						<SimplePredicate field="Income" operator="greaterThan" value="220646.34"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="324720.7"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+					</Node>
+					<Node recordCount="9">
+						<SimplePredicate field="Age" operator="greaterThan" value="43.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="9"/>
+					</Node>
+					<Node recordCount="10">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="17">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="INF"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="17"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="17"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="26086.465"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+						<Node recordCount="7">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="12.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+						<Node recordCount="7">
+							<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Age" operator="greaterThan" value="33.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="58885.75"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+					</Node>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="51052.473"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="greaterThan" value="37620.11"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+							<Node recordCount="11">
+								<SimplePredicate field="Age" operator="lessOrEqual" value="52.0"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+							</Node>
+						</Node>
+						<Node recordCount="15">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="44.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="15"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="15"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							<Node recordCount="12">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="24816.375"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+							</Node>
+						</Node>
+						<Node recordCount="12">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="39.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="22900.709"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="greaterThan" value="33333.375"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Age" operator="greaterThan" value="37.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+						<Node recordCount="8">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="43.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="greaterThan" value="49.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+					<Node recordCount="10">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="12">
+					<SimplePredicate field="Age" operator="greaterThan" value="36.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					<Node recordCount="10">
+						<SimplePredicate field="Income" operator="greaterThan" value="12177.295"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="10"/>
+						<Node recordCount="26">
+							<SimplePredicate field="Employment" operator="isMissing"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="26"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="26"/>
+							<Node recordCount="8">
+								<SimplePredicate field="Age" operator="greaterThan" value="52.5"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+							</Node>
+							<Node recordCount="7">
+								<SimplePredicate field="Income" operator="greaterThan" value="38938.734"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+							</Node>
+						</Node>
+						<Node recordCount="8">
+							<SimplePredicate field="Employment" operator="equal" value="Consultant"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							<Node recordCount="7">
+								<SimplePredicate field="Hours" operator="lessOrEqual" value="75.0"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+							</Node>
+						</Node>
+						<Node recordCount="13">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="13"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="13"/>
+						</Node>
+						<Node recordCount="13">
+							<SimplePredicate field="Income" operator="greaterThan" value="39303.59"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="13"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="10"/>
+							<Node recordCount="12">
+								<SimplePredicate field="Occupation" operator="isMissing"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+							</Node>
+							<Node recordCount="9">
+								<SimplePredicate field="Age" operator="greaterThan" value="50.0"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="0"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="9"/>
+							</Node>
+						</Node>
+						<Node recordCount="13">
+							<SimplePredicate field="Income" operator="greaterThan" value="30793.158"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="13"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+							<Node recordCount="8">
+								<SimplePredicate field="Age" operator="lessOrEqual" value="52.5"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+							</Node>
+						</Node>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="25419.805"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+							<Node recordCount="8">
+								<SimplePredicate field="Age" operator="greaterThan" value="46.5"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+							</Node>
+						</Node>
+						<Node recordCount="8">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="47.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+						</Node>
+					</Node>
+					<Node recordCount="11">
+						<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+						<Node recordCount="8">
+							<SimplePredicate field="Education" operator="isMissing"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+						</Node>
+					</Node>
+					<Node recordCount="9">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="INF"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="12">
+						<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="8"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Employment" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Occupation" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="42.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					</Node>
+				</Node>
+				<Node recordCount="13">
+					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="13"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+					<Node recordCount="13">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="13"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="12"/>
+						<Node recordCount="8">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="32.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node recordCount="8">
+					<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="greaterThan" value="27417.266"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+					</Node>
+					<Node recordCount="9">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="35.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="6"/>
+					</Node>
+				</Node>
+				<Node recordCount="14">
+					<SimplePredicate field="Age" operator="greaterThan" value="32.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="14"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="14"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="9">
+						<SimplePredicate field="Education" operator="isNotMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Age" operator="greaterThan" value="35.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Income" operator="lessOrEqual" value="33848.55"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					<Node recordCount="10">
+						<SimplePredicate field="Hours" operator="greaterThan" value="39.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+						<Node recordCount="10">
+							<SimplePredicate field="Occupation" operator="isMissing"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="greaterThan" value="21278.494"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="27825.834"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Income" operator="greaterThan" value="37154.324"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+					<Node recordCount="8">
+						<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					</Node>
+					<Node recordCount="11">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="50321.39"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="49.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					</Node>
+				</Node>
+				<Node recordCount="10">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+					<Node recordCount="9">
+						<SimplePredicate field="Occupation" operator="isNotMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node recordCount="7">
+				<SimplePredicate field="Marital" operator="isMissing"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				<Node recordCount="10">
+					<SimplePredicate field="Income" operator="lessOrEqual" value="66524.58"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="25.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							<Node recordCount="7">
+								<SimplePredicate field="Hours" operator="greaterThan" value="29.0"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							</Node>
+						</Node>
+						<Node recordCount="9">
+							<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+						<Node recordCount="8">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="28.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+						</Node>
+						<Node recordCount="13">
+							<SimplePredicate field="Income" operator="greaterThan" value="48442.1"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="13"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+						<Node recordCount="11">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="39.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						<Node recordCount="9">
+							<SimplePredicate field="Employment" operator="equal" value="Private"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="1"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="8"/>
+						</Node>
+					</Node>
+					<Node recordCount="9">
+						<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="16193.25"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="greaterThan" value="44.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+						<Node recordCount="9">
+							<SimplePredicate field="Age" operator="greaterThan" value="42.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="56.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="12">
+							<SimplePredicate field="Age" operator="greaterThan" value="45.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="11"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="8"/>
+						</Node>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="41.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="46903.26"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="41971.914"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Education" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="26981.639"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="35.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="greaterThan" value="31.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="212130.69"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+					</Node>
+					<Node recordCount="12">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="98508.85"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="86696.76"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+				</Node>
+				<Node recordCount="13">
+					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="greaterThan" value="103356.47"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node recordCount="12">
+					<SimplePredicate field="Age" operator="greaterThan" value="45.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="7"/>
+					<Node recordCount="10">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="10">
+					<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="5"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Hours" operator="greaterThan" value="37.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Occupation" operator="equal" value="Sales"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="49.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="13">
+					<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="13"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+				<Node recordCount="8">
+					<SimplePredicate field="Occupation" operator="isMissing"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="8">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="31.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="greaterThan" value="25.0"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="10">
+						<SimplePredicate field="Age" operator="greaterThan" value="36.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="96349.93"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="12">
+					<SimplePredicate field="Income" operator="greaterThan" value="79722.84"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="12"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="148707.27"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="10">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="37.0"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+				</Node>
+			</Node>
+			<Node recordCount="7">
+				<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+				<Node recordCount="24">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="45.0"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="24"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="24"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="8">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="88735.26"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="13">
+					<SimplePredicate field="Income" operator="greaterThan" value="22905.01"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="13"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+			</Node>
+			<Node recordCount="8">
+				<SimplePredicate field="Marital" operator="equal" value="Absent"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="5"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				<Node recordCount="7">
+					<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					<Node recordCount="11">
+						<SimplePredicate field="Hours" operator="greaterThan" value="37.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="25.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+						<Node recordCount="9">
+							<SimplePredicate field="Income" operator="greaterThan" value="64995.797"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="10">
+						<SimplePredicate field="Hours" operator="greaterThan" value="22.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="10"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="215217.6"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="12">
+					<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="5"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="41.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Employment" operator="equal" value="Private"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="5"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+							<Node recordCount="10">
+								<SimplePredicate field="Income" operator="greaterThan" value="85617.76"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							</Node>
+						</Node>
+						<Node recordCount="8">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="110138.11"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="11">
+						<SimplePredicate field="Income" operator="greaterThan" value="50864.434"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					</Node>
+				</Node>
+				<Node recordCount="12">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="27.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="11">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="93137.875"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="15.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="22.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="231112.56"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							<Node recordCount="7">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="122562.21"/>
+								<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+								<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+								<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+								<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="11">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="19.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="9">
+						<SimplePredicate field="Occupation" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="29.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="26.0"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="41.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+				<Node recordCount="21">
+					<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="21"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="21"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="64059.1"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Income" operator="greaterThan" value="124695.67"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="24.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="8">
+						<SimplePredicate field="Occupation" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="11">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="158309.75"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+					<Node recordCount="18">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="18"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="18"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="127290.68"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="22.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="10">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="195442.39"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node recordCount="8">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="32.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="11">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="26.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="8">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="112673.945"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Hours" operator="greaterThan" value="37.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+						</Node>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Education" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Income" operator="lessOrEqual" value="68376.53"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="1"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="8"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Employment" operator="isMissing"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+				<Node recordCount="10">
+					<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+				</Node>
+				<Node recordCount="8">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="greaterThan" value="100867.29"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="7">
+						<SimplePredicate field="Education" operator="isMissing"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node recordCount="8">
+				<SimplePredicate field="Income" operator="lessOrEqual" value="123316.16"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="8"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="4"/>
+				<Node recordCount="12">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="44.0"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="37203.8"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="9">
+						<SimplePredicate field="Age" operator="greaterThan" value="47.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="9"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+						<Node recordCount="7">
+							<SimplePredicate field="Age" operator="greaterThan" value="57.5"/>
+							<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+							<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+							<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+							<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+						</Node>
+					</Node>
+					<Node recordCount="10">
+						<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+					<Node recordCount="12">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="70858.56"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="11"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+					<Node recordCount="13">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="42.0"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="12"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="13"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Income" operator="greaterThan" value="93852.664"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="0"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					<Node recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="47.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="4"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="3"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Marital" operator="equal" value="Unmarried"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="1"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+				</Node>
+				<Node recordCount="10">
+					<SimplePredicate field="Employment" operator="equal" value="Private"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="3"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="10"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="9">
+						<SimplePredicate field="Age" operator="greaterThan" value="34.5"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Age" operator="greaterThan" value="47.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+				</Node>
+				<Node recordCount="7">
+					<SimplePredicate field="Income" operator="greaterThan" value="67517.914"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="2"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="5"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+				</Node>
+			</Node>
+			<Node recordCount="12">
+				<SimplePredicate field="Hours" operator="greaterThan" value="42.0"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+			</Node>
+			<Node recordCount="12">
+				<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="6"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="6"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+			</Node>
+			<Node recordCount="25">
+				<SimplePredicate field="Income" operator="lessOrEqual" value="241707.03"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="25"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="25"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				<Node recordCount="12">
+					<SimplePredicate field="Hours" operator="greaterThan" value="39.0"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="10"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="12"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+					<Node recordCount="8">
+						<SimplePredicate field="Income" operator="greaterThan" value="174974.55"/>
+						<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+						<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+						<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+						<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="1"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node recordCount="8">
+				<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="4"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+			</Node>
+			<Node recordCount="7">
+				<SimplePredicate field="Age" operator="lessOrEqual" value="44.0"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				<Node recordCount="7">
+					<SimplePredicate field="Age" operator="greaterThan" value="39.5"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="3"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="4"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="7"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+				<Node recordCount="9">
+					<SimplePredicate field="Employment" operator="equal" value="Private"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="7"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="2"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="9"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				</Node>
+			</Node>
+			<Node recordCount="17">
+				<SimplePredicate field="Hours" operator="greaterThan" value="22.5"/>
+				<ScoreDistribution x-targetField="Gender" value="Female" recordCount="17"/>
+				<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+				<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="17"/>
+				<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="0"/>
+				<Node recordCount="8">
+					<SimplePredicate field="Marital" operator="equal" value="Widowed"/>
+					<ScoreDistribution x-targetField="Gender" value="Female" recordCount="8"/>
+					<ScoreDistribution x-targetField="Gender" value="Male" recordCount="0"/>
+					<ScoreDistribution x-targetField="Adjusted" value="0" recordCount="6"/>
+					<ScoreDistribution x-targetField="Adjusted" value="1" recordCount="2"/>
+				</Node>
+			</Node>
+		</Node>
+	</TreeModel>
+</PMML>

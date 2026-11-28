@@ -158,10 +158,15 @@ def build_multi_audit(classifier, name, **pmml_options):
 		("classifier", classifier)
 	])
 	audit_multi_X = audit_X.drop(["Gender"], axis = 1)
-	if isinstance(classifier, XGBClassifier):
-		audit_multi_y = pandas.concat((audit_X["Gender"].map({"Female" : 0, "Male" : 1}), audit_y), axis = 1)
+	# Ensure that all labels are dense
+	if name.endswith("NA"):
+		audit_dense_X, audit_dense_y = load_audit("Audit")
 	else:
-		audit_multi_y = pandas.concat((audit_X["Gender"], audit_y.astype(str)), axis = 1)
+		audit_dense_X, audit_dense_y = audit_X, audit_y
+	if isinstance(classifier, XGBClassifier):
+		audit_multi_y = pandas.concat((audit_dense_X["Gender"].map({"Female" : 0, "Male" : 1}), audit_dense_y), axis = 1)
+	else:
+		audit_multi_y = pandas.concat((audit_dense_X["Gender"], audit_dense_y.astype(str)), axis = 1)
 	pipeline.fit(audit_multi_X, audit_multi_y)
 	classes = classifier.classes_
 	if isinstance(classifier, XGBClassifier):
@@ -192,9 +197,17 @@ audit_X, audit_y = load_audit("AuditNA")
 # XXX
 audit_X = audit_X.drop(["Deductions"], axis = 1)
 
-if ("Audit" in datasets) or ("AuditNA" in datasets):
+if "Audit" in datasets:
+	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAuditNA", allow_missing = True)
 	build_audit(LGBMClassifier(objective = "binary", n_estimators = 71, random_state = 13), "LightGBMAuditNA")
+	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAuditNA", allow_missing = True)
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAuditNA", compact = True, input_float = True)
+
+if "Audit" in datasets:
+	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAuditNA", allow_missing = True)
+	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAuditNA", allow_missing = True)
+	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuditNA", compact = True, input_float = True)
+	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuditNA", compact = True, input_float = True)
 
 def load_sentiment(name):
 	df = load_csv(name)
@@ -382,7 +395,12 @@ def build_multi_auto(regressor, name, **pmml_options):
 		("regressor", regressor)
 	])
 	auto_multi_X = auto_X.drop(["acceleration"], axis = 1)
-	auto_multi_y = pandas.concat((auto_X["acceleration"], auto_y), axis = 1)
+	# Ensure that all labels are dense
+	if name.endswith("NA"):
+		auto_dense_X, auto_dense_y = load_auto("Auto")
+	else:
+		auto_dense_X, auto_dense_y = auto_X, auto_y
+	auto_multi_y = pandas.concat((auto_dense_X["acceleration"], auto_dense_y), axis = 1)
 	pipeline.fit(auto_multi_X, auto_multi_y)
 	if isinstance(regressor, XGBRegressor):
 		pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13), precision = 1e-5, zeroThreshold = 1e-5)
@@ -409,6 +427,14 @@ auto_X["cylinders"] = auto_X["cylinders"].astype(pandas.StringDtype()).astype(ob
 auto_X["model_year"] = auto_X["model_year"].astype(pandas.StringDtype()).astype(object)
 auto_X["origin"] = auto_X["origin"].astype(pandas.StringDtype()).astype(object)
 
-if ("Auto" in datasets) or ("AutoNA" in datasets):
+if "Auto" in datasets:
+	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAutoNA", allow_missing = True)
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAutoNA")
+	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAutoNA", allow_missing = True)
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAutoNA", compact = True, input_float = True)
+
+if "Auto" in datasets:
+	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAutoNA", allow_missing = True)
+	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAutoNA", allow_missing = True)
+	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAutoNA", compact = True, input_float = True)
+	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAutoNA", compact = True, input_float = True)
