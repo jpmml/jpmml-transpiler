@@ -24,17 +24,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import com.sun.codemodel.JArray;
-import com.sun.codemodel.JExpr;
-import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JType;
 import org.dmg.pmml.Score;
 import org.dmg.pmml.tree.Node;
 import org.jpmml.model.InvalidElementListException;
-import org.jpmml.translator.ArraySetManager;
-import org.jpmml.translator.TranslationContext;
 
-public class NodeMultiScoreManager extends ArraySetManager<List<Number>> implements Scorer<List<Number>> {
+public class NodeMultiScoreManager extends ListArraySetManager {
 
 	private List<String> targetFieldNames = null;
 
@@ -79,50 +74,6 @@ public class NodeMultiScoreManager extends ArraySetManager<List<Number>> impleme
 		return result;
 	}
 
-	@Override
-	public void yield(List<Number> scores, TranslationContext context){
-		context._return(createIndexExpression(scores));
-	}
-
-	@Override
-	public void yieldIf(JExpression expression, List<Number> scores, TranslationContext context){
-		context._returnIf(expression, createIndexExpression(scores));
-	}
-
-	@Override
-	public JExpression createExpression(List<Number> scores){
-		JType componentType = getComponentType();
-
-		JArray array = JExpr.newArray(componentType.elementType());
-
-		for(Number score : scores){
-			JExpression elementExpr = ScorerUtil.format(score);
-
-			array = array.add(elementExpr);
-		}
-
-		return array;
-	}
-
-	public JExpression createIndexExpression(List<Number> scores){
-
-		if(scores == null){
-			return NodeMultiScoreManager.RESULT_MISSING;
-		}
-
-		return JExpr.lit(getOrInsert(scores));
-	}
-
-	public Number[][] getValues(){
-		List<List<Number>> elements = getElements();
-
-		Number[][] result = elements.stream()
-			.map(element -> element.toArray(new Number[element.size()]))
-			.toArray(Number[][]::new);
-
-		return result;
-	}
-
 	public List<String> getTargetFieldNames(){
 		return this.targetFieldNames;
 	}
@@ -130,6 +81,4 @@ public class NodeMultiScoreManager extends ArraySetManager<List<Number>> impleme
 	private void setTargetFieldNames(List<String> targetFieldNames){
 		this.targetFieldNames = Objects.requireNonNull(targetFieldNames);
 	}
-
-	public static final JExpression RESULT_MISSING = JExpr.lit(-1);
 }

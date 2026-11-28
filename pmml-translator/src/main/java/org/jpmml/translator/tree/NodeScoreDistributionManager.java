@@ -22,9 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import com.sun.codemodel.JArray;
-import com.sun.codemodel.JExpr;
-import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JType;
 import org.dmg.pmml.ScoreDistribution;
 import org.dmg.pmml.tree.Node;
@@ -32,11 +29,9 @@ import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.ValueUtil;
-import org.jpmml.translator.ArraySetManager;
-import org.jpmml.translator.TranslationContext;
 
 abstract
-public class NodeScoreDistributionManager<V extends Number> extends ArraySetManager<List<Number>> implements Scorer<List<Number>> {
+public class NodeScoreDistributionManager<V extends Number> extends ListArraySetManager {
 
 	private Object[] categories = null;
 
@@ -88,50 +83,6 @@ public class NodeScoreDistributionManager<V extends Number> extends ArraySetMana
 		return result;
 	}
 
-	@Override
-	public void yield(List<Number> probabilities, TranslationContext context){
-		context._return(createIndexExpression(probabilities));
-	}
-
-	@Override
-	public void yieldIf(JExpression expression, List<Number> probabilities, TranslationContext context){
-		context._returnIf(expression, createIndexExpression(probabilities));
-	}
-
-	@Override
-	public JExpression createExpression(List<Number> probabilities){
-		JType componentType = getComponentType();
-
-		JArray array = JExpr.newArray(componentType.elementType());
-
-		for(Number probability : probabilities){
-			JExpression elementExpr = ScorerUtil.format(probability);
-
-			array = array.add(elementExpr);
-		}
-
-		return array;
-	}
-
-	public JExpression createIndexExpression(List<Number> probabilities){
-
-		if(probabilities == null){
-			return NodeScoreDistributionManager.RESULT_MISSING;
-		}
-
-		return JExpr.lit(getOrInsert(probabilities));
-	}
-
-	public Number[][] getValues(){
-		List<List<Number>> elements = getElements();
-
-		Number[][] result = elements.stream()
-			.map(element -> element.toArray(new Number[element.size()]))
-			.toArray(Number[][]::new);
-
-		return result;
-	}
-
 	public Object[] getCategories(){
 		return this.categories;
 	}
@@ -139,6 +90,4 @@ public class NodeScoreDistributionManager<V extends Number> extends ArraySetMana
 	private void setCategories(Object[] categories){
 		this.categories = Objects.requireNonNull(categories);
 	}
-
-	public static final JExpression RESULT_MISSING = JExpr.lit(-1);
 }
