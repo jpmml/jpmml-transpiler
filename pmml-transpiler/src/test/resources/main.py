@@ -140,7 +140,7 @@ if "Audit" in datasets:
 	build_audit(SelectFirstClassifier([("private", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['Consultant', 'Private', 'SelfEmp']"), ("public", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['PSFederal', 'PSLocal', 'PSState', 'Volunteer']")]), "SelectFirstAudit")
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAudit", compact = True, input_float = True)
 
-def build_multi_audit(classifier, name):
+def build_multi_audit(classifier, name, **pmml_options):
 	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
 	cont_columns = ["Age", "Income", "Hours"]
 	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
@@ -154,6 +154,7 @@ def build_multi_audit(classifier, name):
 	audit_multi_X = audit_X.drop(["Gender"], axis = 1)
 	audit_multi_y = pandas.concat((audit_X["Gender"], audit_y.astype(str)), axis = 1)
 	pipeline.fit(audit_multi_X, audit_multi_y)
+	pipeline.configure(**pmml_options)
 	store_pmml(pipeline, name)
 	gender_adjusted = DataFrame(pipeline.predict(audit_multi_X), columns = ["Gender", "Adjusted"])
 	gender_adjusted_proba = pipeline.predict_proba(audit_multi_X)
@@ -163,7 +164,7 @@ def build_multi_audit(classifier, name):
 	store_csv(gender_adjusted, name)
 
 if "Audit" in datasets:
-	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 2, random_state = 13), "MultiDecisionTreeAudit")
+	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAudit", compact = False, flat = True)
 
 sparsify("Audit")
 
@@ -344,7 +345,7 @@ if "Auto" in datasets:
 	build_auto(VotingRegressor(estimators = [("major", DecisionTreeRegressor(max_depth = 8, random_state = 13)), ("minor", ExtraTreeRegressor(max_depth = 5, random_state = 13))], weights = [0.7, 0.3]), "VotingEnsembleAuto")
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAuto", compact = True, input_float = True)
 
-def build_multi_auto(regressor, name):
+def build_multi_auto(regressor, name, **pmml_options):
 	cat_columns = ["cylinders", "model_year", "origin"]
 	cont_columns = ["displacement", "horsepower", "weight"]
 	cat_mappings = [([cat_column], [cat_domain(name), OneHotEncoder(sparse_output = False)]) for cat_column in cat_columns]
@@ -359,14 +360,15 @@ def build_multi_auto(regressor, name):
 	auto_multi_y = pandas.concat((auto_X["acceleration"], auto_y), axis = 1)
 	pipeline.fit(auto_multi_X, auto_multi_y)
 	pipeline.verify(auto_multi_X.sample(n = 3, random_state = 13))
+	pipeline.configure(**pmml_options)
 	store_pmml(pipeline, name)
 	acceleration_mpg = DataFrame(pipeline.predict(auto_multi_X), columns = ["acceleration", "mpg"])
 	store_csv(acceleration_mpg, name)
 
 if "Auto" in datasets:
-	build_multi_auto(DecisionTreeRegressor(min_samples_leaf = 2, random_state = 13), "MultiDecisionTreeAuto")
+	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAuto", compact = False, flat = True)
 	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
-	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto")
+	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto", compact = False, flat = False)
 
 sparsify("Auto")
 
