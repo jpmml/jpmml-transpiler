@@ -336,13 +336,13 @@ public class PMMLObjectUtil {
 		if((PMMLObject.class).isAssignableFrom(clazz)){
 			PMMLObject pmmlObject = (PMMLObject)value;
 
-			if((True.INSTANCE).equals(pmmlObject)){
+			if(Objects.equals(True.INSTANCE, pmmlObject)){
 				JClass trueClass = context.ref(True.class);
 
 				return trueClass.staticRef("INSTANCE");
 			} else
 
-			if((False.INSTANCE).equals(pmmlObject)){
+			if(Objects.equals(False.INSTANCE, pmmlObject)){
 				JClass falseClass = context.ref(False.class);
 
 				return falseClass.staticRef("INSTANCE");

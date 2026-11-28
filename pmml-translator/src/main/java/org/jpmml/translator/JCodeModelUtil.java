@@ -36,7 +36,7 @@ public class JCodeModelUtil {
 		for(Iterator<JDefinedClass> it = clazz.classes(); it.hasNext(); ){
 			JDefinedClass nestedClazz = it.next();
 
-			if((name).equals(nestedClazz.name())){
+			if(Objects.equals(name, nestedClazz.name())){
 				return nestedClazz;
 			}
 		}

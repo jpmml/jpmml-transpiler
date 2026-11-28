@@ -234,7 +234,7 @@ public class TranslationContext {
 		JVar variable;
 
 		// XXX
-		if(("Arguments").equals(owner.name())){
+		if(Objects.equals("Arguments", owner.name())){
 
 			try {
 				Constructor<JVar> constuctor = JVar.class.getDeclaredConstructor(JMods.class, JType.class, String.class, JExpression.class);
@@ -744,6 +744,6 @@ public class TranslationContext {
 	private boolean isSubclass(Class<?> clazz, JDefinedClass owner){
 		JClass superClazz = owner._extends();
 
-		return (clazz.getName()).equals(superClazz.fullName());
+		return Objects.equals(clazz.getName(), superClazz.fullName());
 	}
 }

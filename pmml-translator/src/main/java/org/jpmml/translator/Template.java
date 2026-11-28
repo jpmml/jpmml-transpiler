@@ -151,7 +151,7 @@ public class Template {
 
 		for(Field instanceField : instanceFields){
 
-			if((name).equals(instanceField.getName())){
+			if(Objects.equals(name, instanceField.getName())){
 				return instanceField;
 			}
 		}

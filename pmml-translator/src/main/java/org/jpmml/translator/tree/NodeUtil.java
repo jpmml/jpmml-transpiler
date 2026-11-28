@@ -19,6 +19,7 @@
 package org.jpmml.translator.tree;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.dmg.pmml.Extension;
 import org.dmg.pmml.tree.Node;
@@ -36,7 +37,7 @@ public class NodeUtil {
 
 			for(Extension extension : extensions){
 
-				if((name).equals(extension.getName())){
+				if(Objects.equals(name, extension.getName())){
 					return extension.getValue();
 				}
 			}

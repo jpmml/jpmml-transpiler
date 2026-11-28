@@ -19,6 +19,7 @@
 package org.jpmml.translator;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.dmg.pmml.Apply;
 import org.dmg.pmml.Constant;
@@ -95,7 +96,7 @@ public class FunctionInvocationUtil {
 		String function = apply.requireFunction();
 		List<Expression> expressions = apply.getExpressions();
 
-		if((PMMLFunctions.MULTIPLY).equals(function) && expressions.size() == 2){
+		if(Objects.equals(PMMLFunctions.MULTIPLY, function) && expressions.size() == 2){
 			FunctionInvocation functionInvocation = match(expressions.get(0), context);
 
 			if(functionInvocation instanceof FunctionInvocation.Tf){

@@ -27,6 +27,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -175,7 +176,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 			JClass valueClazz = context.ref(Value.class);
 
-			if(!((evaluateMethod.type()).erasure()).equals(valueClazz)){
+			if(!Objects.equals(valueClazz, (evaluateMethod.type()).erasure())){
 				methodInvocation = context.getValueFactoryVariable().newValue(methodInvocation);
 			}
 

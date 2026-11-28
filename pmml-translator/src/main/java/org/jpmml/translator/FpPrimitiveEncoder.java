@@ -21,6 +21,7 @@ package org.jpmml.translator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JCodeModel;
@@ -260,11 +261,11 @@ public class FpPrimitiveEncoder implements Encoder {
 	protected JExpression fpNanValue(JPrimitiveType returnType, TranslationContext context){
 		JCodeModel codeModel = context.getCodeModel();
 
-		if((codeModel.FLOAT).equals(returnType)){
+		if(Objects.equals(codeModel.FLOAT, returnType)){
 			return FpPrimitiveEncoder.NAN_VALUE_FLOAT;
 		} else
 
-		if((codeModel.DOUBLE).equals(returnType)){
+		if(Objects.equals(codeModel.DOUBLE, returnType)){
 			return FpPrimitiveEncoder.NAN_VALUE_DOUBLE;
 		} else
 
