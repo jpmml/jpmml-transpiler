@@ -39,12 +39,14 @@ import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
+import com.sun.codemodel.JForLoop;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JTypeVar;
 import com.sun.codemodel.JVar;
 import org.dmg.pmml.DataDictionary;
 import org.dmg.pmml.DataField;
+import org.dmg.pmml.DataType;
 import org.dmg.pmml.DefineFunction;
 import org.dmg.pmml.DerivedField;
 import org.dmg.pmml.Expression;
@@ -59,14 +61,18 @@ import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Target;
 import org.dmg.pmml.Visitor;
 import org.dmg.pmml.VisitorAction;
+import org.jpmml.evaluator.Classification;
 import org.jpmml.evaluator.EvaluationContext;
 import org.jpmml.evaluator.InputField;
 import org.jpmml.evaluator.ModelManager;
 import org.jpmml.evaluator.PMMLManager;
+import org.jpmml.evaluator.ProbabilityDistribution;
 import org.jpmml.evaluator.TargetField;
+import org.jpmml.evaluator.TargetUtil;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueFactoryFactory;
+import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.IndexableUtil;
 import org.jpmml.model.PMMLException;
@@ -558,6 +564,83 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		method.param(argumentsClazz, "arguments");
 
 		return funcInterface;
+	}
+
+	static
+	public JMethod ensureCreateValueMapMethod(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JMethod method = JCodeModelUtil.getMethod(owner, "createValueMap");
+		if(method != null){
+			return method;
+		}
+
+		method = owner.method(Modifiers.PRIVATE_STATIC_FINAL, void.class, "createValueMap");
+
+		JTypeVar numberTypeVar = method.generify(MethodScope.TYPEVAR_NUMBER, Number.class);
+
+		JClass valueMapClazz = context.genericRef(ValueMap.class, Object.class, numberTypeVar);
+
+		method.type(valueMapClazz);
+
+		JVar valueFactoryParam = method.param(context.genericRef(ValueFactory.class, numberTypeVar), Scope.VAR_VALUEFACTORY);
+		JVar categoriesParam = method.param(Object[].class, "categories");
+		JVar scoresParam = method.param(Number[].class, "scores");
+		JVar offsetParam = method.param(int.class, "offset");
+
+		JBlock block = method.body();
+
+		JVar resultVar = block.decl(valueMapClazz, "result", context._new(ValueMap.class, JExpr.lit(2).mul(categoriesParam.ref("length"))));
+
+		JForLoop forLoop = block._for();
+
+		JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
+		forLoop.test(loopVar.lt(categoriesParam.ref("length")));
+		forLoop.update(loopVar.incr());
+
+		JBlock forBlock = forLoop.body();
+
+		JVar categoryVar = forBlock.decl(context.ref(Object.class), "category", categoriesParam.component(loopVar));
+		JVar scoreVar = forBlock.decl(context.ref(Number.class), "score", scoresParam.component(offsetParam.plus(loopVar)));
+
+		JInvocation valueInvocation = valueFactoryParam.invoke("newValue").arg(scoreVar);
+
+		forBlock.add(resultVar.invoke("put").arg(categoryVar).arg(valueInvocation));
+
+		block._return(resultVar);
+
+		return method;
+	}
+
+	static
+	public JMethod ensureCreateProbabilityDistributionMethod(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JMethod method = JCodeModelUtil.getMethod(owner, "createProbabilityDistribution");
+		if(method != null){
+			return method;
+		}
+
+		method = owner.method(Modifiers.PRIVATE_STATIC_FINAL, void.class, "createProbabilityDistribution");
+
+		JTypeVar numberTypeVar = method.generify(MethodScope.TYPEVAR_NUMBER, Number.class);
+
+		JClass classificationClazz = context.genericRef(Classification.class, Object.class, numberTypeVar);
+
+		method.type(classificationClazz);
+
+		JVar valuesParam = method.param(context.genericRef(ValueMap.class, Object.class, numberTypeVar), "values");
+		JVar dataTypeParam = method.param(DataType.class, "dataType");
+
+		JBlock block = method.body();
+
+		JVar resultVar = block.decl(classificationClazz, "result", context._new(ProbabilityDistribution.class, valuesParam));
+
+		block.add(context.staticInvoke(TargetUtil.class, "computeResult", dataTypeParam, resultVar));
+
+		block._return(resultVar);
+
+		return method;
 	}
 
 	static

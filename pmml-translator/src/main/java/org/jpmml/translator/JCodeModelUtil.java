@@ -18,9 +18,12 @@
  */
 package org.jpmml.translator;
 
+import java.util.Collection;
 import java.util.Iterator;
+import java.util.Objects;
 
 import com.sun.codemodel.JDefinedClass;
+import com.sun.codemodel.JMethod;
 
 public class JCodeModelUtil {
 
@@ -35,6 +38,20 @@ public class JCodeModelUtil {
 
 			if((name).equals(nestedClazz.name())){
 				return nestedClazz;
+			}
+		}
+
+		return null;
+	}
+
+	static
+	public JMethod getMethod(JDefinedClass clazz, String name){
+		Collection<JMethod> methods = clazz.methods();
+
+		for(JMethod method : methods){
+
+			if(Objects.equals(name, method.name())){
+				return method;
 			}
 		}
 

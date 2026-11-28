@@ -36,6 +36,7 @@ import com.google.common.base.Functions;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Streams;
+import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
@@ -76,7 +77,6 @@ import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.translator.ArrayFpPrimitiveEncoder;
 import org.jpmml.translator.ArrayInfo;
 import org.jpmml.translator.ArrayInfoMap;
-import org.jpmml.translator.ClassificationBuilder;
 import org.jpmml.translator.Encoder;
 import org.jpmml.translator.FieldInfo;
 import org.jpmml.translator.FieldInfoMap;
@@ -86,7 +86,6 @@ import org.jpmml.translator.IdentifierUtil;
 import org.jpmml.translator.JIfStatement;
 import org.jpmml.translator.JResourceInitializer;
 import org.jpmml.translator.JResourceInitializerFactory;
-import org.jpmml.translator.JVarBuilder;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
 import org.jpmml.translator.Modifiers;
@@ -99,7 +98,6 @@ import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
 import org.jpmml.translator.ValueBuilder;
 import org.jpmml.translator.ValueFactoryRef;
-import org.jpmml.translator.ValueMapBuilder;
 
 public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
@@ -268,9 +266,9 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 			JVar scoreVar = context.declare(Number[].class, "score", scoreDistributionManager.getComponent(indexVar));
 
-			JVarBuilder valueMapBuilder = createScoreDistribution(categories, scoreVar, context);
+			JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
 
-			context._return(context._new(ProbabilityDistribution.class, valueMapBuilder));
+			context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
 		} finally {
 			context.popScope();
 		}
@@ -454,29 +452,22 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
 
-			ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+			ensureCreateValueMapMethod(context);
+
+			JMethod createProbabilityDistributionMethod = ensureCreateProbabilityDistributionMethod(context);
 
 			int offset = 0;
 
 			for(TargetField targetField : targetFields){
 				List<?> categories = targetField.getCategories();
 
-				ValueMapBuilder valueMapBuilder = new ValueMapBuilder(context)
-					.construct(IdentifierUtil.create("values", targetField.getName()));
+				JInvocation valuesInvocation = createValueMapInvocation(categories.toArray(new Object[categories.size()]), scoresVar, offset, context);
 
-				for(int i = 0; i < categories.size(); i++){
-					JExpression valueExpr = valueFactoryRef.newValue(scoresVar.component(JExpr.lit(offset + i)));
+				JInvocation classificationInvocation = JExpr.invoke(createProbabilityDistributionMethod)
+					.arg(valuesInvocation)
+					.arg(PMMLObjectUtil.createExpression(targetField.getDataType(), context));
 
-					valueMapBuilder.update("put", categories.get(i), valueExpr);
-				}
-
-				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
-					.declare(IdentifierUtil.create("classification", targetField.getName()), context._new(ProbabilityDistribution.class, valueMapBuilder))
-					.computeResult(targetField.getDataType());
-
-				JVar classificationVar = classificationBuilder.getVariable();
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationInvocation));
 
 				offset += categories.size();
 			}
@@ -951,19 +942,24 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private ValueMapBuilder createScoreDistribution(Object[] categories, JVar scoreVar, TranslationContext context){
-		ValueMapBuilder valueMapBuilder = new ValueMapBuilder(context)
-			.construct("values");
+	private JInvocation createValueMapInvocation(Object[] categories, JVar scoresVar, int offset, TranslationContext context){
+		JMethod createValueMapMethod = ensureCreateValueMapMethod(context);
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
 
-		for(int i = 0; i < categories.length; i++){
-			JExpression valueExpr = valueFactoryRef.newValue(scoreVar.component(JExpr.lit(i)));
+		JArray categoriesArray = JExpr.newArray(context.ref(Object.class));
 
-			valueMapBuilder.update("put", categories[i], valueExpr);
+		for(Object category : categories){
+			categoriesArray.add(PMMLObjectUtil.createExpression(category, context));
 		}
 
-		return valueMapBuilder;
+		JInvocation result = JExpr.invoke(createValueMapMethod)
+			.arg(valueFactoryRef.getExpression())
+			.arg(categoriesArray)
+			.arg(scoresVar)
+			.arg(JExpr.lit(offset));
+
+		return result;
 	}
 
 	static
