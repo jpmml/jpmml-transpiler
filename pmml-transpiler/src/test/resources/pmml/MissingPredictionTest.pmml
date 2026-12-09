@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" version="4.4">
+	<Header/>
+	<DataDictionary>
+		<DataField name="x" optype="continuous" dataType="double"/>
+		<DataField name="y" optype="categorical" dataType="integer">
+			<Value value="0"/>
+			<Value value="1"/>
+		</DataField>
+	</DataDictionary>
+	<TreeModel functionName="classification" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+		<MiningSchema>
+			<MiningField name="y" usageType="target"/>
+			<MiningField name="x"/>
+		</MiningSchema>
+		<Node score="0" recordCount="10">
+			<True/>
+			<ScoreDistribution value="0" recordCount="6"/>
+			<ScoreDistribution value="1" recordCount="4"/>
+			<Node score="1" recordCount="4">
+				<SimplePredicate field="x" operator="greaterOrEqual" value="1"/>
+				<ScoreDistribution value="0" recordCount="1"/>
+				<ScoreDistribution value="1" recordCount="3"/>
+			</Node>
+		</Node>
+	</TreeModel>
+</PMML>

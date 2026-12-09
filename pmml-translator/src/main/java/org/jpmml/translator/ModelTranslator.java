@@ -181,14 +181,27 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
 
+			JInvocation missingResultInvocation = context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), JExpr._null());
+
+			ValueBuilder valueBuilder = new ValueBuilder(context);
+
 			JClass valueClazz = context.ref(Value.class);
 
 			if(!Objects.equals(valueClazz, (evaluateMethod.type()).erasure())){
-				methodInvocation = context.getValueFactoryVariable().newValue(methodInvocation);
-			}
+				JVar scoreVar = context.declare(evaluateMethod.type(), "score", methodInvocation);
 
-			ValueBuilder valueBuilder = new ValueBuilder(context)
-				.declare("value", methodInvocation);
+				context._returnIf(scoreVar.eq(JExpr._null()), missingResultInvocation);
+
+				valueBuilder.declare("value", context.getValueFactoryVariable().newValue(scoreVar));
+			} else
+
+			{
+				valueBuilder.declare("value", methodInvocation);
+
+				JVar valueVar = valueBuilder.getVariable();
+
+				context._returnIf(valueVar.eq(JExpr._null()), missingResultInvocation);
+			}
 
 			Target target = targetField.getTarget();
 			if(target != null){
@@ -307,8 +320,13 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			context.pushScope(new MethodScope(evaluateClassificationMethod));
 
 			ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
-				.declare("classification", createEvaluatorMethodInvocation(evaluateMethod, context))
-				.computeResult(targetField.getDataType());
+				.declare("classification", createEvaluatorMethodInvocation(evaluateMethod, context));
+
+			JVar classificationVar = classificationBuilder.getVariable();
+
+			context._returnIf(classificationVar.eq(JExpr._null()), context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), JExpr._null()));
+
+			classificationBuilder.computeResult(targetField.getDataType());
 
 			context._return(context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), classificationBuilder));
 		} finally {
