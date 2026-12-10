@@ -27,6 +27,7 @@ import org.dmg.pmml.Visitor;
 import org.jpmml.evaluator.EvaluatorUtil;
 import org.jpmml.evaluator.ModelEvaluator;
 import org.jpmml.evaluator.ModelEvaluatorBuilder;
+import org.jpmml.evaluator.PMMLTransformer;
 import org.jpmml.model.PMMLUtil;
 import org.jpmml.model.resources.ResourceUtil;
 import org.jpmml.transpiler.testing.DefaultTranslationChecker;
@@ -34,8 +35,12 @@ import org.jpmml.transpiler.testing.DefaultTranslationChecker;
 abstract
 public class TranspilerTest {
 
-	public ModelEvaluator<?> createModelEvaluator(Visitor... visitors) throws Exception {
-		PMML javaPmml = transpile(visitors);
+	public ModelEvaluator<?> createModelEvaluator(Visitor visitor) throws Exception {
+		return createModelEvaluator(toPMMLTransformer(visitor));
+	}
+
+	public ModelEvaluator<?> createModelEvaluator(PMMLTransformer<?>... transformers) throws Exception {
+		PMML javaPmml = transpile(transformers);
 
 		ModelEvaluator<?> modelEvaluator = new ModelEvaluatorBuilder(javaPmml)
 			.build();
@@ -43,15 +48,19 @@ public class TranspilerTest {
 		return modelEvaluator;
 	}
 
-	public PMML transpile(Visitor... visitors) throws Exception {
+	public PMML transpile(Visitor visitor) throws Exception {
+		return transpile(toPMMLTransformer(visitor));
+	}
+
+	public PMML transpile(PMMLTransformer<?>... transformers) throws Exception {
 		PMML xmlPmml;
 
 		try(InputStream is = ResourceUtil.getStream(getClass())){
 			xmlPmml = PMMLUtil.unmarshal(is);
 		}
 
-		for(Visitor visitor : visitors){
-			visitor.applyTo(xmlPmml);
+		for(PMMLTransformer<?> transformer : transformers){
+			xmlPmml = transformer.apply(xmlPmml);
 		}
 
 		Transpiler transpiler = new InMemoryTranspiler(null);
@@ -85,5 +94,20 @@ public class TranspilerTest {
 	static
 	public Object decode(Object value){
 		return EvaluatorUtil.decode(value);
+	}
+
+	static
+	private PMMLTransformer<RuntimeException> toPMMLTransformer(Visitor visitor){
+		PMMLTransformer<RuntimeException> result = new PMMLTransformer<>(){
+
+			@Override
+			public PMML apply(PMML pmml){
+				visitor.applyTo(pmml);
+
+				return pmml;
+			}
+		};
+
+		return result;
 	}
 }

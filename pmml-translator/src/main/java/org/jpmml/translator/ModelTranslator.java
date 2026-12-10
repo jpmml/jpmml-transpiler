@@ -73,6 +73,7 @@ import org.jpmml.evaluator.PMMLManager;
 import org.jpmml.evaluator.ProbabilityDistribution;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TargetUtil;
+import org.jpmml.evaluator.TypeUtil;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueFactoryFactory;
@@ -209,9 +210,9 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 				translateRegressorTarget(model, target, valueBuilder);
 			}
 
-			JVar valueVar = valueBuilder.getVariable();
+			JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
 
-			context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), valueVar.invoke("getValue")));
+			context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), resultInvocation));
 		} finally {
 			context.popScope();
 		}
@@ -244,9 +245,9 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 					translateRegressorTarget(model, target, valueBuilder);
 				}
 
-				JVar valueVar = valueBuilder.getVariable();
+				JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
 
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(resultInvocation));
 			}
 
 			context._return(resultsVar);
@@ -288,9 +289,9 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 					translateRegressorTarget(model, target, valueBuilder);
 				}
 
-				JVar valueVar = valueBuilder.getVariable();
+				JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
 
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
+				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(resultInvocation));
 			}
 
 			context._return(resultsVar);
@@ -658,6 +659,13 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		if(targets.isEmpty()){
 			model.setTargets(null);
 		}
+	}
+
+	static
+	public JInvocation createRegressorResultInvocation(TargetField targetField, ValueBuilder valueBuilder, TranslationContext context){
+		JVar valueVar = valueBuilder.getVariable();
+
+		return context.staticInvoke(TypeUtil.class, "cast", targetField.getDataType(), valueVar.invoke("getValue"));
 	}
 
 	static

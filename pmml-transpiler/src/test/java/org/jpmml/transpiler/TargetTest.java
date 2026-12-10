@@ -20,6 +20,7 @@ package org.jpmml.transpiler;
 
 import java.util.Map;
 
+import org.dmg.pmml.DataType;
 import org.jpmml.evaluator.ModelEvaluator;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +30,21 @@ public class TargetTest extends TranspilerTest {
 
 	@Test
 	public void evaluate() throws Exception {
-		ModelEvaluator<?> evaluator = createModelEvaluator();
+		ModelEvaluator<?> evaluator = createModelEvaluator(new DataTypeTransformer("y", DataType.INTEGER));
+
+		assertEquals(-2, evaluate(evaluator, -1d));
+		assertEquals(1, evaluate(evaluator, 0.5d));
+		assertEquals(5, evaluate(evaluator, 1.5d));
+		assertEquals(10, evaluate(evaluator, 3d));
+
+		evaluator = createModelEvaluator(new DataTypeTransformer("y", DataType.FLOAT));
+
+		assertEquals(-2f, evaluate(evaluator, -1d));
+		assertEquals(1f, evaluate(evaluator, 0.5d));
+		assertEquals(5f, evaluate(evaluator, 1.5d));
+		assertEquals(10f, evaluate(evaluator, 3d));
+
+		evaluator = createModelEvaluator(new DataTypeTransformer("y", DataType.DOUBLE));
 
 		assertEquals(-2d, evaluate(evaluator, -1d));
 		assertEquals(1d, evaluate(evaluator, 0.5d));
@@ -38,11 +53,11 @@ public class TargetTest extends TranspilerTest {
 	}
 
 	static
-	private Double evaluate(ModelEvaluator<?> evaluator, Double x){
+	private Number evaluate(ModelEvaluator<?> evaluator, Double x){
 		Map<String, ?> arguments = createArguments("x", x);
 
 		Map<String, ?> results = evaluator.evaluate(arguments);
 
-		return (Double)decode(results.get("y"));
+		return (Number)decode(results.get("y"));
 	}
 }
