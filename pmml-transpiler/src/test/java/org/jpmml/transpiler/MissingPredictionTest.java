@@ -18,36 +18,18 @@
  */
 package org.jpmml.transpiler;
 
-import java.io.InputStream;
-import java.util.Collections;
 import java.util.Map;
 
-import org.dmg.pmml.PMML;
-import org.jpmml.evaluator.Evaluator;
-import org.jpmml.evaluator.EvaluatorUtil;
-import org.jpmml.evaluator.ModelEvaluatorBuilder;
-import org.jpmml.model.PMMLUtil;
-import org.jpmml.model.resources.ResourceUtil;
+import org.jpmml.evaluator.ModelEvaluator;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class MissingPredictionTest {
+public class MissingPredictionTest extends TranspilerTest {
 
 	@Test
 	public void evaluate() throws Exception {
-		PMML xmlPmml;
-
-		try(InputStream is = ResourceUtil.getStream(MissingPredictionTest.class)){
-			xmlPmml = PMMLUtil.unmarshal(is);
-		}
-
-		Transpiler transpiler = new InMemoryTranspiler(null);
-
-		PMML javaPmml = transpiler.transpile(xmlPmml);
-
-		Evaluator evaluator = new ModelEvaluatorBuilder(javaPmml)
-			.build();
+		ModelEvaluator<?> evaluator = createModelEvaluator();
 
 		assertEquals(null, evaluate(evaluator, null));
 
@@ -56,11 +38,11 @@ public class MissingPredictionTest {
 	}
 
 	static
-	private Integer evaluate(Evaluator evaluator, Double x){
-		Map<String, ?> arguments = Collections.singletonMap("x", x);
+	private Integer evaluate(ModelEvaluator<?> evaluator, Double x){
+		Map<String, ?> arguments = createArguments("x", x);
 
 		Map<String, ?> results = evaluator.evaluate(arguments);
 
-		return (Integer)EvaluatorUtil.decode(results.get("y"));
+		return (Integer)decode(results.get("y"));
 	}
 }

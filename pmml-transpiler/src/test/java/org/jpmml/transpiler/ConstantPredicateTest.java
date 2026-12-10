@@ -18,30 +18,13 @@
  */
 package org.jpmml.transpiler;
 
-import java.io.InputStream;
-
-import org.dmg.pmml.PMML;
-import org.dmg.pmml.Visitor;
-import org.jpmml.model.PMMLUtil;
-import org.jpmml.model.resources.ResourceUtil;
 import org.jpmml.model.visitors.PredicateInterner;
 import org.junit.jupiter.api.Test;
 
-public class ConstantPredicateTest {
+public class ConstantPredicateTest extends TranspilerTest {
 
 	@Test
 	public void transpile() throws Exception {
-		PMML xmlPmml;
-
-		try(InputStream is = ResourceUtil.getStream(ConstantPredicateTest.class)){
-			xmlPmml = PMMLUtil.unmarshal(is);
-		}
-
-		Visitor visitor = new PredicateInterner();
-		visitor.applyTo(xmlPmml);
-
-		Transpiler transpiler = new InMemoryTranspiler(null);
-
-		PMML javaPmml = transpiler.transpile(xmlPmml);
+		transpile(new PredicateInterner());
 	}
 }
