@@ -62,6 +62,7 @@ import org.dmg.pmml.Model;
 import org.dmg.pmml.PMML;
 import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Target;
+import org.dmg.pmml.TargetValue;
 import org.dmg.pmml.Visitor;
 import org.dmg.pmml.VisitorAction;
 import org.jpmml.evaluator.Classification;
@@ -206,9 +207,6 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			Target target = targetField.getTarget();
 			if(target != null){
 				translateRegressorTarget(model, target, valueBuilder);
-
-				// XXX
-				model.setTargets(null);
 			}
 
 			JVar valueVar = valueBuilder.getVariable();
@@ -250,9 +248,6 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
 			}
-
-			// XXX
-			model.setTargets(null);
 
 			context._return(resultsVar);
 		} finally {
@@ -297,9 +292,6 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(valueVar.invoke("getValue")));
 			}
-
-			// XXX
-			model.setTargets(null);
 
 			context._return(resultsVar);
 		} finally {
@@ -606,6 +598,28 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 	public void translateRegressorTarget(Model model, Target target, ValueBuilder valueBuilder){
 		MathContext mathContext = model.getMathContext();
 
+		if(target.hasTargetValues()){
+			List<TargetValue> targetValues = target.getTargetValues();
+
+			throw new UnsupportedElementListException(targetValues);
+		}
+
+		Number min = target.getMin();
+		Number max = target.getMax();
+
+		if(min != null || max != null){
+
+			if(min == null){
+				min = Double.NEGATIVE_INFINITY;
+			} // End if
+
+			if(max == null){
+				max = Double.POSITIVE_INFINITY;
+			}
+
+			valueBuilder.update("restrict", min, max);
+		}
+
 		Number rescaleFactor = target.getRescaleFactor();
 		if(rescaleFactor != null && rescaleFactor.doubleValue() != 1d){
 			valueBuilder.update("multiply", rescaleFactor);
@@ -618,7 +632,31 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 		Target.CastInteger castInteger = target.getCastInteger();
 		if(castInteger != null){
-			throw new UnsupportedAttributeException(target, castInteger);
+
+			switch(castInteger){
+				case ROUND:
+					valueBuilder.update("round");
+					break;
+				case CEILING:
+					valueBuilder.update("ceiling");
+					break;
+				case FLOOR:
+					valueBuilder.update("floor");
+					break;
+				default:
+					throw new UnsupportedAttributeException(target, castInteger);
+			}
+		}
+
+		List<Target> targets = (model.getTargets()).requireTargets();
+
+		boolean result = targets.remove(target);
+		if(!result){
+			throw new IllegalArgumentException();
+		} // End if
+
+		if(targets.isEmpty()){
+			model.setTargets(null);
 		}
 	}
 

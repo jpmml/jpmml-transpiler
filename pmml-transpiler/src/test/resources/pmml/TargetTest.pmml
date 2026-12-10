@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" version="4.4">
+	<Header/>
+	<DataDictionary>
+		<DataField name="x" optype="continuous" dataType="double"/>
+		<DataField name="y" optype="continuous" dataType="double"/>
+	</DataDictionary>
+	<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
+		<MiningSchema>
+			<MiningField name="y" usageType="target"/>
+			<MiningField name="x"/>
+		</MiningSchema>
+		<Targets>
+			<Target field="y" min="-1" max="5" rescaleFactor="2" rescaleConstant="0.25" castInteger="round"/>
+		</Targets>
+		<Node score="0.4">
+			<True/>
+			<Node score="-5">
+				<SimplePredicate field="x" operator="lessThan" value="0"/>
+			</Node>
+			<Node score="10">
+				<SimplePredicate field="x" operator="greaterOrEqual" value="2"/>
+			</Node>
+			<Node score="2.6">
+				<SimplePredicate field="x" operator="greaterOrEqual" value="1"/>
+			</Node>
+		</Node>
+	</TreeModel>
+</PMML>
