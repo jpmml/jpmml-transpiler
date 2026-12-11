@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" version="4.4">
+	<Header/>
+	<DataDictionary>
+		<DataField name="x" optype="continuous" dataType="double"/>
+		<DataField name="y" optype="categorical" dataType="string">
+			<Value value="event"/>
+			<Value value="no event"/>
+		</DataField>
+	</DataDictionary>
+	<MiningModel functionName="classification">
+		<MiningSchema>
+			<MiningField name="y" usageType="target"/>
+			<MiningField name="x"/>
+		</MiningSchema>
+		<Segmentation multipleModelMethod="modelChain">
+			<Segment>
+				<True/>
+				<MiningModel functionName="regression">
+					<MiningSchema>
+						<MiningField name="x"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="decisionFunction(event)" optype="continuous" dataType="double" isFinalResult="false"/>
+					</Output>
+					<Segmentation multipleModelMethod="sum">
+						<Segment>
+							<True/>
+							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="x"/>
+								</MiningSchema>
+								<Node score="-1">
+									<True/>
+									<Node score="1">
+										<SimplePredicate field="x" operator="greaterOrEqual" value="1"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+						<Segment>
+							<True/>
+							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+								<MiningSchema>
+									<MiningField name="x"/>
+								</MiningSchema>
+								<Node score="-0.5">
+									<True/>
+									<Node score="0.5">
+										<SimplePredicate field="x" operator="greaterOrEqual" value="1"/>
+									</Node>
+								</Node>
+							</TreeModel>
+						</Segment>
+					</Segmentation>
+				</MiningModel>
+			</Segment>
+			<Segment>
+				<True/>
+				<RegressionModel functionName="classification" normalizationMethod="logit">
+					<MiningSchema>
+						<MiningField name="y" usageType="target"/>
+						<MiningField name="decisionFunction(event)"/>
+					</MiningSchema>
+					<Output>
+						<OutputField name="probability(event)" optype="continuous" dataType="double" feature="probability" value="event"/>
+						<OutputField name="probability(no event)" optype="continuous" dataType="double" feature="probability" value="no event"/>
+					</Output>
+					<RegressionTable targetCategory="event" intercept="0.0">
+						<NumericPredictor name="decisionFunction(event)" coefficient="1"/>
+					</RegressionTable>
+					<RegressionTable targetCategory="no event" intercept="0.0"/>
+				</RegressionModel>
+			</Segment>
+		</Segmentation>
+	</MiningModel>
+</PMML>

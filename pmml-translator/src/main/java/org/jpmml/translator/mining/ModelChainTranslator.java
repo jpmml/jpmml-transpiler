@@ -21,9 +21,12 @@ package org.jpmml.translator.mining;
 import java.util.List;
 
 import com.google.common.collect.Iterables;
+import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
+import com.sun.codemodel.JVar;
 import org.dmg.pmml.MathContext;
 import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.Model;
@@ -40,6 +43,7 @@ import org.dmg.pmml.regression.NumericPredictor;
 import org.dmg.pmml.regression.RegressionModel;
 import org.dmg.pmml.regression.RegressionTable;
 import org.jpmml.evaluator.Classification;
+import org.jpmml.evaluator.MissingFieldValueException;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingElementException;
@@ -81,6 +85,15 @@ public class ModelChainTranslator extends MiningModelTranslator {
 				break;
 			default:
 				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+		}
+
+		Segmentation.MissingPredictionTreatment missingPredictionTreatment = segmentation.getMissingPredictionTreatment();
+		switch(missingPredictionTreatment){
+			case RETURN_MISSING:
+			case CONTINUE:
+				break;
+			default:
+				throw new UnsupportedAttributeException(segmentation, missingPredictionTreatment);
 		}
 
 		List<Segment> segments = segmentation.requireSegments();
@@ -193,6 +206,8 @@ public class ModelChainTranslator extends MiningModelTranslator {
 	private void translateSegmentation(Segmentation segmentation, TranslationContext context){
 		MiningModel miningModel = getModel();
 
+		Segmentation.MissingPredictionTreatment missingPredictionTreatment = segmentation.getMissingPredictionTreatment();
+
 		List<Segment> segments = segmentation.requireSegments();
 
 		List<Segment> regressorSegments = segments.subList(0, segments.size() - 1);
@@ -213,6 +228,27 @@ public class ModelChainTranslator extends MiningModelTranslator {
 
 			ValueBuilder valueBuilder = new ValueBuilder(context)
 				.declare(IdentifierUtil.create("value", outputField.requireName()), methodInvocation);
+
+			JVar valueVar = valueBuilder.getVariable();
+
+			switch(missingPredictionTreatment){
+				case RETURN_MISSING:
+					{
+						context._returnIf(valueVar.eq(JExpr._null()), JExpr._null());
+					}
+					break;
+				case CONTINUE:
+					{
+						JExpression nameExpr = context.constantFieldName(outputField.requireName());
+
+						JBlock block = context.block();
+
+						block._if(valueVar.eq(JExpr._null()))._then()._throw(context._new(MissingFieldValueException.class, nameExpr));
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, missingPredictionTreatment);
+			}
 
 			Target target = targetField.getTarget();
 			if(target != null){
