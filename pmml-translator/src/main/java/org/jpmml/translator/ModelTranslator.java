@@ -232,6 +232,8 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
 
+			context._returnIf(scoresVar.eq(JExpr._null()), createMissingResultsInvocation(targetFields, context));
+
 			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
 
 			for(int i = 0; i < targetFields.size(); i++){
@@ -338,6 +340,8 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
 
 			JVar scoresVar = context.declare(Number[].class, "scores", methodInvocation);
+
+			context._returnIf(scoresVar.eq(JExpr._null()), createMissingResultsInvocation(targetFields, context));
 
 			JVar resultsVar = context.declare(context.genericRef(Map.class, String.class, Object.class), "results", context._new(LinkedHashMap.class));
 
@@ -883,6 +887,42 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 	}
 
 	static
+	public JMethod ensureCreateMissingResultsMethod(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JMethod method = JCodeModelUtil.getMethod(owner, "createMissingResults");
+		if(method != null){
+			return method;
+		}
+
+		JClass resultsClazz = context.genericRef(Map.class, String.class, Object.class);
+
+		method = owner.method(Modifiers.PRIVATE_STATIC_FINAL, resultsClazz, "createMissingResults");
+
+		JVar namesParam = method.varParam(String.class, "names");
+
+		JBlock block = method.body();
+
+		JVar resultVar = block.decl(resultsClazz, "result", context._new(LinkedHashMap.class));
+
+		JForLoop forLoop = block._for();
+
+		JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
+		forLoop.test(loopVar.lt(namesParam.ref("length")));
+		forLoop.update(loopVar.incr());
+
+		JBlock forBlock = forLoop.body();
+
+		JVar nameVar = forBlock.decl(context.ref(String.class), "name", namesParam.component(loopVar));
+
+		forBlock.add(resultVar.invoke("put").arg(nameVar).arg(JExpr._null()));
+
+		block._return(resultVar);
+
+		return method;
+	}
+
+	static
 	public JInvocation createValueMapInvocation(Object[] categories, JVar scoresVar, int offset, TranslationContext context){
 		JMethod createValueMapMethod = ensureCreateValueMapMethod(context);
 
@@ -899,6 +939,19 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			.arg(categoriesArray)
 			.arg(scoresVar)
 			.arg(JExpr.lit(offset));
+
+		return result;
+	}
+
+	static
+	public JInvocation createMissingResultsInvocation(List<TargetField> targetFields, TranslationContext context){
+		JMethod createMissingResultsMethod = ensureCreateMissingResultsMethod(context);
+
+		JInvocation result = JExpr.invoke(createMissingResultsMethod);
+
+		for(TargetField targetField : targetFields){
+			result.arg(targetField.getName());
+		}
 
 		return result;
 	}

@@ -869,7 +869,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			JVar indexExpr = context.declare(int.class, "index", (methodsVar.invoke("get").arg(loopVar)).invoke("apply").arg((context.getArgumentsVariable()).getExpression()));
 
-			context._returnIf(indexExpr.eq(NodeMultiScoreDistributionManager.RESULT_MISSING), JExpr._null());
+			context._returnIf(indexExpr.eq(NodeMultiScoreDistributionManager.RESULT_MISSING), createMissingResultsInvocation(targetFields, context));
 
 			JVar scoreVar = context.declare(Number[].class, "score", (scoresVar.invoke("get").arg(loopVar)).component(indexExpr));
 
