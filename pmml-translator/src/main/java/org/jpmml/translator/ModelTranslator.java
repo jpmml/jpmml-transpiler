@@ -355,7 +355,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 			for(TargetField targetField : targetFields){
 				List<?> categories = targetField.getCategories();
 
-				JInvocation valuesInvocation = createValueMapInvocation(categories.toArray(new Object[categories.size()]), scoresVar, offset, context);
+				JInvocation valuesInvocation = createValueMapInvocation(categories, scoresVar, offset, context);
 
 				JInvocation classificationInvocation = JExpr.invoke(createProbabilityDistributionMethod)
 					.arg(valuesInvocation)
@@ -518,12 +518,12 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		resetResultFields();
 	}
 
-	public Object[] getTargetCategories(){
+	public List<?> getTargetCategories(){
 		TargetField targetField = getSoleTargetField();
 
 		List<?> categories = targetField.getCategories();
 
-		return categories.toArray(new Object[categories.size()]);
+		return categories;
 	}
 
 	protected void declareArrayFields(Collection<ArrayInfo> arrayInfos){
@@ -931,7 +931,7 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 	}
 
 	static
-	public JInvocation createValueMapInvocation(Object[] categories, JVar scoresVar, int offset, TranslationContext context){
+	public JInvocation createValueMapInvocation(List<?> categories, JVar scoresVar, int offset, TranslationContext context){
 		JMethod createValueMapMethod = ensureCreateValueMapMethod(context);
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();

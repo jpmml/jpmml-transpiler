@@ -577,7 +577,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
 		}
 
-		Object[] categories = getTargetCategories();
+		List<?> categories = getTargetCategories();
 
 		List<NodeScoreDistributionManager<?>> scoreDistributionManagers = new ArrayList<>();
 
@@ -633,9 +633,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			.map(scoreDistributionManager -> scoreDistributionManager.getValues())
 			.collect(Collectors.toList());
 
-		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, categories.length, context);
+		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, categories.size(), context);
 
-		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.length);
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.size());
 
 		JFieldVar weightsVar = null;
 
@@ -647,7 +647,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JFieldVar methodsVar = codeInitializer.initLambdas(IdentifierUtil.create("methods", segmentation), modelFuncInterface, methods);
 
-		JFieldVar categoriesVar = codeInitializer.initTargetCategories("targetCategories", Arrays.asList(categories));
+		JFieldVar categoriesVar = codeInitializer.initTargetCategories("targetCategories", categories);
 
 		aggregatorBuilder.update("init", categoriesVar);
 
@@ -740,12 +740,12 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
 
-		Map<String, Object[]> targetCategories = new LinkedHashMap<>();
+		Map<String, List<?>> targetCategories = new LinkedHashMap<>();
 
 		for(TargetField targetField : targetFields){
 			List<?> categories = targetField.getCategories();
 
-			targetCategories.put(targetField.getName(), categories.toArray(new Object[categories.size()]));
+			targetCategories.put(targetField.getName(), categories);
 		}
 
 		List<AggregatorBuilder> aggregatorBuilders = new ArrayList<>();
@@ -825,8 +825,8 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		int size = 0;
 
-		for(Object[] categories : targetCategories.values()){
-			size += categories.length;
+		for(List<?> categories : targetCategories.values()){
+			size += categories.size();
 		}
 
 		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, size, context);
@@ -847,9 +847,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			TargetField targetField = targetFields.get(i);
 			AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
 
-			Object[] categories = targetCategories.get(targetField.getName());
+			List<?> categories = targetCategories.get(targetField.getName());
 
-			JFieldVar categoriesVar = codeInitializer.initTargetCategories(IdentifierUtil.create("targetCategories", targetField.getName()), Arrays.asList(categories));
+			JFieldVar categoriesVar = codeInitializer.initTargetCategories(IdentifierUtil.create("targetCategories", targetField.getName()), categories);
 
 			aggregatorBuilder.update("init", categoriesVar);
 		}
@@ -879,9 +879,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 				TargetField targetField = targetFields.get(i);
 				AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
 
-				Object[] categories = targetCategories.get(targetField.getName());
+				List<?> categories = targetCategories.get(targetField.getName());
 
-				JInvocation probabilitiesInvocation = context.staticInvoke(Arrays.class, "copyOfRange", scoreVar, JExpr.lit(offset), JExpr.lit(offset + categories.length));
+				JInvocation probabilitiesInvocation = context.staticInvoke(Arrays.class, "copyOfRange", scoreVar, JExpr.lit(offset), JExpr.lit(offset + categories.size()));
 
 				switch(multipleModelMethod){
 					case AVERAGE:
@@ -896,7 +896,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 						throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
 				}
 
-				offset += categories.length;
+				offset += categories.size();
 			}
 		} finally {
 			context.popScope();

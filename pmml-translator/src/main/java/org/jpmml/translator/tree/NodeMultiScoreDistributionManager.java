@@ -36,10 +36,10 @@ import org.jpmml.model.InvalidElementListException;
 abstract
 public class NodeMultiScoreDistributionManager<V extends Number> extends ListArraySetManager {
 
-	private Map<String, Object[]> targetCategories = null;
+	private Map<String, List<?>> targetCategories = null;
 
 
-	public NodeMultiScoreDistributionManager(JType componentType, String name, Map<String, Object[]> targetCategories){
+	public NodeMultiScoreDistributionManager(JType componentType, String name, Map<String, List<?>> targetCategories){
 		super(componentType, name);
 
 		setTargetCategories(targetCategories);
@@ -79,10 +79,10 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 
 		List<Number> result = new ArrayList<>();
 
-		Map<String, Object[]> targetCategories = getTargetCategories();
-		for(Map.Entry<String, Object[]> entry : targetCategories.entrySet()){
+		Map<String, List<?>> targetCategories = getTargetCategories();
+		for(Map.Entry<String, List<?>> entry : targetCategories.entrySet()){
 			String targetFieldName = entry.getKey();
-			Object[] categories = entry.getValue();
+			List<?> categories = entry.getValue();
 
 			ValueMap<Object, V> probabilityMap = probabilityMaps.get(targetFieldName);
 			if(probabilityMap == null){
@@ -91,8 +91,7 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 
 			ValueUtil.normalizeSimpleMax(probabilityMap.values());
 
-			for(int i = 0; i < categories.length; i++){
-				Object category = categories[i];
+			for(Object category : categories){
 				Value<V> value = probabilityMap.get(category);
 				if(value == null){
 					value = valueFactory.newValue(0d);
@@ -105,11 +104,11 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 		return result;
 	}
 
-	public Map<String, Object[]> getTargetCategories(){
+	public Map<String, List<?>> getTargetCategories(){
 		return this.targetCategories;
 	}
 
-	private void setTargetCategories(Map<String, Object[]> targetCategories){
+	private void setTargetCategories(Map<String, List<?>> targetCategories){
 		this.targetCategories = Objects.requireNonNull(targetCategories);
 	}
 }

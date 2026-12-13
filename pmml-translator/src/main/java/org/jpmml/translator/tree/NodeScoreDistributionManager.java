@@ -33,10 +33,10 @@ import org.jpmml.evaluator.ValueUtil;
 abstract
 public class NodeScoreDistributionManager<V extends Number> extends ListArraySetManager {
 
-	private Object[] categories = null;
+	private List<?> categories = null;
 
 
-	public NodeScoreDistributionManager(JType componentType, String name, Object[] categories){
+	public NodeScoreDistributionManager(JType componentType, String name, List<?> categories){
 		super(componentType, name);
 
 		setCategories(categories);
@@ -69,9 +69,8 @@ public class NodeScoreDistributionManager<V extends Number> extends ListArraySet
 
 		List<Number> result = new ArrayList<>();
 
-		Object[] categories = getCategories();
-		for(int i = 0; i < categories.length; i++){
-			Object category = categories[i];
+		List<?> categories = getCategories();
+		for(Object category : categories){
 			Value<V> value = probabilityMap.get(category);
 			if(value == null){
 				value = valueFactory.newValue(0d);
@@ -83,11 +82,11 @@ public class NodeScoreDistributionManager<V extends Number> extends ListArraySet
 		return result;
 	}
 
-	public Object[] getCategories(){
+	public List<?> getCategories(){
 		return this.categories;
 	}
 
-	private void setCategories(Object[] categories){
+	private void setCategories(List<?> categories){
 		this.categories = Objects.requireNonNull(categories);
 	}
 }

@@ -213,7 +213,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		Node node = treeModel.getNode();
 
-		Object[] categories = getTargetCategories();
+		List<?> categories = getTargetCategories();
 
 		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<Number>(context.ref(Number[].class), IdentifierUtil.create("scores", node), categories){
 
@@ -238,7 +238,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			context.popScope();
 		}
 
-		JFieldVar scoresVar = initScoresVar(treeModel, scoreDistributionManager, categories.length, context);
+		JFieldVar scoresVar = initScoresVar(treeModel, scoreDistributionManager, categories.size(), context);
 
 		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Classification.class, treeModel, true, context);
 
@@ -322,13 +322,13 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		Node node = treeModel.getNode();
 
-		Map<String, Object[]> targetCategories = new LinkedHashMap<>();
+		Map<String, List<?>> targetCategories = new LinkedHashMap<>();
 
 		List<TargetField> targetFields = getMultipleTargetFields();
 		for(TargetField targetField : targetFields){
 			List<?> categories = targetField.getCategories();
 
-			targetCategories.put(targetField.getName(), categories.toArray(new Object[categories.size()]));
+			targetCategories.put(targetField.getName(), categories);
 		}
 
 		NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<Number>(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories){
@@ -356,8 +356,8 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		int length = 0;
 
-		for(Object[] categories : targetCategories.values()){
-			length += categories.length;
+		for(List<?> categories : targetCategories.values()){
+			length += categories.size();
 		}
 
 		JFieldVar scoresVar = initScoresVar(treeModel, multiScoreDistributionManager, length, context);
