@@ -73,6 +73,7 @@ import org.jpmml.evaluator.PMMLManager;
 import org.jpmml.evaluator.ProbabilityDistribution;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TargetUtil;
+import org.jpmml.evaluator.TypeInfo;
 import org.jpmml.evaluator.TypeUtil;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
@@ -508,6 +509,13 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		}
 
 		return result;
+	}
+
+	@Override
+	public void setDefaultTargetType(TypeInfo defaultTargetType){
+		super.setDefaultTargetType(defaultTargetType);
+
+		resetResultFields();
 	}
 
 	public Object[] getTargetCategories(){

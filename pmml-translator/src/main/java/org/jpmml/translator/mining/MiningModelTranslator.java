@@ -35,6 +35,7 @@ import org.dmg.pmml.mining.MiningModel;
 import org.dmg.pmml.mining.Segment;
 import org.dmg.pmml.mining.Segmentation;
 import org.jpmml.evaluator.InputFieldUtil;
+import org.jpmml.evaluator.TypeInfo;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.model.UnsupportedElementListException;
@@ -60,6 +61,24 @@ public class MiningModelTranslator extends ModelTranslator<MiningModel> {
 
 		@SuppressWarnings("unused")
 		List<Segment> segments = segmentation.requireSegments();
+	}
+
+	@Override
+	protected TypeInfo getDefaultTargetType(){
+		MiningModel miningModel = getModel();
+
+		Segmentation segmentation = miningModel.requireSegmentation();
+
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+		switch(multipleModelMethod){
+			case SELECT_FIRST:
+			case SELECT_ALL:
+			case MODEL_CHAIN:
+			case MULTI_MODEL_CHAIN:
+				return null;
+			default:
+				return super.getDefaultTargetType();
+		}
 	}
 
 	public ModelTranslator<?> newModelTranslator(Model model){
