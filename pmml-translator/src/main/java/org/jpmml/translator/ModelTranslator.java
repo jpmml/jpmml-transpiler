@@ -59,6 +59,7 @@ import org.dmg.pmml.MiningField;
 import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.MiningSchema;
 import org.dmg.pmml.Model;
+import org.dmg.pmml.OpType;
 import org.dmg.pmml.PMML;
 import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Target;
@@ -71,6 +72,7 @@ import org.jpmml.evaluator.InputField;
 import org.jpmml.evaluator.ModelManager;
 import org.jpmml.evaluator.PMMLManager;
 import org.jpmml.evaluator.ProbabilityDistribution;
+import org.jpmml.evaluator.SimpleTypeInfo;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TargetUtil;
 import org.jpmml.evaluator.TypeInfo;
@@ -106,6 +108,8 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 	public JExpression translate(TranslationContext context){
 		M model = getModel();
+
+		inferDefaultTargetType();
 
 		JDefinedClass javaModelClazz = PMMLObjectUtil.createMemberClass(Modifiers.PUBLIC_STATIC_FINAL, IdentifierUtil.create(JavaModel.class.getSimpleName(), model), context);
 
@@ -519,11 +523,43 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 	}
 
 	public List<?> getTargetCategories(){
+		M model = getModel();
+
 		TargetField targetField = getSoleTargetField();
 
 		List<?> categories = targetField.getCategories();
+		if(categories == null){
+			TargetCategoryFinder targetCategoryFinder = new TargetCategoryFinder();
+			targetCategoryFinder.applyTo(model);
+
+			categories = new ArrayList<>(targetCategoryFinder.getTargetCategories());
+		}
 
 		return categories;
+	}
+
+	private void inferDefaultTargetType(){
+		M model = getModel();
+
+		MiningFunction miningFunction = model.requireMiningFunction();
+		switch(miningFunction){
+			case CLASSIFICATION:
+				break;
+			default:
+				return;
+		}
+
+		if(hasSoleTargetField()){
+			TargetField targetField = getSoleTargetField();
+
+			if(targetField.isDefault()){
+				List<?> categories = getTargetCategories();
+
+				DataType dataType = TypeUtil.getDataType(categories);
+
+				setDefaultTargetType(new SimpleTypeInfo(OpType.CATEGORICAL, dataType));
+			}
+		}
 	}
 
 	protected void declareArrayFields(Collection<ArrayInfo> arrayInfos){
