@@ -44,7 +44,7 @@ class ScalarArraySetManager<E> extends ArraySetManager<E> implements Scorer<E> {
 	public JExpression createIndexExpression(E score){
 
 		if(score == null){
-			return ArraySetManager.RESULT_MISSING;
+			return ScalarArraySetManager.RESULT_MISSING;
 		}
 
 		return JExpr.lit(getOrInsert(score));
