@@ -30,20 +30,19 @@ import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.ValueUtil;
 
-abstract
 public class NodeScoreDistributionManager<V extends Number> extends ListArraySetManager {
+
+	private ValueFactory<V> valueFactory = null;
 
 	private List<?> categories = null;
 
 
-	public NodeScoreDistributionManager(JType componentType, String name, List<?> categories){
+	public NodeScoreDistributionManager(ValueFactory<V> valueFactory, JType componentType, String name, List<?> categories){
 		super(componentType, name);
 
+		setValueFactory(valueFactory);
 		setCategories(categories);
 	}
-
-	abstract
-	public ValueFactory<V> getValueFactory();
 
 	@Override
 	public List<Number> prepare(Node node){
@@ -80,6 +79,14 @@ public class NodeScoreDistributionManager<V extends Number> extends ListArraySet
 		}
 
 		return result;
+	}
+
+	public ValueFactory<V> getValueFactory(){
+		return this.valueFactory;
+	}
+
+	private void setValueFactory(ValueFactory<V> valueFactory){
+		this.valueFactory = Objects.requireNonNull(valueFactory);
 	}
 
 	public List<?> getCategories(){
