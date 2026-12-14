@@ -105,4 +105,6 @@ public class ArraySetManager<E> extends ArrayManager<E> {
 
 		return index;
 	}
+
+	public static final JExpression RESULT_MISSING = JExpr.lit(-1);
 }

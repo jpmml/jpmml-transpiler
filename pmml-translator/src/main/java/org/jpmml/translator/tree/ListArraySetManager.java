@@ -62,7 +62,7 @@ class ListArraySetManager extends ArraySetManager<List<Number>> implements Score
 	public JExpression createIndexExpression(List<Number> values){
 
 		if(values == null){
-			return ListArraySetManager.RESULT_MISSING;
+			return ArraySetManager.RESULT_MISSING;
 		}
 
 		return JExpr.lit(getOrInsert(values));
@@ -77,6 +77,4 @@ class ListArraySetManager extends ArraySetManager<List<Number>> implements Score
 
 		return result;
 	}
-
-	public static final JExpression RESULT_MISSING = JExpr.lit(-1);
 }
