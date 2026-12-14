@@ -774,16 +774,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			Node node = treeModel.getNode();
 
-			NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<Number>(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories){
+			ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
 
-				private ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-
-				@Override
-				public ValueFactory<Number> getValueFactory(){
-					return this.valueFactory;
-				}
-			};
+			NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories);
 
 			multiScoreDistributionManagers.add(multiScoreDistributionManager);
 

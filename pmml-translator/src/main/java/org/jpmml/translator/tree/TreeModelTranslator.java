@@ -324,16 +324,9 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			targetCategories.put(targetField.getName(), categories);
 		}
 
-		NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<Number>(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories){
+		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
 
-			private ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-
-			@Override
-			public ValueFactory<Number> getValueFactory(){
-				return this.valueFactory;
-			}
-		};
+		NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories);
 
 		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 

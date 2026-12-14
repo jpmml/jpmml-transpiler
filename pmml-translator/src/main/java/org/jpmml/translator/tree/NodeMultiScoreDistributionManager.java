@@ -33,20 +33,19 @@ import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.ValueUtil;
 import org.jpmml.model.InvalidElementListException;
 
-abstract
 public class NodeMultiScoreDistributionManager<V extends Number> extends ListArraySetManager {
+
+	private ValueFactory<V> valueFactory = null;
 
 	private Map<String, List<?>> targetCategories = null;
 
 
-	public NodeMultiScoreDistributionManager(JType componentType, String name, Map<String, List<?>> targetCategories){
+	public NodeMultiScoreDistributionManager(ValueFactory<V> valueFactory, JType componentType, String name, Map<String, List<?>> targetCategories){
 		super(componentType, name);
 
+		setValueFactory(valueFactory);
 		setTargetCategories(targetCategories);
 	}
-
-	abstract
-	public ValueFactory<V> getValueFactory();
 
 	@Override
 	public List<Number> prepare(Node node){
@@ -102,6 +101,14 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 		}
 
 		return result;
+	}
+
+	public ValueFactory<V> getValueFactory(){
+		return this.valueFactory;
+	}
+
+	private void setValueFactory(ValueFactory<V> valueFactory){
+		this.valueFactory = Objects.requireNonNull(valueFactory);
 	}
 
 	public Map<String, List<?>> getTargetCategories(){
