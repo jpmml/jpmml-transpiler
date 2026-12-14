@@ -20,14 +20,11 @@ package org.jpmml.translator.tree;
 
 import java.util.List;
 
-import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JType;
 import org.dmg.pmml.tree.Node;
-import org.jpmml.translator.ArraySetManager;
-import org.jpmml.translator.TranslationContext;
 
-public class NodeScoreManager extends ArraySetManager<Number> implements Scorer<Number> {
+public class NodeScoreManager extends ScalarArraySetManager<Number> {
 
 	public NodeScoreManager(JType componentType, String name){
 		super(componentType, name);
@@ -41,27 +38,8 @@ public class NodeScoreManager extends ArraySetManager<Number> implements Scorer<
 	}
 
 	@Override
-	public void yield(Number score, TranslationContext context){
-		context._return(createIndexExpression(score));
-	}
-
-	@Override
-	public void yieldIf(JExpression expression, Number score, TranslationContext context){
-		context._returnIf(expression, createIndexExpression(score));
-	}
-
-	@Override
 	public JExpression createExpression(Number score){
 		return ScorerUtil.format(score);
-	}
-
-	public JExpression createIndexExpression(Number score){
-
-		if(score == null){
-			return NodeScoreManager.RESULT_MISSING;
-		}
-
-		return JExpr.lit(getOrInsert(score));
 	}
 
 	public Number[] getValues(){
@@ -72,6 +50,4 @@ public class NodeScoreManager extends ArraySetManager<Number> implements Scorer<
 
 		return result;
 	}
-
-	public static final JExpression RESULT_MISSING = JExpr.lit(-1);
 }
