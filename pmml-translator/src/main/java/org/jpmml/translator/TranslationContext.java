@@ -63,6 +63,7 @@ import org.dmg.pmml.DataType;
 import org.dmg.pmml.Field;
 import org.dmg.pmml.Model;
 import org.dmg.pmml.PMML;
+import org.jpmml.codemodel.JSwitchUtil;
 import org.jpmml.evaluator.JavaExpression;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueMap;

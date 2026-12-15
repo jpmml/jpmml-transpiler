@@ -25,8 +25,8 @@ import java.util.List;
 
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JVar;
-import org.jpmml.translator.JBlockUtil;
-import org.jpmml.translator.JIfStatement;
+import org.jpmml.codemodel.JBlockUtil;
+import org.jpmml.codemodel.JIfStatement;
 import org.jpmml.translator.Scope;
 
 public class NodeScope extends Scope {

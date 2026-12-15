@@ -60,15 +60,13 @@ public class JSConstantsFileInitializer extends JResourceInitializer {
 
 		constantsFile.put(name, this.objects);
 
-		JBlock resourceStmt = new JBlock(false, false);
-
 		JClass dataLoaderClazz = context.ref("org.jpmml.teavm.DataLoader");
 
-		this.dataLoaderVar = resourceStmt.decl(dataLoaderClazz, "dataLoader", context._new(dataLoaderClazz, name));
+		this.dataLoaderVar = createResource(dataLoaderClazz, "dataLoader", context._new(dataLoaderClazz, name));
 
 		JBlock init = owner.init();
 
-		JStatement tryWithResources = createTryWithResources(this.dataLoaderVar);
+		JStatement tryWithResources = createTryWithResources();
 
 		init.add(tryWithResources);
 	}

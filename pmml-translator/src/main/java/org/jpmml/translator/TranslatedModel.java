@@ -27,6 +27,7 @@ import org.dmg.pmml.Model;
 import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Visitor;
 import org.dmg.pmml.VisitorAction;
+import org.jpmml.codemodel.JWrappedExpression;
 import org.jpmml.model.visitors.HasActiveFields;
 
 public class TranslatedModel extends ForwardingModel implements HasActiveFields {

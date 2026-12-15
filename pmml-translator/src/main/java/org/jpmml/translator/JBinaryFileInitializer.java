@@ -83,17 +83,15 @@ public class JBinaryFileInitializer extends JResourceInitializer {
 
 		_package.addResourceFile(binaryFile);
 
-		JBlock resourceStmt = new JBlock(false, false);
-
 		JClass dataInputStreamClazz = context.ref(DataInputStream.class);
 
 		JExpression isExpr = (JExpr.dotclass(owner)).invoke("getResourceAsStream").arg(name);
 
-		this.dataInputVar = resourceStmt.decl(dataInputStreamClazz, "dataInput", context._new(dataInputStreamClazz, isExpr));
+		this.dataInputVar = createResource(dataInputStreamClazz, "dataInput", context._new(dataInputStreamClazz, isExpr));
 
 		JBlock init = owner.init();
 
-		JStatement tryWithResources = createTryWithResources(this.dataInputVar);
+		JStatement tryWithResources = createTryWithResources();
 
 		init.add(tryWithResources);
 	}

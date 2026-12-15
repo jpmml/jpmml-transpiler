@@ -33,25 +33,22 @@ import javax.xml.namespace.QName;
 
 import com.google.common.collect.Iterables;
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JCatchBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
-import com.sun.codemodel.JFormatter;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JStatement;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
+import org.jpmml.codemodel.JTryWithResourcesBlock;
 import org.jpmml.evaluator.TokenizedString;
 
 abstract
 public class JResourceInitializer extends JClassInitializer {
 
-	private JBlock tryBody = new JBlock();
-
-	private JVar ioeVar = null;
-
-	private JBlock catchBody = new JBlock();
+	private JTryWithResourcesBlock tryWithResources = new JTryWithResourcesBlock();
 
 
 	public JResourceInitializer(TranslationContext context){
@@ -78,45 +75,33 @@ public class JResourceInitializer extends JClassInitializer {
 
 	@Override
 	public void add(JStatement statement){
-		this.tryBody.add(statement);
+		JBlock body = this.tryWithResources.body();
+
+		body.add(statement);
 	}
 
 	public void assign(JVar variable, JExpression expr){
-		this.tryBody.assign(variable, expr);
+		JBlock body = this.tryWithResources.body();
+
+		body.assign(variable, expr);
 	}
 
-	public JStatement createTryWithResources(JVar resourceVar){
+	public JVar createResource(JType type, String name, JExpression init){
+		return this.tryWithResources.resource(type, name, init);
+	}
+
+	public JStatement createTryWithResources(){
 		TranslationContext context = getContext();
 
-		JBlock catchStmt = new JBlock(false, false);
+		JCatchBlock catchBlock = this.tryWithResources._catch(context.ref(IOException.class));
 
-		this.ioeVar = catchStmt.decl(context.ref(IOException.class), "ioe");
+		JVar ioeVar = catchBlock.param("ioe");
 
-		this.catchBody._throw(context._new(RuntimeException.class, this.ioeVar));
+		JBlock catchBody = catchBlock.body();
 
-		JStatement tryWithResources = new JStatement(){
+		catchBody._throw(context._new(RuntimeException.class, ioeVar));
 
-			@Override
-			public void state(JFormatter formatter){
-				formatter
-					.p("try(")
-					.b(resourceVar)
-					.p(")");
-
-				formatter.g(JResourceInitializer.this.tryBody);
-
-				formatter
-					.p("catch(")
-					.b(JResourceInitializer.this.ioeVar)
-					.p(")");
-
-				formatter.g(JResourceInitializer.this.catchBody);
-
-				formatter.nl();
-			}
-		};
-
-		return tryWithResources;
+		return this.tryWithResources;
 	}
 
 	public JFieldVar initTokenizedStringArray(String name, TokenizedString[] tokenizedStrings){

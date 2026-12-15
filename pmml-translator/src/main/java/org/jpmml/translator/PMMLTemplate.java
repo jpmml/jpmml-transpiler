@@ -34,6 +34,7 @@ import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Visitor;
 import org.dmg.pmml.VisitorAction;
 import org.dmg.pmml.mining.Segment;
+import org.jpmml.codemodel.JWrappedExpression;
 import org.jpmml.converter.visitors.DataDictionaryCleaner;
 import org.jpmml.converter.visitors.FunctionDictionaryCleaner;
 import org.jpmml.converter.visitors.MiningSchemaCleaner;
