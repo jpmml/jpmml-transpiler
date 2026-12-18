@@ -24,12 +24,13 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.stream.Collectors;
 
 import com.sun.codemodel.JInvocation;
@@ -173,41 +174,38 @@ public class Template {
 
 	static
 	public Template getTemplate(Class<? extends PMMLObject> clazz){
-		Template template = Template.templates.get(clazz);
-
-		if(template == null){
-
-			if((PMML.class).isAssignableFrom(clazz)){
-				template = new PMMLTemplate(clazz.asSubclass(PMML.class));
-			} else
-
-			if((JavaModel.class).isAssignableFrom(clazz)){
-				template = new JavaModelTemplate();
-			} else
-
-			if((Model.class).isAssignableFrom(clazz)){
-				template = new ModelTemplate(clazz.asSubclass(Model.class));
-			} else
-
-			// SetHolder implementations
-			if((ParsedComplexArray.class).isAssignableFrom(clazz)){
-				template = new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
-			} else
-
-			// MapHolder implementations
-			if((ParsedBaseCumHazardTables.class).isAssignableFrom(clazz) || (ParsedBayesInput.class).isAssignableFrom(clazz)){
-				template = new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
-			} else
-
-			{
-				template = new Template(clazz);
-			}
-
-			Template.templates.put(clazz, template);
-		}
-
-		return template;
+		return Template.templates.computeIfAbsent(clazz, Template::createTemplate);
 	}
 
-	private static final Map<Class<? extends PMMLObject>, Template> templates = new HashMap<>();
+	static
+	private Template createTemplate(Class<? extends PMMLObject> clazz){
+
+		if((PMML.class).isAssignableFrom(clazz)){
+			return new PMMLTemplate(clazz.asSubclass(PMML.class));
+		} else
+
+		if((JavaModel.class).isAssignableFrom(clazz)){
+			return new JavaModelTemplate();
+		} else
+
+		if((Model.class).isAssignableFrom(clazz)){
+			return new ModelTemplate(clazz.asSubclass(Model.class));
+		} else
+
+		// SetHolder implementations
+		if((ParsedComplexArray.class).isAssignableFrom(clazz)){
+			return new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
+		} else
+
+		// MapHolder implementations
+		if((ParsedBaseCumHazardTables.class).isAssignableFrom(clazz) || (ParsedBayesInput.class).isAssignableFrom(clazz)){
+			return new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
+		} else
+
+		{
+			return new Template(clazz);
+		}
+	}
+
+	private static final ConcurrentMap<Class<? extends PMMLObject>, Template> templates = new ConcurrentHashMap<>();
 }
