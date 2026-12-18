@@ -54,9 +54,12 @@ import org.jpmml.evaluator.Classification;
 import org.jpmml.evaluator.ProbabilityAggregator;
 import org.jpmml.evaluator.ProbabilityDistribution;
 import org.jpmml.evaluator.TargetField;
+import org.jpmml.evaluator.TypeUtil;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueAggregator;
 import org.jpmml.evaluator.ValueFactory;
+import org.jpmml.evaluator.ValueUtil;
+import org.jpmml.evaluator.VoteAggregator;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.translator.AggregatorBuilder;
@@ -78,6 +81,7 @@ import org.jpmml.translator.tree.NodeMultiScoreDistributionManager;
 import org.jpmml.translator.tree.NodeMultiScoreManager;
 import org.jpmml.translator.tree.NodeScoreDistributionManager;
 import org.jpmml.translator.tree.NodeScoreManager;
+import org.jpmml.translator.tree.NodeVoteManager;
 import org.jpmml.translator.tree.Scorer;
 import org.jpmml.translator.tree.TreeModelTranslator;
 
@@ -108,6 +112,14 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			case MEDIAN:
 			case WEIGHTED_MEDIAN:
 				break;
+			case MAJORITY_VOTE:
+			case WEIGHTED_MAJORITY_VOTE:
+				{
+					if(!hasSoleTargetField()){
+						throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+					}
+				}
+				break;
 			default:
 				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
 		}
@@ -115,7 +127,15 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		Segmentation.MissingPredictionTreatment missingPredictionTreatment = segmentation.getMissingPredictionTreatment();
 		switch(missingPredictionTreatment){
 			case RETURN_MISSING:
+				break;
 			case CONTINUE:
+				switch(multipleModelMethod){
+					case MAJORITY_VOTE:
+					case WEIGHTED_MAJORITY_VOTE:
+						throw new UnsupportedAttributeException(segmentation, missingPredictionTreatment);
+					default:
+						break;
+				}
 				break;
 			default:
 				throw new UnsupportedAttributeException(segmentation, missingPredictionTreatment);
@@ -149,13 +169,28 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 					}
 					break;
 				case CLASSIFICATION:
-					switch(nodeType){
-						case SCORE:
-							throw new UnsupportedElementException(treeModel);
-						case SCORE_DISTRIBUTION:
+					switch(multipleModelMethod){
+						case MAJORITY_VOTE:
+						case WEIGHTED_MAJORITY_VOTE:
+							switch(nodeType){
+								case SCORE:
+									break;
+								case SCORE_DISTRIBUTION:
+									throw new UnsupportedElementException(treeModel);
+								default:
+									throw new IllegalArgumentException();
+							}
 							break;
 						default:
-							throw new IllegalArgumentException();
+							switch(nodeType){
+								case SCORE:
+									throw new UnsupportedElementException(treeModel);
+								case SCORE_DISTRIBUTION:
+									break;
+								default:
+									throw new IllegalArgumentException();
+							}
+							break;
 					}
 					break;
 				default:
@@ -226,7 +261,16 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		try {
 			context.pushScope(new MethodScope(evaluateMethod));
 
-			translateProbabilityAggregatorSegmentation(segmentation, context);
+			Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+			switch(multipleModelMethod){
+				case MAJORITY_VOTE:
+				case WEIGHTED_MAJORITY_VOTE:
+					translateVoteAggregatorSegmentation(segmentation, context);
+					break;
+				default:
+					translateProbabilityAggregatorSegmentation(segmentation, context);
+					break;
+			}
 		} finally {
 			context.popScope();
 		}
@@ -280,6 +324,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		List<JMethod> methods = new ArrayList<>();
 
 		for(Segment segment : segments){
+			@SuppressWarnings("unused")
 			True _true = segment.requirePredicate(True.class);
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
@@ -446,6 +491,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		List<JMethod> methods = new ArrayList<>();
 
 		for(Segment segment : segments){
+			@SuppressWarnings("unused")
 			True _true = segment.requirePredicate(True.class);
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
@@ -580,6 +626,127 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		context._return(resultArray);
 	}
 
+	private void translateVoteAggregatorSegmentation(Segmentation segmentation, TranslationContext context){
+		MiningModel miningModel = getModel();
+
+		Segmentation.MultipleModelMethod multipleModelMethod = segmentation.requireMultipleModelMethod();
+		List<Segment> segments = segmentation.requireSegments();
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(segmentation), context);
+
+		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+
+		AggregatorBuilder aggregatorBuilder = new AggregatorBuilder(context);
+
+		switch(multipleModelMethod){
+			case MAJORITY_VOTE:
+			case WEIGHTED_MAJORITY_VOTE:
+				aggregatorBuilder.construct(context.genericRef(VoteAggregator.class, Object.class, context.getNumberTypeVariable()), "aggregator", valueFactoryRef);
+				break;
+			default:
+				throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+		}
+
+		TargetField targetField = getSoleTargetField();
+
+		NodeVoteManager voteManager = new NodeVoteManager(context, context.ref(Object.class), IdentifierUtil.create("votes", segmentation));
+
+		List<Number> weights = null;
+
+		List<JMethod> methods = new ArrayList<>();
+
+		for(Segment segment : segments){
+			@SuppressWarnings("unused")
+			True _true = segment.requirePredicate(True.class);
+			TreeModel treeModel = segment.requireModel(TreeModel.class);
+
+			Node node = treeModel.getNode();
+
+			switch(multipleModelMethod){
+				case MAJORITY_VOTE:
+					break;
+				case WEIGHTED_MAJORITY_VOTE:
+					{
+						if(weights == null){
+							weights = new ArrayList<>();
+						}
+
+						weights.add(segment.getWeight());
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+
+			JMethod method = createEvaluatorMethod(treeModel, node, voteManager, fieldInfos, context);
+
+			methods.add(method);
+
+			pullUpDerivedFields(miningModel, treeModel);
+		}
+
+		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
+
+		List<Object> votes = voteManager.getElements().stream()
+			.map(vote -> TypeUtil.parseOrCast(targetField.getDataType(), vote))
+			.collect(Collectors.toList());
+
+		JDirectInitializer codeInitializer = new JDirectInitializer(context);
+
+		JFieldVar votesVar = codeInitializer.initTargetCategories(IdentifierUtil.create("votes", segmentation), votes);
+
+		JFieldVar weightsVar = null;
+
+		if(weights != null){
+			weightsVar = codeInitializer.initNumberList(IdentifierUtil.create("weights", segmentation), ModelTranslator.getJavaType(miningModel), weights);
+		}
+
+		JFieldVar methodsVar = codeInitializer.initLambdas(IdentifierUtil.create("methods", segmentation), modelFuncInterface, methods);
+
+		JBlock block = context.block();
+
+		try {
+			JForLoop forLoop = block._for();
+
+			JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
+			forLoop.test(loopVar.lt(JExpr.lit(segments.size())));
+			forLoop.update(loopVar.incr());
+
+			JBlock forBlock = forLoop.body();
+
+			context.pushScope(new Scope(forBlock));
+
+			JVar indexExpr = context.declare(int.class, "index", (methodsVar.invoke("get").arg(loopVar)).invoke("apply").arg((context.getArgumentsVariable()).getExpression()));
+
+			context._returnIf(indexExpr.eq(NodeVoteManager.RESULT_MISSING), JExpr._null());
+
+			JExpression voteExpr = votesVar.invoke("get").arg(indexExpr);
+
+			switch(multipleModelMethod){
+				case MAJORITY_VOTE:
+					aggregatorBuilder.update("add", voteExpr);
+					break;
+				case WEIGHTED_MAJORITY_VOTE:
+					JExpression weightExpr = weightsVar.invoke("get").arg(loopVar);
+
+					aggregatorBuilder.update("add", voteExpr, weightExpr);
+					break;
+				default:
+					throw new UnsupportedAttributeException(segmentation, multipleModelMethod);
+			}
+		} finally {
+			context.popScope();
+		}
+
+		JVar aggregatorVar = aggregatorBuilder.getVariable();
+
+		JVar valuesVar = context.declare(context.getValueMapType(), "values", aggregatorVar.invoke("sumMap"));
+
+		context.add(context.staticInvoke(ValueUtil.class, "normalizeSimpleMax", valuesVar));
+
+		context._return(context._new(ProbabilityDistribution.class, valuesVar));
+	}
+
 	private void translateProbabilityAggregatorSegmentation(Segmentation segmentation, TranslationContext context){
 		MiningModel miningModel = getModel();
 
@@ -614,6 +781,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		List<JMethod> methods = new ArrayList<>();
 
 		for(Segment segment : segments){
+			@SuppressWarnings("unused")
 			True _true = segment.requirePredicate(True.class);
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
@@ -797,6 +965,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		List<JMethod> methods = new ArrayList<>();
 
 		for(Segment segment : segments){
+			@SuppressWarnings("unused")
 			True _true = segment.requirePredicate(True.class);
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 

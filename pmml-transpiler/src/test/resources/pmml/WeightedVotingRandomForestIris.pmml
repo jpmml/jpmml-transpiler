@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="R2PMML package" version="0.31.0"/>
+		<Timestamp>2026-12-18T11:59:41Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="Species" optype="categorical" dataType="string">
+			<Value value="setosa"/>
+			<Value value="versicolor"/>
+			<Value value="virginica"/>
+		</DataField>
+		<DataField name="Sepal.Length" optype="continuous" dataType="double"/>
+		<DataField name="Sepal.Width" optype="continuous" dataType="double"/>
+		<DataField name="Petal.Length" optype="continuous" dataType="double"/>
+		<DataField name="Petal.Width" optype="continuous" dataType="double"/>
+	</DataDictionary>
+	<MiningModel functionName="classification">
+		<MiningSchema>
+			<Extension name="X-FeatureImportances">
+				<InlineTable>
+					<Extension name="numberOfImportances" value="4"/>
+					<Extension name="numberOfNonZeroImportances" value="4"/>
+					<Extension name="sumOfImportances" value="99.61333333333333"/>
+					<Extension name="minImportance" value="1.4036262353998197"/>
+					<Extension name="maxImportance" value="50.87585471207471"/>
+					<row>
+						<data:name>Petal.Width</data:name>
+						<data:importance>26.441839758125475</data:importance>
+					</row>
+					<row>
+						<data:name>Sepal.Width</data:name>
+						<data:importance>1.4036262353998197</data:importance>
+					</row>
+					<row>
+						<data:name>Petal.Length</data:name>
+						<data:importance>50.87585471207471</data:importance>
+					</row>
+					<row>
+						<data:name>Sepal.Length</data:name>
+						<data:importance>20.892012627733322</data:importance>
+					</row>
+				</InlineTable>
+			</Extension>
+			<MiningField name="Species" usageType="target"/>
+			<MiningField name="Sepal.Length" importance="20.892012627733322"/>
+			<MiningField name="Sepal.Width" importance="1.4036262353998197"/>
+			<MiningField name="Petal.Length" importance="50.87585471207471"/>
+			<MiningField name="Petal.Width" importance="26.441839758125475"/>
+		</MiningSchema>
+		<Output>
+			<OutputField name="probability(setosa)" optype="continuous" dataType="double" feature="probability" value="setosa"/>
+			<OutputField name="probability(versicolor)" optype="continuous" dataType="double" feature="probability" value="versicolor"/>
+			<OutputField name="probability(virginica)" optype="continuous" dataType="double" feature="probability" value="virginica"/>
+		</Output>
+		<Segmentation multipleModelMethod="weightedMajorityVote" missingPredictionTreatment="returnMissing">
+			<Segment id="1" weight="0.980769230769231">
+				<True/>
+				<TreeModel functionName="classification" missingValueStrategy="nullPrediction" splitCharacteristic="binarySplit">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Node id="1">
+						<True/>
+						<Node id="2" score="setosa">
+							<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.5999999999999996"/>
+						</Node>
+						<Node id="3">
+							<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.5999999999999996"/>
+							<Node id="4">
+								<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
+								<Node id="6">
+									<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="7.050000000000001"/>
+									<Node id="10" score="versicolor">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
+									</Node>
+									<Node id="11">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+										<Node id="14">
+											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.75"/>
+											<Node id="16" score="virginica">
+												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.55"/>
+											</Node>
+											<Node id="17" score="versicolor">
+												<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.55"/>
+											</Node>
+										</Node>
+										<Node id="15" score="virginica">
+											<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.75"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="7" score="virginica">
+									<SimplePredicate field="Sepal.Length" operator="greaterThan" value="7.050000000000001"/>
+								</Node>
+							</Node>
+							<Node id="5">
+								<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.65"/>
+								<Node id="8">
+									<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.95"/>
+									<Node id="12" score="virginica">
+										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.1"/>
+									</Node>
+									<Node id="13" score="versicolor">
+										<SimplePredicate field="Sepal.Width" operator="greaterThan" value="3.1"/>
+									</Node>
+								</Node>
+								<Node id="9" score="virginica">
+									<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.95"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="2" weight="0.981481481481482">
+				<True/>
+				<TreeModel functionName="classification" missingValueStrategy="nullPrediction" splitCharacteristic="binarySplit">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Node id="1">
+						<True/>
+						<Node id="2">
+							<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.45"/>
+							<Node id="4" score="setosa">
+								<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.7"/>
+							</Node>
+							<Node id="5">
+								<SimplePredicate field="Petal.Width" operator="greaterThan" value="0.7"/>
+								<Node id="8" score="versicolor">
+									<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.6"/>
+								</Node>
+								<Node id="9" score="virginica">
+									<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.6"/>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="3">
+							<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.45"/>
+							<Node id="6">
+								<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
+								<Node id="10" score="setosa">
+									<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.65"/>
+								</Node>
+								<Node id="11">
+									<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.65"/>
+									<Node id="14" score="versicolor">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.7000000000000002"/>
+									</Node>
+									<Node id="15">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.7000000000000002"/>
+										<Node id="18" score="versicolor">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.95"/>
+										</Node>
+										<Node id="19" score="virginica">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.95"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="7">
+								<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.85"/>
+								<Node id="12">
+									<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.15"/>
+									<Node id="16">
+										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.7000000000000002"/>
+										<Node id="20" score="virginica">
+											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
+										</Node>
+										<Node id="21" score="versicolor">
+											<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.45"/>
+										</Node>
+									</Node>
+									<Node id="17" score="virginica">
+										<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.7000000000000002"/>
+									</Node>
+								</Node>
+								<Node id="13" score="virginica">
+									<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.15"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="3" weight="0.927272727272727">
+				<True/>
+				<TreeModel functionName="classification" missingValueStrategy="nullPrediction" splitCharacteristic="binarySplit">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Node id="1">
+						<True/>
+						<Node id="2" score="setosa">
+							<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.45"/>
+						</Node>
+						<Node id="3">
+							<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.45"/>
+							<Node id="4" score="versicolor">
+								<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.75"/>
+							</Node>
+							<Node id="5">
+								<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.75"/>
+								<Node id="6">
+									<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.55"/>
+									<Node id="8" score="virginica">
+										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.0"/>
+									</Node>
+									<Node id="9" score="versicolor">
+										<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.0"/>
+									</Node>
+								</Node>
+								<Node id="7">
+									<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.55"/>
+									<Node id="10">
+										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.05"/>
+										<Node id="12" score="versicolor">
+											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.7000000000000002"/>
+										</Node>
+										<Node id="13">
+											<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.7000000000000002"/>
+											<Node id="16">
+												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.85"/>
+												<Node id="20" score="versicolor">
+													<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.95"/>
+												</Node>
+												<Node id="21" score="virginica">
+													<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.95"/>
+												</Node>
+											</Node>
+											<Node id="17" score="virginica">
+												<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.85"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="11">
+										<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.05"/>
+										<Node id="14">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.0"/>
+											<Node id="18" score="virginica">
+												<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.6"/>
+											</Node>
+											<Node id="19" score="versicolor">
+												<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.6"/>
+											</Node>
+										</Node>
+										<Node id="15" score="virginica">
+											<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.0"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="4" weight="0.96551724137931">
+				<True/>
+				<TreeModel functionName="classification" missingValueStrategy="nullPrediction" splitCharacteristic="binarySplit">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Sepal.Width"/>
+						<MiningField name="Petal.Length"/>
+						<MiningField name="Petal.Width"/>
+					</MiningSchema>
+					<Node id="1">
+						<True/>
+						<Node id="2" score="setosa">
+							<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
+						</Node>
+						<Node id="3">
+							<SimplePredicate field="Petal.Width" operator="greaterThan" value="0.8"/>
+							<Node id="4">
+								<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.85"/>
+								<Node id="6">
+									<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
+									<Node id="10">
+										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.05"/>
+										<Node id="12">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
+											<Node id="16" score="versicolor">
+												<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
+											</Node>
+											<Node id="17" score="virginica">
+												<SimplePredicate field="Sepal.Width" operator="greaterThan" value="2.45"/>
+											</Node>
+										</Node>
+										<Node id="13" score="versicolor">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="4.95"/>
+										</Node>
+									</Node>
+									<Node id="11">
+										<SimplePredicate field="Petal.Length" operator="greaterThan" value="5.05"/>
+										<Node id="14" score="versicolor">
+											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.05"/>
+										</Node>
+										<Node id="15" score="virginica">
+											<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.05"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="7" score="virginica">
+									<SimplePredicate field="Petal.Width" operator="greaterThan" value="1.75"/>
+								</Node>
+							</Node>
+							<Node id="5">
+								<SimplePredicate field="Sepal.Length" operator="greaterThan" value="6.85"/>
+								<Node id="8" score="versicolor">
+									<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.9"/>
+								</Node>
+								<Node id="9" score="virginica">
+									<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.9"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+			<Segment id="5" weight="0.851851851851852">
+				<True/>
+				<TreeModel functionName="classification" missingValueStrategy="nullPrediction" splitCharacteristic="binarySplit">
+					<MiningSchema>
+						<MiningField name="Sepal.Length"/>
+						<MiningField name="Petal.Length"/>
+					</MiningSchema>
+					<Node id="1">
+						<True/>
+						<Node id="2">
+							<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.45"/>
+							<Node id="4" score="setosa">
+								<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.6"/>
+							</Node>
+							<Node id="5" score="versicolor">
+								<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.6"/>
+							</Node>
+						</Node>
+						<Node id="3">
+							<SimplePredicate field="Sepal.Length" operator="greaterThan" value="5.45"/>
+							<Node id="6">
+								<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
+								<Node id="8" score="setosa">
+									<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.6"/>
+								</Node>
+								<Node id="9" score="versicolor">
+									<SimplePredicate field="Petal.Length" operator="greaterThan" value="2.6"/>
+								</Node>
+							</Node>
+							<Node id="7" score="virginica">
+								<SimplePredicate field="Petal.Length" operator="greaterThan" value="4.95"/>
+							</Node>
+						</Node>
+					</Node>
+				</TreeModel>
+			</Segment>
+		</Segmentation>
+	</MiningModel>
+</PMML>

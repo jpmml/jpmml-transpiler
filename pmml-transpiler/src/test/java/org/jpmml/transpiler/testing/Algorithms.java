@@ -33,5 +33,6 @@ public interface Algorithms {
 	String RANDOM_FOREST = "RandomForest";
 	String VOTING_ENSEMBLE = "VotingEnsemble";
 	String VOTING_RANDOM_FOREST = "VotingRandomForest";
+	String WEIGHTED_VOTING_RANDOM_FOREST = "WeightedVotingRandomForest";
 	String XGBOOST = "XGBoost";
 }
