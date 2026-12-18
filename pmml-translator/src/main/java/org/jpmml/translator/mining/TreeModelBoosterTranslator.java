@@ -63,6 +63,7 @@ import org.jpmml.model.visitors.AbstractVisitor;
 import org.jpmml.model.visitors.NodeFilterer;
 import org.jpmml.translator.ConfigurationUtil;
 import org.jpmml.translator.FieldInfoMap;
+import org.jpmml.translator.IdentifierUtil;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
 import org.jpmml.translator.TranslationContext;
@@ -336,7 +337,7 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 			public VisitorAction visit(Node node){
 				PMMLObject parent = getParent();
 
-				NodeGroupUtil.setParentId(node, System.identityHashCode(parent));
+				NodeGroupUtil.setParentId(node, IdentifierUtil.create("node", parent));
 
 				return super.visit(node);
 			}
@@ -409,7 +410,7 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 							.setScore(score)
 							.setPredicate(True.INSTANCE);
 
-						NodeGroupUtil.setParentId(elseChild, System.identityHashCode(root));
+						NodeGroupUtil.setParentId(elseChild, IdentifierUtil.create("node", root));
 
 						addNode(elseChild);
 					}

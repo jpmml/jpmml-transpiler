@@ -18,7 +18,9 @@
  */
 package org.jpmml.translator;
 
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -106,12 +108,12 @@ public class IdentifierUtil {
 	public String create(String prefix, String name){
 		name = name.intern(); // XXX
 
-		return prefix + "$" + System.identityHashCode(name);
+		return prefix + "$" + getId(name);
 	}
 
 	static
 	public String create(String prefix, PMMLObject object){
-		return prefix + "$" + System.identityHashCode(object);
+		return prefix + "$" + getId(object);
 	}
 
 	static
@@ -121,6 +123,26 @@ public class IdentifierUtil {
 
 	static
 	public String create(String prefix, List<?> objects){
-		return prefix + "$" + System.identityHashCode(objects);
+		return prefix + "$" + getId(objects);
 	}
+
+	static
+	private int getId(Object object){
+		Integer id = IdentifierUtil.ids.get(object);
+
+		if(id == null){
+			id = IdentifierUtil.ids.size() + 1;
+
+			IdentifierUtil.ids.put(object, id);
+		}
+
+		return id;
+	}
+
+	static
+	public void resetIds(){
+		IdentifierUtil.ids.clear();
+	}
+
+	private static final Map<Object, Integer> ids = new IdentityHashMap<>();
 }

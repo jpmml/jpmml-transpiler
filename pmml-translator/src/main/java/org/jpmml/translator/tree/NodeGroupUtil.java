@@ -56,7 +56,7 @@ public class NodeGroupUtil {
 	}
 
 	static
-	public void setParentId(Node node, int parentId){
-		NodeUtil.addExtension(node, NodeGroup.EXTENSION_PARENT, String.valueOf(parentId));
+	public void setParentId(Node node, String parentId){
+		NodeUtil.addExtension(node, NodeGroup.EXTENSION_PARENT, parentId);
 	}
 }

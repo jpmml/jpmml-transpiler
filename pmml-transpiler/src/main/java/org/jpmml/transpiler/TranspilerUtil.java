@@ -41,6 +41,7 @@ import org.jpmml.codemodel.JServiceConfigurationFile;
 import org.jpmml.codemodel.JarCodeWriter;
 import org.jpmml.codemodel.MarkedCodeWriter;
 import org.jpmml.model.visitors.VisitorBattery;
+import org.jpmml.translator.IdentifierUtil;
 import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.TranslationContext;
 import org.jpmml.translator.visitors.ModelTranslatorVisitorBattery;
@@ -52,28 +53,34 @@ public class TranspilerUtil {
 
 	static
 	public JCodeModel translate(PMML pmml, String className){
-		VisitorBattery visitorBattery = new ModelTranslatorVisitorBattery();
-
-		visitorBattery.applyTo(pmml);
-
-		JCodeModel codeModel = new JCodeModel();
-
-		TranslationContext context = new TranslationContext(pmml, codeModel);
-
-		JDefinedClass transpiledPmmlClazz = PMMLObjectUtil.createClass(pmml, className, context);
+		IdentifierUtil.resetIds();
 
 		try {
-			context.pushOwner(transpiledPmmlClazz);
+			VisitorBattery visitorBattery = new ModelTranslatorVisitorBattery();
 
-			PMMLObjectUtil.createDefaultConstructor(pmml, context);
+			visitorBattery.applyTo(pmml);
+
+			JCodeModel codeModel = new JCodeModel();
+
+			TranslationContext context = new TranslationContext(pmml, codeModel);
+
+			JDefinedClass transpiledPmmlClazz = PMMLObjectUtil.createClass(pmml, className, context);
+
+			try {
+				context.pushOwner(transpiledPmmlClazz);
+
+				PMMLObjectUtil.createDefaultConstructor(pmml, context);
+			} finally {
+				context.popOwner();
+			}
+
+			JPackage servicePackage = codeModel._package("META-INF/services");
+			servicePackage.addResourceFile(new JServiceConfigurationFile(context.ref(PMML.class), Collections.<JClass>singletonList(transpiledPmmlClazz)));
+
+			return codeModel;
 		} finally {
-			context.popOwner();
+			IdentifierUtil.resetIds();
 		}
-
-		JPackage servicePackage = codeModel._package("META-INF/services");
-		servicePackage.addResourceFile(new JServiceConfigurationFile(context.ref(PMML.class), Collections.<JClass>singletonList(transpiledPmmlClazz)));
-
-		return codeModel;
 	}
 
 	static

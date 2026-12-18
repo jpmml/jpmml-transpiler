@@ -86,7 +86,8 @@ public class TranslationContext {
 
 	private ArraySetManager<QName> xmlNameManager = null;
 
-	private Map<Model, TranslatedModel> translations = new IdentityHashMap<>();
+	// Cannot use IdentityHashMap, because it does not maintain insertion order
+	private Map<Model, TranslatedModel> translations = new LinkedHashMap<>();
 
 	private Set<String> activeFieldNames = new LinkedHashSet<>();
 
@@ -493,7 +494,7 @@ public class TranslationContext {
 
 				JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(Map.class.getSimpleName(), Collections.singletonList(resultMap)), this);
 
-				JFieldVar mapField = resourceInitializer.initNumberMap("map$" + System.identityHashCode(Collections.singletonList(resultMap)), (Map)resultMap);
+				JFieldVar mapField = resourceInitializer.initNumberMap(IdentifierUtil.create("map", Collections.singletonList(resultMap)), (Map)resultMap);
 
 				block._return(mapField.invoke("getOrDefault").arg(valueExpr).arg(PMMLObjectUtil.createExpression(defaultResult, this)));
 			} else
