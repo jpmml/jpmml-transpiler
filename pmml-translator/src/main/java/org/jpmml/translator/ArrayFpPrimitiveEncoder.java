@@ -77,7 +77,7 @@ public class ArrayFpPrimitiveEncoder extends FpPrimitiveEncoder implements Array
 			return method;
 		}
 
-		JFieldVar listField = owner.field(Modifiers.PRIVATE, context.genericRef(List.class, Number.class), IdentifierUtil.sanitize(arrayInfo.getName()));
+		JFieldVar listField = owner.field(Modifiers.PRIVATE, context.genericRef(List.class, context.wildcard()), IdentifierUtil.sanitize(arrayInfo.getName()));
 
 		JMethod ensureListMethod = owner.method(Modifiers.PRIVATE_FINAL, listField.type(), IdentifierUtil.sanitize(arrayInfo.getName()));
 
@@ -110,7 +110,7 @@ public class ArrayFpPrimitiveEncoder extends FpPrimitiveEncoder implements Array
 
 			JVar listVar = context.declare(ensureListMethod.type(), listField.name(), JExpr.invoke(ensureListMethod));
 
-			JVar numberVar = context.declare(Number.class, "number", listVar.invoke("get").arg(indexParam));
+			JVar numberVar = context.declare(Number.class, "number", JExpr.cast(context.ref(Number.class), listVar.invoke("get").arg(indexParam)));
 
 			JInvocation invocation;
 
