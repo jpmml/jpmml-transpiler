@@ -21,8 +21,8 @@ package org.jpmml.translator.tree;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 
 import com.google.common.base.Functions;
 import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Streams;
 import com.sun.codemodel.JBlock;
@@ -74,6 +75,7 @@ import org.jpmml.evaluator.TokenizedString;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.Vote;
 import org.jpmml.evaluator.java.JavaModel;
+import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
@@ -102,6 +104,9 @@ import org.jpmml.translator.TranslationContext;
 
 public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
+	private NodeType nodeType = null;
+
+
 	public TreeModelTranslator(PMML pmml, TreeModel treeModel){
 		super(pmml, treeModel);
 
@@ -123,19 +128,36 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
 		}
 
+		NodeType nodeType = inferNodeType(treeModel);
+
 		MiningFunction miningFunction = treeModel.requireMiningFunction();
 		switch(miningFunction){
 			case REGRESSION:
+				switch(nodeType){
+					case SCORE:
+						break;
+					case SCORE_DISTRIBUTION:
+						throw new InvalidElementException(treeModel);
+					default:
+						throw new IllegalArgumentException();
+				}
 				break;
 			case CLASSIFICATION:
-				if(!hasScoreDistributions(treeModel)){
-					checkSoleTargetField(treeModel);
+				switch(nodeType){
+					case SCORE:
+						checkSoleTargetField(treeModel);
+						break;
+					case SCORE_DISTRIBUTION:
+						break;
+					default:
+						throw new IllegalArgumentException();
 				}
 				break;
 			default:
-				checkSoleTargetField(treeModel);
-				break;
+				throw new UnsupportedAttributeException(treeModel, miningFunction);
 		}
+
+		setNodeType(nodeType);
 
 		Node root = treeModel.requireNode();
 
@@ -218,53 +240,16 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 	@Override
 	public JMethod translateClassifier(TranslationContext context){
-		TreeModel treeModel = getModel();
+		NodeType nodeType = getNodeType();
 
-		if(!hasScoreDistributions(treeModel)){
-			return translateVoteClassifier(context);
+		switch(nodeType){
+			case SCORE:
+				return translateVoteClassifier(context);
+			case SCORE_DISTRIBUTION:
+				return translateScoreDistributionClassifier(context);
+			default:
+				throw new IllegalArgumentException();
 		}
-
-		Node node = treeModel.getNode();
-
-		List<?> categories = getTargetCategories();
-
-		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), categories);
-
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
-
-		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateNodeMethod));
-
-			translateNode(treeModel, node, scoreDistributionManager, fieldInfos, context);
-		} finally {
-			context.popScope();
-		}
-
-		JFieldVar scoresVar = initScoresVar(treeModel, scoreDistributionManager, categories.size(), context);
-
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Classification.class, treeModel, true, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeScoreDistributionManager.RESULT_MISSING), JExpr._null());
-
-			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexVar));
-
-			JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
-
-			context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
 	}
 
 	@Override
@@ -319,6 +304,52 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			context._returnIf(indexVar.eq(NodeVoteManager.RESULT_MISSING), JExpr._null());
 
 			context._return(JExpr.invoke(createVoteMethod).arg(scoresVar.component(indexVar)));
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateTreeModelMethod;
+	}
+
+	private JMethod translateScoreDistributionClassifier(TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		Node node = treeModel.getNode();
+
+		List<?> categories = getTargetCategories();
+
+		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
+
+		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), categories);
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
+
+		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateNodeMethod));
+
+			translateNode(treeModel, node, scoreDistributionManager, fieldInfos, context);
+		} finally {
+			context.popScope();
+		}
+
+		JFieldVar scoresVar = initScoresVar(treeModel, scoreDistributionManager, categories.size(), context);
+
+		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Classification.class, treeModel, true, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateTreeModelMethod));
+
+			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
+
+			context._returnIf(indexVar.eq(NodeScoreDistributionManager.RESULT_MISSING), JExpr._null());
+
+			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexVar));
+
+			JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
+
+			context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
 		} finally {
 			context.popScope();
 		}
@@ -423,32 +454,50 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		return evaluateTreeModelMethod;
 	}
 
-	static
-	public boolean hasScoreDistributions(TreeModel treeModel){
-		Set<Boolean> leafScoreDistributions = new HashSet<>();
+	public NodeType getNodeType(){
+		return this.nodeType;
+	}
 
-		Visitor leafChecker = new AbstractVisitor(){
+	private void setNodeType(NodeType nodeType){
+		this.nodeType = Objects.requireNonNull(nodeType);
+	}
+
+	static
+	public NodeType inferNodeType(TreeModel treeModel){
+		Set<NodeType> nodeTypes = EnumSet.noneOf(NodeType.class);
+
+		Visitor nodeTypeFinder = new AbstractVisitor(){
 
 			@Override
 			public VisitorAction visit(Node node){
 
-				if(!node.hasNodes()){
-					boolean scoreDistributions = node.hasScoreDistributions();
+				if(node.hasScores()){
+					nodeTypes.add(NodeType.SCORE);
+				} else
 
-					leafScoreDistributions.add(scoreDistributions);
+				if(node.hasScoreDistributions()){
+					nodeTypes.add(NodeType.SCORE_DISTRIBUTION);
+				} else
+
+				{
+					Object score = node.getScore();
+
+					if(score != null){
+						nodeTypes.add(NodeType.SCORE);
+					}
 				}
 
 				return super.visit(node);
 			}
 		};
 
-		leafChecker.applyTo(treeModel);
+		nodeTypeFinder.applyTo(treeModel);
 
-		if(leafScoreDistributions.size() != 1){
-			throw new UnsupportedElementException(treeModel);
+		if(nodeTypes.size() != 1){
+			throw new InvalidElementException(treeModel);
 		}
 
-		return leafScoreDistributions.contains(Boolean.TRUE);
+		return Iterables.getOnlyElement(nodeTypes);
 	}
 
 	static
@@ -1010,5 +1059,11 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return false;
+	}
+
+	static
+	public enum NodeType {
+		SCORE,
+		SCORE_DISTRIBUTION,
 	}
 }

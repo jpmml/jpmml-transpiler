@@ -132,18 +132,35 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			checkTargets(treeModel);
 			checkOutput(treeModel);
 
+			@SuppressWarnings("unused")
+			ModelTranslator<?> modelTranslator = newModelTranslator(treeModel);
+
+			TreeModelTranslator.NodeType nodeType = TreeModelTranslator.inferNodeType(treeModel);
+
 			switch(miningFunction){
+				case REGRESSION:
+					switch(nodeType){
+						case SCORE:
+							break;
+						case SCORE_DISTRIBUTION:
+							throw new UnsupportedElementException(treeModel);
+						default:
+							throw new IllegalArgumentException();
+					}
+					break;
 				case CLASSIFICATION:
-					if(!TreeModelTranslator.hasScoreDistributions(treeModel)){
-						throw new UnsupportedElementException(treeModel);
+					switch(nodeType){
+						case SCORE:
+							throw new UnsupportedElementException(treeModel);
+						case SCORE_DISTRIBUTION:
+							break;
+						default:
+							throw new IllegalArgumentException();
 					}
 					break;
 				default:
-					break;
+					throw new IllegalArgumentException();
 			}
-
-			@SuppressWarnings("unused")
-			ModelTranslator<?> modelTranslator = newModelTranslator(treeModel);
 		}
 	}
 
