@@ -34,7 +34,6 @@ import java.util.regex.Pattern;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
-import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JClassAlreadyExistsException;
@@ -923,23 +922,23 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		method.type(valueMapClazz);
 
 		JVar valueFactoryParam = method.param(context.genericRef(ValueFactory.class, numberTypeVar), Scope.VAR_VALUEFACTORY);
-		JVar categoriesParam = method.param(Object[].class, "categories");
+		JVar categoriesParam = method.param(context.genericRef(List.class, context.wildcard()), "categories");
 		JVar scoresParam = method.param(Number[].class, "scores");
 		JVar offsetParam = method.param(int.class, "offset");
 
 		JBlock block = method.body();
 
-		JVar resultVar = block.decl(valueMapClazz, "result", context._new(ValueMap.class, JExpr.lit(2).mul(categoriesParam.ref("length"))));
+		JVar resultVar = block.decl(valueMapClazz, "result", context._new(ValueMap.class, JExpr.lit(2).mul(categoriesParam.invoke("size"))));
 
 		JForLoop forLoop = block._for();
 
 		JVar loopVar = forLoop.init(context._ref(int.class), "i", JExpr.lit(0));
-		forLoop.test(loopVar.lt(categoriesParam.ref("length")));
+		forLoop.test(loopVar.lt(categoriesParam.invoke("size")));
 		forLoop.update(loopVar.incr());
 
 		JBlock forBlock = forLoop.body();
 
-		JVar categoryVar = forBlock.decl(context.ref(Object.class), "category", categoriesParam.component(loopVar));
+		JVar categoryVar = forBlock.decl(context.ref(Object.class), "category", categoriesParam.invoke("get").arg(loopVar));
 		JVar scoreVar = forBlock.decl(context.ref(Number.class), "score", scoresParam.component(offsetParam.plus(loopVar)));
 
 		JInvocation valueInvocation = valueFactoryParam.invoke("newValue").arg(scoreVar);
@@ -1059,15 +1058,13 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 		ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
 
-		JArray categoriesArray = JExpr.newArray(context.ref(Object.class));
+		JDirectInitializer codeInitializer = new JDirectInitializer(context);
 
-		for(Object category : categories){
-			categoriesArray.add(PMMLObjectUtil.createExpression(category, context));
-		}
+		JFieldVar categoriesVar = codeInitializer.initTargetCategories(IdentifierUtil.create("categories", categories), categories);
 
 		JInvocation result = JExpr.invoke(createValueMapMethod)
 			.arg(valueFactoryRef.getExpression())
-			.arg(categoriesArray)
+			.arg(categoriesVar)
 			.arg(scoresVar)
 			.arg(JExpr.lit(offset));
 

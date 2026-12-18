@@ -86,9 +86,9 @@ public class FieldValueRef extends JVarRef {
 			case INTEGER:
 				return asInteger().invoke("intValue");
 			case FLOAT:
-				return asFloat().invoke("floatValue");
+				return asNumber().invoke("floatValue");
 			case DOUBLE:
-				return asDouble().invoke("doubleValue");
+				return asNumber().invoke("doubleValue");
 			case BOOLEAN:
 				return asBoolean().invoke("booleanValue");
 			default:
