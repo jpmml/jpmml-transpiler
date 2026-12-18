@@ -39,6 +39,7 @@ import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JClassAlreadyExistsException;
 import com.sun.codemodel.JCodeModel;
+import com.sun.codemodel.JConditional;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
@@ -295,14 +296,30 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 				ValueBuilder valueBuilder = new ValueBuilder(context)
 					.declare(IdentifierUtil.create("value", targetField.getName()), methodInvocation);
 
-				Target target = targetField.getTarget();
-				if(target != null){
-					translateRegressorTarget(model, target, valueBuilder);
+				JVar valueVar = valueBuilder.getVariable();
+
+				JConditional ifStatement = (context.block())._if(valueVar.eq(JExpr._null()));
+
+				JBlock thenBlock = ifStatement._then();
+
+				thenBlock.add(resultsVar.invoke("put").arg(targetField.getName()).arg(JExpr._null()));
+
+				JBlock elseBlock = ifStatement._else();
+
+				try {
+					context.pushScope(new Scope(elseBlock));
+
+					Target target = targetField.getTarget();
+					if(target != null){
+						translateRegressorTarget(model, target, valueBuilder);
+					}
+
+					JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
+
+					context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(resultInvocation));
+				} finally {
+					context.popScope();
 				}
-
-				JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
-
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(resultInvocation));
 			}
 
 			context._return(resultsVar);
@@ -420,12 +437,27 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 				JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
 
 				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
-					.declare(IdentifierUtil.create("classification", targetField.getName()), methodInvocation)
-					.computeResult(targetField.getDataType());
+					.declare(IdentifierUtil.create("classification", targetField.getName()), methodInvocation);
 
 				JVar classificationVar = classificationBuilder.getVariable();
 
-				context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
+				JConditional ifStatement = (context.block())._if(classificationVar.eq(JExpr._null()));
+
+				JBlock thenBlock = ifStatement._then();
+
+				thenBlock.add(resultsVar.invoke("put").arg(targetField.getName()).arg(JExpr._null()));
+
+				JBlock elseBlock = ifStatement._else();
+
+				try {
+					context.pushScope(new Scope(elseBlock));
+
+					classificationBuilder.computeResult(targetField.getDataType());
+
+					context.add(resultsVar.invoke("put").arg(targetField.getName()).arg(classificationVar));
+				} finally {
+					context.popScope();
+				}
 			}
 
 			context._return(resultsVar);

@@ -13,7 +13,16 @@ store_pmml = function(model, name){
 	r2pmml(model, paste("pmml/", name, ".pmml", sep = ""))
 }
 
-predict_classes = function(model, df, target, categories){
+predict_lm = function(model, df, target){
+	values = predict(model, newdata = df)
+
+	result = data.frame(values)
+	colnames(result) = c(target)
+
+	return (result)
+}
+
+predict_randomForest = function(model, df, target, categories){
 	classes = predict(model, newdata = df, type = "response")
 	probabilities = predict(model, newdata = df, type = "prob")
 
@@ -36,7 +45,7 @@ set.seed(13)
 
 audit.rf = randomForest(Adjusted ~ ., data = audit, ntree = 17)
 store_pmml(audit.rf, "VotingRandomForestAudit")
-store_csv(predict_classes(audit.rf, audit, "Adjusted", levels(audit$Adjusted)), "VotingRandomForestAudit")
+store_csv(predict_randomForest(audit.rf, audit, "Adjusted", levels(audit$Adjusted)), "VotingRandomForestAudit")
 
 #
 # Multi-class classification
@@ -48,4 +57,15 @@ set.seed(13)
 
 iris.rf = randomForest(Species ~ ., data = iris, ntree = 5)
 store_pmml(iris.rf, "VotingRandomForestIris")
-store_csv(predict_classes(iris.rf, iris, "Species", levels(iris$Species)), "VotingRandomForestIris")
+store_csv(predict_randomForest(iris.rf, iris, "Species", levels(iris$Species)), "VotingRandomForestIris")
+
+#
+# Regression
+#
+
+auto = load_csv("Auto")
+auto_na = load_csv("AutoNA")
+
+auto.lm = lm(mpg ~ ., data = auto)
+store_pmml(auto.lm, "LinearRegressionAutoNA")
+store_csv(predict_lm(auto.lm, auto_na, "mpg"), "LinearRegressionAutoNA")

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="R2PMML package" version="0.31.0"/>
+		<Timestamp>2026-12-18T10:34:39Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="mpg" optype="continuous" dataType="double"/>
+		<DataField name="cylinders" optype="continuous" dataType="double"/>
+		<DataField name="displacement" optype="continuous" dataType="double"/>
+		<DataField name="horsepower" optype="continuous" dataType="double"/>
+		<DataField name="weight" optype="continuous" dataType="double"/>
+		<DataField name="acceleration" optype="continuous" dataType="double"/>
+		<DataField name="model_year" optype="continuous" dataType="double"/>
+		<DataField name="origin" optype="continuous" dataType="double"/>
+	</DataDictionary>
+	<RegressionModel functionName="regression">
+		<MiningSchema>
+			<MiningField name="mpg" usageType="target"/>
+			<MiningField name="cylinders"/>
+			<MiningField name="displacement"/>
+			<MiningField name="horsepower"/>
+			<MiningField name="weight"/>
+			<MiningField name="acceleration"/>
+			<MiningField name="model_year"/>
+			<MiningField name="origin"/>
+		</MiningSchema>
+		<RegressionTable intercept="-17.218434622017575">
+			<NumericPredictor name="cylinders" coefficient="-0.4933763188584714"/>
+			<NumericPredictor name="displacement" coefficient="0.019895643742016536"/>
+			<NumericPredictor name="horsepower" coefficient="-0.016951144227499323"/>
+			<NumericPredictor name="weight" coefficient="-0.0064740433974404595"/>
+			<NumericPredictor name="acceleration" coefficient="0.08057583832486251"/>
+			<NumericPredictor name="model_year" coefficient="0.7507726779503119"/>
+			<NumericPredictor name="origin" coefficient="1.4261404954231502"/>
+		</RegressionTable>
+	</RegressionModel>
+</PMML>

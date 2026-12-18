@@ -203,7 +203,11 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 					context.popScope();
 				}
 
-				valueMapBuilder.update("put", regressionTable.getTargetCategory(), createEvaluatorMethodInvocation(evaluateMethod, context));
+				JVar valueVar = context.declare(context.getValueType(), IdentifierUtil.create("value", regressionTable), createEvaluatorMethodInvocation(evaluateMethod, context));
+
+				context._returnIf(valueVar.eq(JExpr._null()), JExpr._null());
+
+				valueMapBuilder.update("put", regressionTable.getTargetCategory(), valueVar);
 			}
 
 			computeClassification(valueMapBuilder, regressionModel, context);
@@ -279,7 +283,11 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 						context.popScope();
 					}
 
-					valueMapBuilder.update("put", regressionTable.getTargetCategory(), createEvaluatorMethodInvocation(evaluateMethod, context));
+					JVar valueVar = context.declare(context.getValueType(), IdentifierUtil.create("value", regressionTable), createEvaluatorMethodInvocation(evaluateMethod, context));
+
+					context._returnIf(valueVar.eq(JExpr._null()), JExpr._null());
+
+					valueMapBuilder.update("put", regressionTable.getTargetCategory(), valueVar);
 				}
 
 				computeClassification(valueMapBuilder, regressionModel, targetRegressionTables, context);
@@ -427,6 +435,10 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 				OperableRef operableRef = context.ensureOperable(fieldInfo, (method) -> true);
 
+				if(operableRef.requiresNotMissingCheck()){
+					context._returnIf(operableRef.isMissing(), JExpr._null());
+				}
+
 				if(exponent != null && exponent.intValue() != 1){
 					valueBuilder.update("add", coefficient, operableRef.getExpression(), exponent);
 				} else
@@ -470,6 +482,10 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 					context.pushScope(new MethodScope(evaluateCategoryMethod));
 
 					OperableRef operableRef = context.ensureOperable(fieldInfo, (method) -> true);
+
+					if(operableRef.requiresNotMissingCheck()){
+						context._returnIf(operableRef.isMissing(), JExpr._null());
+					}
 
 					Map<Object, Number> categoryValues = categoricalPredictors.stream()
 						.collect(Collectors.toMap(CategoricalPredictor::requireValue, CategoricalPredictor::requireCoefficient));
