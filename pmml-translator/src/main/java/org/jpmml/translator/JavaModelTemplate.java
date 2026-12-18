@@ -22,7 +22,6 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 import com.sun.codemodel.JInvocation;
-
 import org.dmg.pmml.Model;
 import org.dmg.pmml.PMMLObject;
 import org.jpmml.evaluator.java.JavaModel;

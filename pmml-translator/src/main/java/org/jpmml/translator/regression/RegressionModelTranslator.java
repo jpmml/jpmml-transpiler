@@ -530,7 +530,7 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 
 				JVar addendVar = context.declare(Number.class, "addend", (categoryMethodsVar.invoke("get").arg(loopVar)).invoke("apply").arg((context.getArgumentsVariable()).getExpression()));
 
-				JBlock thenBlock =  forBlock._if(addendVar.ne(JExpr._null()))._then();
+				JBlock thenBlock = forBlock._if(addendVar.ne(JExpr._null()))._then();
 
 				try {
 					context.pushScope(new Scope(thenBlock));

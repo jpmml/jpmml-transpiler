@@ -106,4 +106,4 @@ Regression using four continuous features and three categorical (integer) featur
 | GradientBoostingAuto.pmml | 7.01 | 1.38 | 5.1 |
 | LightGBMAuto.pmml | 20.60 | 1.22 | 16.9 |
 | RandomForestAuto.pmml | 13.44 | 2.35 | 5.7 |
-| XGBoostAuto.pmml | 6.24 | 1.15 | 5.4 | 
+| XGBoostAuto.pmml | 6.24 | 1.15 | 5.4 |

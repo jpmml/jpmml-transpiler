@@ -224,9 +224,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 		JMethod evaluateMethod = createEvaluatorMethod(Classification.class, segmentation, true, context);
 
 		try {
-			 context.pushScope(new MethodScope(evaluateMethod));
+			context.pushScope(new MethodScope(evaluateMethod));
 
-			 translateProbabilityAggregatorSegmentation(segmentation, context);
+			translateProbabilityAggregatorSegmentation(segmentation, context);
 		} finally {
 			context.popScope();
 		}
