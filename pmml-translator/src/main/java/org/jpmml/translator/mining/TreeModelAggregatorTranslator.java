@@ -58,6 +58,7 @@ import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueAggregator;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.model.UnsupportedAttributeException;
+import org.jpmml.model.UnsupportedElementException;
 import org.jpmml.translator.AggregatorBuilder;
 import org.jpmml.translator.ArrayInfoMap;
 import org.jpmml.translator.EvaluationContextRef;
@@ -130,6 +131,16 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			checkMiningSchema(treeModel);
 			checkTargets(treeModel);
 			checkOutput(treeModel);
+
+			switch(miningFunction){
+				case CLASSIFICATION:
+					if(!TreeModelTranslator.hasScoreDistributions(treeModel)){
+						throw new UnsupportedElementException(treeModel);
+					}
+					break;
+				default:
+					break;
+			}
 
 			@SuppressWarnings("unused")
 			ModelTranslator<?> modelTranslator = newModelTranslator(treeModel);

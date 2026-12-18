@@ -38,6 +38,7 @@ import com.sun.codemodel.JArray;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JClassAlreadyExistsException;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
@@ -83,6 +84,7 @@ import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueFactoryFactory;
 import org.jpmml.evaluator.ValueMap;
+import org.jpmml.evaluator.Vote;
 import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.IndexableUtil;
 import org.jpmml.model.PMMLException;
@@ -321,16 +323,32 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		try {
 			context.pushScope(new MethodScope(evaluateClassificationMethod));
 
-			ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
-				.declare("classification", createEvaluatorMethodInvocation(evaluateMethod, context));
+			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
 
-			JVar classificationVar = classificationBuilder.getVariable();
+			JClass voteClazz = context.ref(Vote.class);
 
-			context._returnIf(classificationVar.eq(JExpr._null()), context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), JExpr._null()));
+			if(Objects.equals(voteClazz, (evaluateMethod.type()).erasure())){
+				JVar voteVar = context.declare(voteClazz, "vote", methodInvocation);
 
-			classificationBuilder.computeResult(targetField.getDataType());
+				context._returnIf(voteVar.eq(JExpr._null()), context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), JExpr._null()));
 
-			context._return(context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), classificationBuilder));
+				context.add(context.staticInvoke(TargetUtil.class, "computeResult", targetField.getDataType(), voteVar));
+
+				context._return(context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), voteVar));
+			} else
+
+			{
+				ClassificationBuilder classificationBuilder = new ClassificationBuilder(context)
+					.declare("classification", methodInvocation);
+
+				JVar classificationVar = classificationBuilder.getVariable();
+
+				context._returnIf(classificationVar.eq(JExpr._null()), context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), JExpr._null()));
+
+				classificationBuilder.computeResult(targetField.getDataType());
+
+				context._return(context.staticInvoke(Collections.class, "singletonMap", context.constantFieldName(targetField.getName()), classificationBuilder));
+			}
 		} finally {
 			context.popScope();
 		}
@@ -928,6 +946,41 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		block.add(context.staticInvoke(TargetUtil.class, "computeResult", dataTypeParam, resultVar));
 
 		block._return(resultVar);
+
+		return method;
+	}
+
+	static
+	public JMethod ensureCreateVoteMethod(TranslationContext context){
+		JCodeModel codeModel = context.getCodeModel();
+
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JMethod method = JCodeModelUtil.getMethod(owner, "createVote");
+		if(method != null){
+			return method;
+		}
+
+		JClass voteClazz = context.ref(Vote.class);
+
+		method = owner.method(Modifiers.PRIVATE_STATIC_FINAL, voteClazz, "createVote");
+
+		JVar scoreParam = method.param(Object.class, "score");
+
+		JDefinedClass voteImplClazz = codeModel.anonymousClass(voteClazz);
+
+		JMethod computeResultMethod = voteImplClazz.method(Modifiers.PROTECTED, void.class, "computeResult");
+		computeResultMethod.annotate(Override.class);
+
+		JVar dataTypeParam = computeResultMethod.param(DataType.class, "dataType");
+
+		JBlock computeResultBlock = computeResultMethod.body();
+
+		computeResultBlock.invoke("setResult").arg(context.staticInvoke(TypeUtil.class, "parseOrCast", dataTypeParam, scoreParam));
+
+		JBlock block = method.body();
+
+		block._return(JExpr._new(voteImplClazz));
 
 		return method;
 	}

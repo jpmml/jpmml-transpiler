@@ -24,6 +24,7 @@ import java.util.Set;
 import org.dmg.pmml.ScoreDistribution;
 import org.dmg.pmml.VisitorAction;
 import org.dmg.pmml.regression.RegressionTable;
+import org.dmg.pmml.tree.Node;
 import org.jpmml.model.visitors.AbstractVisitor;
 
 public class TargetCategoryFinder extends AbstractVisitor {
@@ -38,6 +39,23 @@ public class TargetCategoryFinder extends AbstractVisitor {
 		addTargetCategory(value);
 
 		return super.visit(scoreDistribution);
+	}
+
+	@Override
+	public VisitorAction visit(Node node){
+
+		if(!node.hasNodes()){
+
+			if(!node.hasScoreDistributions()){
+				Object score = node.getScore();
+
+				if(score != null){
+					addTargetCategory(score);
+				}
+			}
+		}
+
+		return super.visit(node);
 	}
 
 	@Override

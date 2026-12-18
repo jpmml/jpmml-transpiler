@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -60,6 +61,8 @@ import org.dmg.pmml.SimplePredicate;
 import org.dmg.pmml.SimpleSetPredicate;
 import org.dmg.pmml.TextIndex;
 import org.dmg.pmml.True;
+import org.dmg.pmml.Visitor;
+import org.dmg.pmml.VisitorAction;
 import org.dmg.pmml.tree.Node;
 import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
@@ -69,10 +72,12 @@ import org.jpmml.evaluator.ProbabilityDistribution;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TokenizedString;
 import org.jpmml.evaluator.ValueFactory;
+import org.jpmml.evaluator.Vote;
 import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
 import org.jpmml.model.UnsupportedElementException;
+import org.jpmml.model.visitors.AbstractVisitor;
 import org.jpmml.translator.ArrayFpPrimitiveEncoder;
 import org.jpmml.translator.ArrayInfo;
 import org.jpmml.translator.ArrayInfoMap;
@@ -121,7 +126,11 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		MiningFunction miningFunction = treeModel.requireMiningFunction();
 		switch(miningFunction){
 			case REGRESSION:
+				break;
 			case CLASSIFICATION:
+				if(!hasScoreDistributions(treeModel)){
+					checkSoleTargetField(treeModel);
+				}
 				break;
 			default:
 				checkSoleTargetField(treeModel);
@@ -211,6 +220,10 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	public JMethod translateClassifier(TranslationContext context){
 		TreeModel treeModel = getModel();
 
+		if(!hasScoreDistributions(treeModel)){
+			return translateVoteClassifier(context);
+		}
+
 		Node node = treeModel.getNode();
 
 		List<?> categories = getTargetCategories();
@@ -266,6 +279,51 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		fieldInfos = TreeModelTranslator.enhanceFieldInfos(bodyObjects, fieldInfos, arrayInfos, context);
 
 		return fieldInfos;
+	}
+
+	private JMethod translateVoteClassifier(TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		Node node = treeModel.getNode();
+
+		NodeVoteManager voteManager = new NodeVoteManager(context, context.ref(Object.class), IdentifierUtil.create("scores", node));
+
+		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
+
+		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateNodeMethod));
+
+			translateNode(treeModel, node, voteManager, fieldInfos, context);
+		} finally {
+			context.popScope();
+		}
+
+		JDefinedClass owner = context.getOwner();
+
+		voteManager.initArrayVar(owner);
+		voteManager.initArray();
+
+		JFieldVar scoresVar = voteManager.getArrayVar();
+
+		JMethod createVoteMethod = ModelTranslator.ensureCreateVoteMethod(context);
+
+		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Vote.class, treeModel, false, context);
+
+		try {
+			context.pushScope(new MethodScope(evaluateTreeModelMethod));
+
+			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
+
+			context._returnIf(indexVar.eq(NodeVoteManager.RESULT_MISSING), JExpr._null());
+
+			context._return(JExpr.invoke(createVoteMethod).arg(scoresVar.component(indexVar)));
+		} finally {
+			context.popScope();
+		}
+
+		return evaluateTreeModelMethod;
 	}
 
 	private JMethod translateMultiRegressor(TranslationContext context){
@@ -363,6 +421,34 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return evaluateTreeModelMethod;
+	}
+
+	static
+	public boolean hasScoreDistributions(TreeModel treeModel){
+		Set<Boolean> leafScoreDistributions = new HashSet<>();
+
+		Visitor leafChecker = new AbstractVisitor(){
+
+			@Override
+			public VisitorAction visit(Node node){
+
+				if(!node.hasNodes()){
+					boolean scoreDistributions = node.hasScoreDistributions();
+
+					leafScoreDistributions.add(scoreDistributions);
+				}
+
+				return super.visit(node);
+			}
+		};
+
+		leafChecker.applyTo(treeModel);
+
+		if(leafScoreDistributions.size() != 1){
+			throw new UnsupportedElementException(treeModel);
+		}
+
+		return leafScoreDistributions.contains(Boolean.TRUE);
 	}
 
 	static

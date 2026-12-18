@@ -31,5 +31,6 @@ public interface Modifiers {
 	int PRIVATE_FINAL = (JMod.PRIVATE | JMod.FINAL);
 
 	int PUBLIC = JMod.PUBLIC;
+	int PROTECTED = JMod.PROTECTED;
 	int PRIVATE = JMod.PRIVATE;
 }
