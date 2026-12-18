@@ -128,12 +128,14 @@ public class IdentifierUtil {
 
 	static
 	private int getId(Object object){
-		Integer id = IdentifierUtil.ids.get(object);
+		Map<Object, Integer> ids = IdentifierUtil.ids.get();
+
+		Integer id = ids.get(object);
 
 		if(id == null){
-			id = IdentifierUtil.ids.size() + 1;
+			id = ids.size() + 1;
 
-			IdentifierUtil.ids.put(object, id);
+			ids.put(object, id);
 		}
 
 		return id;
@@ -141,8 +143,14 @@ public class IdentifierUtil {
 
 	static
 	public void resetIds(){
-		IdentifierUtil.ids.clear();
+		IdentifierUtil.ids.remove();
 	}
 
-	private static final Map<Object, Integer> ids = new IdentityHashMap<>();
+	private static final ThreadLocal<Map<Object, Integer>> ids = new ThreadLocal<>(){
+
+		@Override
+		public Map<Object, Integer> initialValue(){
+			return new IdentityHashMap<>();
+		}
+	};
 }
