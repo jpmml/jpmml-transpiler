@@ -32,5 +32,6 @@ public interface Algorithms {
 	String LOGISTIC_REGRESSION = "LogisticRegression";
 	String RANDOM_FOREST = "RandomForest";
 	String VOTING_ENSEMBLE = "VotingEnsemble";
+	String VOTING_RANDOM_FOREST = "VotingRandomForest";
 	String XGBOOST = "XGBoost";
 }

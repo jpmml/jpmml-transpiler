@@ -150,6 +150,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateVotingRandomForestAudit() throws Exception {
+		evaluate(VOTING_RANDOM_FOREST, AUDIT);
+	}
+
+	@Test
 	public void evaluateXGBoostAudit() throws Exception {
 		evaluate(XGBOOST, AUDIT, excludeFields(AUDIT_PROBABILITY_FALSE), new FloatEquivalence(9));
 	}
@@ -217,6 +222,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateRandomForestIris() throws Exception {
 		evaluate(RANDOM_FOREST, IRIS);
+	}
+
+	@Test
+	public void evaluateVotingRandomForestIris() throws Exception {
+		evaluate(VOTING_RANDOM_FOREST, IRIS);
 	}
 
 	@Test
