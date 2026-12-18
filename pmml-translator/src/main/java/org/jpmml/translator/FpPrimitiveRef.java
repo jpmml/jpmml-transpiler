@@ -60,7 +60,13 @@ public class FpPrimitiveRef extends PrimitiveRef {
 
 	@Override
 	public JExpression notEqualTo(Object value, TranslationContext context){
-		return (isNotMissing()).cand(super.notEqualTo(value, context));
+		JExpression result = super.notEqualTo(value, context);
+
+		if(!context.isNonMissing(this)){
+			result = (isNotMissing()).cand(result);
+		}
+
+		return result;
 	}
 
 	@Override
@@ -75,6 +81,10 @@ public class FpPrimitiveRef extends PrimitiveRef {
 			result = result.cand(super.notEqualTo(it.next(), context));
 		}
 
-		return (isNotMissing()).cand(result);
+		if(!context.isNonMissing(this)){
+			result = (isNotMissing()).cand(result);
+		}
+
+		return result;
 	}
 }

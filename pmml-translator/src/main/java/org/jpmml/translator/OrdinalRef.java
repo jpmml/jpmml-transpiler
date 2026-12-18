@@ -73,7 +73,13 @@ public class OrdinalRef extends OperableRef {
 
 		value = encoder.encode(value);
 
-		return (expression.ne(OrdinalEncoder.MISSING_VALUE)).cand(expression.ne(literal(value, context)));
+		JExpression result = expression.ne(literal(value, context));
+
+		if(!context.isNonMissing(this)){
+			result = (isNotMissing()).cand(result);
+		}
+
+		return result;
 	}
 
 	@Override
@@ -107,10 +113,14 @@ public class OrdinalRef extends OperableRef {
 
 		Iterator<Chunk> it = chunks.iterator();
 
-		JExpression result = (expression.ne(OrdinalEncoder.MISSING_VALUE)).cand((it.next()).isNotIn(expression));
+		JExpression result = (it.next()).isNotIn(expression);
 
 		while(it.hasNext()){
 			result = result.cand((it.next()).isNotIn(expression));
+		}
+
+		if(!context.isNonMissing(this)){
+			result = (isNotMissing()).cand(result);
 		}
 
 		return result;

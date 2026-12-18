@@ -23,6 +23,7 @@ import java.util.Arrays;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JVar;
+import org.dmg.pmml.PMML;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -39,13 +40,22 @@ public class FpPrimitiveRefTest extends OperableRefTest {
 
 		FpPrimitiveRef primitiveRef = new FpPrimitiveRef(variable);
 
+		TranslationContext context = new TranslationContext(new PMML(), codeModel);
+
 		assertEquals("(x!=x)", generate(primitiveRef.isMissing()));
 		assertEquals("(x==x)", generate(primitiveRef.isNotMissing()));
 
-		assertEquals("(x==1.0D)", generate(primitiveRef.equalTo(1d, null)));
-		assertEquals("((x==x)&&(x!=1.0D))", generate(primitiveRef.notEqualTo(1d, null)));
+		assertEquals("(x==1.0D)", generate(primitiveRef.equalTo(1d, context)));
+		assertEquals("((x==x)&&(x!=1.0D))", generate(primitiveRef.notEqualTo(1d, context)));
 
-		assertEquals("((x==1.0D)||(x==2.0D))", generate(primitiveRef.isIn(Arrays.asList(2d, 1d), null)));
-		assertEquals("((x==x)&&((x!=1.0D)&&(x!=2.0D)))", generate(primitiveRef.isNotIn(Arrays.asList(2d, 1d), null)));
+		assertEquals("((x==1.0D)||(x==2.0D))", generate(primitiveRef.isIn(Arrays.asList(2d, 1d), context)));
+		assertEquals("((x==x)&&((x!=1.0D)&&(x!=2.0D)))", generate(primitiveRef.isNotIn(Arrays.asList(2d, 1d), context)));
+
+		context.pushScope(new Scope(block));
+
+		context.markNonMissing(primitiveRef);
+
+		assertEquals("(x!=1.0D)", generate(primitiveRef.notEqualTo(1d, context)));
+		assertEquals("((x!=1.0D)&&(x!=2.0D))", generate(primitiveRef.isNotIn(Arrays.asList(2d, 1d), context)));
 	}
 }

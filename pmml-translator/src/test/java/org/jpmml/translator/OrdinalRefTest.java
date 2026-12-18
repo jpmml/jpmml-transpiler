@@ -24,7 +24,9 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JVar;
+import org.dmg.pmml.PMML;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -44,14 +46,23 @@ public class OrdinalRefTest extends OperableRefTest {
 
 		OrdinalRef ordinalRef = encoder.ref(variable);
 
+		TranslationContext context = new TranslationContext(new PMML(), new JCodeModel());
+
 		assertEquals("(x==-1)", generate(ordinalRef.isMissing()));
 		assertEquals("(x!=-1)", generate(ordinalRef.isNotMissing()));
 
-		assertEquals("(x==2)", generate(ordinalRef.equalTo(1d, null)));
-		assertEquals("((x!=-1)&&(x!=2))", generate(ordinalRef.notEqualTo(1d, null)));
+		assertEquals("(x==2)", generate(ordinalRef.equalTo(1d, context)));
+		assertEquals("((x!=-1)&&(x!=2))", generate(ordinalRef.notEqualTo(1d, context)));
 
-		assertEquals("((x==2)||(x==3))", generate(ordinalRef.isIn(Arrays.asList(2d, 1d), null)));
-		assertEquals("((x!=-1)&&((x!=2)&&(x!=3)))", generate(ordinalRef.isNotIn(Arrays.asList(2d, 1d), null)));
+		assertEquals("((x==2)||(x==3))", generate(ordinalRef.isIn(Arrays.asList(2d, 1d), context)));
+		assertEquals("((x!=-1)&&((x!=2)&&(x!=3)))", generate(ordinalRef.isNotIn(Arrays.asList(2d, 1d), context)));
+
+		context.pushScope(new Scope(block));
+
+		context.markNonMissing(ordinalRef);
+
+		assertEquals("(x!=2)", generate(ordinalRef.notEqualTo(1d, context)));
+		assertEquals("((x!=2)&&(x!=3))", generate(ordinalRef.isNotIn(Arrays.asList(2d, 1d), context)));
 	}
 
 	@Test
