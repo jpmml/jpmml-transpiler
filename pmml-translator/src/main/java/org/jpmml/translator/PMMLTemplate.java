@@ -53,8 +53,6 @@ public class PMMLTemplate extends Template {
 	public JInvocation initializeObject(PMMLObject object, JInvocation invocation, TranslationContext context){
 		PMML pmml = (PMML)object;
 
-		List<Field> setterMethodFields = getSetterMethodFields();
-
 		Field modelsField = PMMLElements.PMML_MODELS;
 
 		List<Model> models = pmml.getModels();
@@ -114,7 +112,7 @@ public class PMMLTemplate extends Template {
 			}
 		}
 
-		setterMethodFields.remove(modelsField);
+		List<Field> setterMethodFields = getSetterMethodFields();
 
 		for(Field setterMethodField : setterMethodFields){
 			Object value = ReflectionUtil.getFieldValue(setterMethodField, object);
@@ -129,6 +127,10 @@ public class PMMLTemplate extends Template {
 	private List<Field> getFields(Class<? extends PMML> clazz){
 		List<Field> fields = new ArrayList<>(ReflectionUtil.getFields(clazz));
 
+		// Skip fields that are handled elsewhere
+		fields.remove(PMMLElements.PMML_MODELS);
+
+		// Move dictionary fields to the last position
 		fields.remove(PMMLElements.PMML_DATADICTIONARY);
 		fields.remove(PMMLElements.PMML_TRANSFORMATIONDICTIONARY);
 		fields.add(fields.size(), PMMLElements.PMML_DATADICTIONARY);
