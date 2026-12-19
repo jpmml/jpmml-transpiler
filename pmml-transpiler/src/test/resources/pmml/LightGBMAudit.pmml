@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.134.0"/>
-		<Timestamp>2026-11-11T04:04:07Z</Timestamp>
+		<Timestamp>2026-12-19T14:12:35Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Adjusted" optype="categorical" dataType="integer">
@@ -64,8 +64,9 @@
 			<Value value="Female"/>
 			<Value value="Male"/>
 		</DataField>
-		<DataField name="Age" optype="continuous" dataType="integer">
-			<Interval closure="closedClosed" leftMargin="17" rightMargin="83"/>
+		<DataField name="Age" optype="continuous" dataType="double">
+			<Interval closure="closedClosed" leftMargin="17.0" rightMargin="83.0"/>
+			<Value value="NaN" property="missing"/>
 		</DataField>
 		<DataField name="Income" optype="continuous" dataType="double">
 			<Interval closure="closedClosed" leftMargin="609.72" rightMargin="481259.5"/>
@@ -167,7 +168,7 @@
 			</UnivariateStats>
 			<UnivariateStats field="Age">
 				<Counts totalFreq="1899" missingFreq="0" invalidFreq="0"/>
-				<NumericInfo minimum="17" maximum="83" mean="38.30279094260137" standardDeviation="13.010323102003973" median="37.0" interQuartileRange="19.0"/>
+				<NumericInfo minimum="17.0" maximum="83.0" mean="38.30279094260137" standardDeviation="13.010323102003973" median="37.0" interQuartileRange="19.0"/>
 			</UnivariateStats>
 			<UnivariateStats field="Income">
 				<Counts totalFreq="1899" missingFreq="0" invalidFreq="0"/>
@@ -8193,7 +8194,7 @@
 			</VerificationFields>
 			<InlineTable>
 				<row>
-					<data:Age>60</data:Age>
+					<data:Age>60.0</data:Age>
 					<data:Employment>PSState</data:Employment>
 					<data:Education>Master</data:Education>
 					<data:Marital>Married</data:Marital>
@@ -8205,7 +8206,7 @@
 					<data:probability_1>0.8476696549469349</data:probability_1>
 				</row>
 				<row>
-					<data:Age>65</data:Age>
+					<data:Age>65.0</data:Age>
 					<data:Employment>PSState</data:Employment>
 					<data:Education>HSgrad</data:Education>
 					<data:Marital>Married</data:Marital>
@@ -8217,7 +8218,7 @@
 					<data:probability_1>0.829017530670724</data:probability_1>
 				</row>
 				<row>
-					<data:Age>40</data:Age>
+					<data:Age>40.0</data:Age>
 					<data:Employment>Private</data:Employment>
 					<data:Education>College</data:Education>
 					<data:Marital>Married</data:Marital>

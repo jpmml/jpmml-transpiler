@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.134.0"/>
-		<Timestamp>2026-11-11T04:04:18Z</Timestamp>
+		<Timestamp>2026-12-19T14:12:47Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Adjusted" optype="categorical" dataType="integer">
@@ -64,7 +64,9 @@
 			<Value value="Female"/>
 			<Value value="Male"/>
 		</DataField>
-		<DataField name="Age" optype="continuous" dataType="integer"/>
+		<DataField name="Age" optype="continuous" dataType="double">
+			<Value value="NaN" property="missing"/>
+		</DataField>
 		<DataField name="Income" optype="continuous" dataType="double">
 			<Value value="NaN" property="missing"/>
 		</DataField>
@@ -3482,7 +3484,7 @@
 											<SimplePredicate field="Income" operator="lessOrEqual" value="66662.16000000002"/>
 										</Node>
 										<Node score="-0.13476646316316357" recordCount="63">
-											<SimplePredicate field="Age" operator="greaterThan" value="0"/>
+											<SimplePredicate field="Age" operator="greaterThan" value="1.0000000180025095E-35"/>
 										</Node>
 									</Node>
 									<Node score="0.0865873798981645" recordCount="631">
@@ -6944,7 +6946,7 @@
 											<SimplePredicate field="Age" operator="greaterThan" value="38.50000000000001"/>
 										</Node>
 										<Node score="0.03622395327285201" recordCount="48">
-											<SimplePredicate field="Age" operator="greaterThan" value="0"/>
+											<SimplePredicate field="Age" operator="greaterThan" value="1.0000000180025095E-35"/>
 											<Node score="-0.1092237646981154" recordCount="13">
 												<SimplePredicate field="Age" operator="greaterThan" value="28.500000000000004"/>
 											</Node>
@@ -8270,7 +8272,7 @@
 			</VerificationFields>
 			<InlineTable>
 				<row>
-					<data:Age>60</data:Age>
+					<data:Age>60.0</data:Age>
 					<data:Employment>PSState</data:Employment>
 					<data:Education>Master</data:Education>
 					<data:Marital>Married</data:Marital>
@@ -8281,7 +8283,7 @@
 					<data:probability_1>0.901574153385482</data:probability_1>
 				</row>
 				<row>
-					<data:Age>65</data:Age>
+					<data:Age>65.0</data:Age>
 					<data:Employment>PSState</data:Employment>
 					<data:Education>HSgrad</data:Education>
 					<data:Marital>Married</data:Marital>
@@ -8293,7 +8295,7 @@
 					<data:probability_1>0.5334094573529875</data:probability_1>
 				</row>
 				<row>
-					<data:Age>40</data:Age>
+					<data:Age>40.0</data:Age>
 					<data:Employment>Private</data:Employment>
 					<data:Education>College</data:Education>
 					<data:Marital>Married</data:Marital>
