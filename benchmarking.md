@@ -7,72 +7,59 @@ For example, evaluating the `LightGBMAudit.pmml` model with the `Audit.csv` inpu
 Evaluating the model in interpreted mode:
 
 ```
-$ java -jar pmml-evaluator-example-executable-1.6-SNAPSHOT.jar --model LightGBMAudit.pmml --input Audit.csv --output /dev/null --optimize --intern --loop 100
+$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.pmml --input Audit.csv --output /dev/null --parallelism 1 --optimize --intern --loop 1000
 
 -- Timers ----------------------------------------------------------------------
 main
              count = 1000
-         mean rate = 3,52 calls/second
-     1-minute rate = 3,52 calls/second
-     5-minute rate = 3,16 calls/second
-    15-minute rate = 2,85 calls/second
-               min = 262,09 milliseconds
-               max = 1042,44 milliseconds
-              mean = 283,81 milliseconds
-            stddev = 39,11 milliseconds
-            median = 269,18 milliseconds
-              75% <= 280,05 milliseconds
-              95% <= 366,40 milliseconds
-              98% <= 373,75 milliseconds
-              99% <= 377,32 milliseconds
-            99.9% <= 1041,82 milliseconds
+             (...)
+            median = 31.38 milliseconds
+             (...)
 ```
 
 Transpiling the model:
 
 ```
-$ java -jar pmml-transpiler-example-executable-1.3-SNAPSHOT.jar --pmml-input LightGBMAudit.pmml --jar-output LightGBMAudit.jar
+$ java -jar pmml-transpiler-example-executable-1.5.3.jar --xml-input LightGBMAudit.pmml --jar-output LightGBMAudit.jar
 ```
 
 Getting help:
 
 ```
-$ java -jar pmml-transpiler-example-executable-1.3-SNAPSHOT.jar --help
+$ java -jar pmml-transpiler-example-executable-1.5.3.jar --help
 ```
 
 Evaluating the model in transpiled mode:
 
 ```
-$ java -jar pmml-evaluator-example-executable-1.6-SNAPSHOT.jar --model LightGBMAudit.jar --input Audit.csv --output /dev/null --loop 1000
+$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.jar --input Audit.csv --output /dev/null --parallelism 1 --loop 1000
 
 -- Timers ----------------------------------------------------------------------
 main
              count = 1000
-         mean rate = 34,34 calls/second
-     1-minute rate = 20,98 calls/second
-     5-minute rate = 15,59 calls/second
-    15-minute rate = 14,54 calls/second
-               min = 23,81 milliseconds
-               max = 325,43 milliseconds
-              mean = 29,05 milliseconds
-            stddev = 15,82 milliseconds
-            median = 24,06 milliseconds
-              75% <= 25,48 milliseconds
-              95% <= 60,53 milliseconds
-              98% <= 72,75 milliseconds
-              99% <= 91,66 milliseconds
-            99.9% <= 325,24 milliseconds
+             (...)
+            median = 6.05 milliseconds
+             (...)
 ```
 
-In the current case, the transpilation has reduced the median evaluation time from 269 millis (for a batch of 1899 data records) to 24 millis, which is more than eleven times difference.
+The `--parallelism 1` option disables the parallel evaluation of data records, so that the measurements reflect single-thread execution speed.
+
+In the current case, the transpilation has reduced the median evaluation time from 31 millis (for a batch of 1899 data records) to 6 millis, which is more than five times difference.
 
 # Results #
 
-The project includes a [benchmarking script](https://github.com/jpmml/jpmml-transpiler/tree/master/pmml-transpiler/src/test/resources/benchmark.sh), which executes a number Scikit-Learn, LightGBM and XGBoost models first in "interpreted mode" (JPMML-Evaluator alone) and then in "transpiled mode" (JPMML-Transpiler on top of JPMML-Evaluator).
+The project includes a [benchmarking script](https://github.com/jpmml/jpmml-transpiler/tree/master/pmml-transpiler/src/test/resources/benchmark.sh), which executes a number of Scikit-Learn, LightGBM, XGBoost and R models first in "interpreted mode" (JPMML-Evaluator alone) and then in "transpiled mode" (JPMML-Transpiler on top of JPMML-Evaluator):
+
+```
+$ mvn clean package
+$ bash pmml-transpiler/src/test/resources/benchmark.sh
+```
 
 The reported metric is the median batch prediction time. Absolute timings are rather meaningless. What matters is the ratio between the timings for interpreted mode and transpiled mode, which is called "speed-up factor" in the tables below.
 
 All the benchmarked model PMML documents are available in the [PMML test resources directory](https://github.com/jpmml/jpmml-transpiler/tree/master/pmml-transpiler/src/test/resources/pmml/).
+
+Measured with pmml-evaluator-example-executable-1.7.9.jar and pmml-transpiler-example-executable-1.5.3.jar on openjdk version "21.0.10" 2026-01-20, Intel(R) Core(TM) Ultra 9 185H, Fedora Linux 43 (Workstation Edition).
 
 ### Audit dataset
 
@@ -80,11 +67,13 @@ Binary classification using three continuous features and five categorical (stri
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeAudit.pmml | 9.50 | 6.96 | 1.4 |
-| GradientBoostingAudit.pmml | 80.89 | 23.95 | 3.4 |
-| LightGBMAudit.pmml | 268.27 | 21.77 | 12.3 |
-| RandomForestAudit.pmml | 106.84 | 21.62 | 4.9 |
-| XGBoostAudit.pmml | 73.44 | 13.86 | 5.3 |
+| DecisionTreeAudit.pmml | 1.38 | 1.02 | 1.4 |
+| GradientBoostingAudit.pmml | 17.81 | 3.36 | 5.3 |
+| HistGradientBoostingAudit.pmml | 33.99 | 6.31 | 5.4 |
+| LightGBMAudit.pmml | 31.38 | 6.05 | 5.2 |
+| RandomForestAudit.pmml | 14.10 | 3.50 | 4.0 |
+| VotingRandomForestAudit.pmml | 13.55 | 3.15 | 4.3 |
+| XGBoostAudit.pmml | 33.40 | 5.63 | 5.9 |
 
 ### Iris dataset
 
@@ -92,9 +81,13 @@ Multi-class classification using four continuous features.
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeIris.pmml | 0.48 | 0.32 | 1.5 |
-| LightGBMIris.pmml | 4.57 | 0.40 | 11.4 |
-| XGBoostIris.pmml | 2.65 | 0.38 | 7.0 |
+| DecisionTreeIris.pmml | 0.14 | 0.12 | 1.2 |
+| GradientBoostingIris.pmml | 0.71 | 0.15 | 4.7 |
+| HistGradientBoostingIris.pmml | 0.97 | 0.14 | 6.9 |
+| LightGBMIris.pmml | 0.75 | 0.15 | 5.0 |
+| RandomForestIris.pmml | 0.47 | 0.19 | 2.5 |
+| VotingRandomForestIris.pmml | 0.29 | 0.15 | 1.9 |
+| XGBoostIris.pmml | 0.71 | 0.15 | 4.7 |
 
 ### Auto dataset
 
@@ -102,8 +95,9 @@ Regression using four continuous features and three categorical (integer) featur
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeAuto.pmml | 1.69 | 0.96 | 1.8 |
-| GradientBoostingAuto.pmml | 7.01 | 1.38 | 5.1 |
-| LightGBMAuto.pmml | 20.60 | 1.22 | 16.9 |
-| RandomForestAuto.pmml | 13.44 | 2.35 | 5.7 |
-| XGBoostAuto.pmml | 6.24 | 1.15 | 5.4 |
+| DecisionTreeAuto.pmml | 0.30 | 0.24 | 1.2 |
+| GradientBoostingAuto.pmml | 1.32 | 0.37 | 3.6 |
+| HistGradientBoostingAuto.pmml | 1.73 | 0.83 | 2.1 |
+| LightGBMAuto.pmml | 1.79 | 0.99 | 1.8 |
+| RandomForestAuto.pmml | 2.21 | 0.64 | 3.5 |
+| XGBoostAuto.pmml | 2.18 | 0.56 | 3.9 |
