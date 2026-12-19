@@ -70,7 +70,6 @@ import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.PMMLException;
 import org.jpmml.model.UnsupportedAttributeException;
-import org.jpmml.translator.tree.TreeModelTranslator;
 
 public class TranslationContext {
 
@@ -324,7 +323,7 @@ public class TranslationContext {
 			if(encoder instanceof TermFrequencyEncoder){
 				TermFrequencyEncoder termFrequencyEncoder = (TermFrequencyEncoder)encoder;
 
-				TreeModelTranslator.ensureTextIndexFields(fieldInfo, termFrequencyEncoder, this);
+				TextIndexUtil.ensureTextIndexFields(fieldInfo, termFrequencyEncoder, this);
 			} // End if
 
 			if(encoder instanceof ArrayEncoder){

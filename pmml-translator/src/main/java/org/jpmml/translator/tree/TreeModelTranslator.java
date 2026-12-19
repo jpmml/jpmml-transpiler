@@ -61,7 +61,6 @@ import org.dmg.pmml.PMMLObject;
 import org.dmg.pmml.Predicate;
 import org.dmg.pmml.SimplePredicate;
 import org.dmg.pmml.SimpleSetPredicate;
-import org.dmg.pmml.TextIndex;
 import org.dmg.pmml.True;
 import org.dmg.pmml.Visitor;
 import org.dmg.pmml.VisitorAction;
@@ -70,7 +69,6 @@ import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.codemodel.JIfStatement;
 import org.jpmml.evaluator.TokenizedString;
-import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
@@ -89,14 +87,11 @@ import org.jpmml.translator.JResourceInitializer;
 import org.jpmml.translator.JResourceInitializerFactory;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
-import org.jpmml.translator.Modifiers;
 import org.jpmml.translator.OperableRef;
 import org.jpmml.translator.OrdinalEncoder;
 import org.jpmml.translator.OrdinalRef;
-import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
-import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
 
 abstract
@@ -1016,34 +1011,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return fieldInfos;
-	}
-
-	static
-	public void ensureTextIndexFields(FieldInfo fieldInfo, TermFrequencyEncoder encoder, TranslationContext context){
-		JDefinedClass owner = context.getOwner(JavaModel.class);
-
-		FunctionInvocation.Tf tf = encoder.getTf(fieldInfo);
-
-		TextIndex textIndex = tf.getTextIndex();
-		String name = tf.getTextField();
-
-		String textIndexName = IdentifierUtil.create("textIndex", textIndex, name);
-
-		JFieldVar textIndexVar = (owner.fields()).get(textIndexName);
-		if(textIndexVar == null){
-			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TextIndex.class.getSimpleName(), textIndex), context);
-
-			TextIndex localTextIndex = TextIndexUtil.toLocalTextIndex(textIndex, name);
-
-			textIndexVar = owner.field(Modifiers.PRIVATE_STATIC_FINAL, context.ref(TextIndex.class), textIndexName, PMMLObjectUtil.createObject(localTextIndex, context));
-
-			TokenizedString[] terms = (encoder.getVocabulary()).stream()
-				.toArray(TokenizedString[]::new);
-
-			JFieldVar termsVar = resourceInitializer.initTokenizedStringArray(IdentifierUtil.create("terms", textIndex, name), terms);
-		}
 	}
 
 	static

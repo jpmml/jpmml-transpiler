@@ -21,7 +21,9 @@ package org.jpmml.translator;
 import java.util.Map;
 
 import com.sun.codemodel.JAssignment;
+import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
+import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JVar;
 import org.dmg.pmml.DataType;
@@ -30,10 +32,39 @@ import org.dmg.pmml.OpType;
 import org.dmg.pmml.TextIndex;
 import org.jpmml.evaluator.TextUtil;
 import org.jpmml.evaluator.TokenizedString;
+import org.jpmml.evaluator.java.JavaModel;
 
 public class TextIndexUtil {
 
 	private TextIndexUtil(){
+	}
+
+	static
+	public void ensureTextIndexFields(FieldInfo fieldInfo, TermFrequencyEncoder encoder, TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		FunctionInvocation.Tf tf = encoder.getTf(fieldInfo);
+
+		TextIndex textIndex = tf.getTextIndex();
+		String name = tf.getTextField();
+
+		String textIndexName = IdentifierUtil.create("textIndex", textIndex, name);
+
+		JFieldVar textIndexVar = (owner.fields()).get(textIndexName);
+		if(textIndexVar == null){
+			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TextIndex.class.getSimpleName(), textIndex), context);
+
+			TextIndex localTextIndex = TextIndexUtil.toLocalTextIndex(textIndex, name);
+
+			textIndexVar = owner.field(Modifiers.PRIVATE_STATIC_FINAL, context.ref(TextIndex.class), textIndexName, PMMLObjectUtil.createObject(localTextIndex, context));
+
+			TokenizedString[] terms = (encoder.getVocabulary()).stream()
+				.toArray(TokenizedString[]::new);
+
+			JFieldVar termsVar = resourceInitializer.initTokenizedStringArray(IdentifierUtil.create("terms", textIndex, name), terms);
+		}
 	}
 
 	static
