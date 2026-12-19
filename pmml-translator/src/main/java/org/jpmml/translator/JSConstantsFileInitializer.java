@@ -20,6 +20,7 @@ package org.jpmml.translator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -31,6 +32,7 @@ import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JPackage;
+import com.sun.codemodel.JResourceFile;
 import com.sun.codemodel.JStatement;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
@@ -123,19 +125,34 @@ public class JSConstantsFileInitializer extends JResourceInitializer {
 
 	static
 	public JSConstantsFile ensureJSConstantsFile(TranslationContext context){
+		JCodeModel codeModel = context.getCodeModel();
 
-		if(JSConstantsFileInitializer.FILE == null){
-			JSConstantsFileInitializer.FILE = new JSConstantsFile();
+		JPackage _package = codeModel.rootPackage();
 
-			JCodeModel codeModel = context.getCodeModel();
+		JSConstantsFile constantsFile = getJSConstantsFile(_package);
+		if(constantsFile == null){
+			constantsFile = new JSConstantsFile();
 
-			JPackage _package = codeModel.rootPackage();
-
-			_package.addResourceFile(JSConstantsFileInitializer.FILE);
+			_package.addResourceFile(constantsFile);
 		}
 
-		return JSConstantsFileInitializer.FILE;
+		return constantsFile;
 	}
 
-	private static JSConstantsFile FILE = null;
+	static
+	public JSConstantsFile getJSConstantsFile(JPackage _package){
+		Iterator<JResourceFile> it = _package.propertyFiles();
+
+		while(it.hasNext()){
+			JResourceFile resourceFile = it.next();
+
+			if(resourceFile instanceof JSConstantsFile){
+				JSConstantsFile constantsFile = (JSConstantsFile)resourceFile;
+
+				return constantsFile;
+			}
+		}
+
+		return null;
+	}
 }
