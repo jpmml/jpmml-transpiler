@@ -760,7 +760,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			return 0;
 		}
 
-		OrdinalRef ordinalRef = ensureOrdinal(caseNodes.get(0), nodes, fieldInfos, context);
+		OrdinalRef ordinalRef = ensureOrdinal(treeModel, caseNodes.get(0), nodes, fieldInfos, context);
 		if(ordinalRef == null){
 			return 0;
 		}
@@ -800,7 +800,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			return 0;
 		}
 
-		OrdinalRef ordinalRef = ensureOrdinal(caseNodes.get(0), nodes.subList(1, nodes.size()), fieldInfos, context);
+		OrdinalRef ordinalRef = ensureOrdinal(treeModel, caseNodes.get(0), nodes.subList(1, nodes.size()), fieldInfos, context);
 		if(ordinalRef == null){
 			return 0;
 		}
@@ -832,7 +832,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		SimplePredicate firstPredicate = firstNode.requirePredicate(SimplePredicate.class);
 
-		OperableRef operableRef = ensureOperable(firstPredicate, dependentNodes, fieldInfos, context);
+		OperableRef operableRef = ensureOperable(treeModel, firstPredicate, dependentNodes, fieldInfos, context);
 
 		if(!context.isNonMissing(operableRef)){
 			TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
@@ -870,12 +870,12 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private OrdinalRef ensureOrdinal(Node caseNode, List<Node> siblings, FieldInfoMap fieldInfos, TranslationContext context){
+	private OrdinalRef ensureOrdinal(TreeModel treeModel, Node caseNode, List<Node> siblings, FieldInfoMap fieldInfos, TranslationContext context){
 		SimplePredicate simplePredicate = caseNode.requirePredicate(SimplePredicate.class);
 
 		List<Node> dependentNodes = collectDependentNodes(caseNode, siblings);
 
-		OperableRef operableRef = ensureOperable(simplePredicate, dependentNodes, fieldInfos, context);
+		OperableRef operableRef = ensureOperable(treeModel, simplePredicate, dependentNodes, fieldInfos, context);
 		if(operableRef instanceof OrdinalRef){
 			return (OrdinalRef)operableRef;
 		}
@@ -1008,7 +1008,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		if(predicate instanceof SimplePredicate){
 			SimplePredicate simplePredicate = (SimplePredicate)predicate;
 
-			operableRef = ensureOperable(simplePredicate, dependentNodes, fieldInfos, context);
+			operableRef = ensureOperable(treeModel, simplePredicate, dependentNodes, fieldInfos, context);
 
 			SimplePredicate.Operator operator = simplePredicate.requireOperator();
 			switch(operator){
@@ -1049,7 +1049,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		if(predicate instanceof SimpleSetPredicate){
 			SimpleSetPredicate simpleSetPredicate = (SimpleSetPredicate)predicate;
 
-			operableRef = ensureOperable(simpleSetPredicate, dependentNodes, fieldInfos, context);
+			operableRef = ensureOperable(treeModel, simpleSetPredicate, dependentNodes, fieldInfos, context);
 
 			ComplexArray complexArray = (ComplexArray)simpleSetPredicate.requireArray();
 
@@ -1269,7 +1269,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private OperableRef ensureOperable(HasFieldReference<?> hasFieldReference, List<Node> dependentNodes, FieldInfoMap fieldInfos, TranslationContext context){
+	private OperableRef ensureOperable(TreeModel treeModel, HasFieldReference<?> hasFieldReference, List<Node> dependentNodes, FieldInfoMap fieldInfos, TranslationContext context){
 		FieldInfo fieldInfo = fieldInfos.require(hasFieldReference);
 
 		Function<JMethod, Boolean> function = new Function<JMethod, Boolean>(){
@@ -1280,6 +1280,26 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 				if(type.isReference()){
 					return true;
+				}
+
+				TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
+				switch(missingValueStrategy){
+					case NONE:
+						break;
+					case NULL_PREDICTION:
+						{
+							// The missing value check compares the value against itself
+							switch(type.name()){
+								case "float":
+								case "double":
+									return true;
+								default:
+									break;
+							}
+						}
+						break;
+					default:
+						throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
 				}
 
 				return usesField(dependentNodes, hasFieldReference.requireField());
