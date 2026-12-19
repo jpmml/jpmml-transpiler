@@ -25,7 +25,6 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -45,12 +44,10 @@ import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
-import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JStatement;
 import com.sun.codemodel.JSwitch;
 import com.sun.codemodel.JType;
-import com.sun.codemodel.JVar;
 import org.dmg.pmml.ComplexArray;
 import org.dmg.pmml.DataField;
 import org.dmg.pmml.DataType;
@@ -72,12 +69,7 @@ import org.dmg.pmml.tree.Node;
 import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.codemodel.JIfStatement;
-import org.jpmml.evaluator.Classification;
-import org.jpmml.evaluator.ProbabilityDistribution;
-import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TokenizedString;
-import org.jpmml.evaluator.ValueFactory;
-import org.jpmml.evaluator.Vote;
 import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
@@ -107,6 +99,7 @@ import org.jpmml.translator.TermFrequencyEncoder;
 import org.jpmml.translator.TextIndexUtil;
 import org.jpmml.translator.TranslationContext;
 
+abstract
 public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 	private NodeType nodeType = null;
@@ -150,8 +143,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			case CLASSIFICATION:
 				switch(nodeType){
 					case SCORE:
-						checkSoleTargetField(treeModel);
-						break;
 					case SCORE_DISTRIBUTION:
 						break;
 					default:
@@ -171,93 +162,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	@Override
-	public void createEvaluateMethod(TranslationContext context){
-
-		if(hasSoleTargetField()){
-			super.createEvaluateMethod(context);
-		} else
-
-		{
-			TreeModel treeModel = getModel();
-
-			List<TargetField> targetFields = getMultipleTargetFields();
-
-			MiningFunction miningFunction = treeModel.requireMiningFunction();
-			switch(miningFunction){
-				case REGRESSION:
-					{
-						JMethod multiRegressorMethod = translateMultiRegressor(context);
-
-						createEvaluateMultiRegressionMethod(multiRegressorMethod, targetFields, context);
-					}
-					break;
-				case CLASSIFICATION:
-					{
-						JMethod multiClassifierMethod = translateMultiClassifier(context);
-
-						createEvaluateMultiClassificationMethod(multiClassifierMethod, targetFields, context);
-					}
-					break;
-				default:
-					throw new UnsupportedAttributeException(treeModel, miningFunction);
-			}
-		}
-	}
-
-	@Override
-	public JMethod translateRegressor(TranslationContext context){
-		TreeModel treeModel = getModel();
-
-		Node node = treeModel.getNode();
-
-		NodeScoreManager scoreManager = new NodeScoreManager(context.ref(Number.class), IdentifierUtil.create("scores", node));
-
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
-
-		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateNodeMethod));
-
-			translateNode(treeModel, node, scoreManager, fieldInfos, context);
-		} finally {
-			context.popScope();
-		}
-
-		JFieldVar scoresVar = initScoresVar(treeModel, scoreManager, context);
-
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Number.class, treeModel, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeScoreManager.RESULT_MISSING), JExpr._null());
-
-			context._return(scoresVar.component(indexVar));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
-	}
-
-	@Override
-	public JMethod translateClassifier(TranslationContext context){
-		NodeType nodeType = getNodeType();
-
-		switch(nodeType){
-			case SCORE:
-				return translateVoteClassifier(context);
-			case SCORE_DISTRIBUTION:
-				return translateScoreDistributionClassifier(context);
-			default:
-				throw new IllegalArgumentException();
-		}
-	}
-
-	@Override
 	public FieldInfoMap getFieldInfos(Set<? extends PMMLObject> bodyObjects, TranslationContext context){
 		FieldInfoMap fieldInfos = super.getFieldInfos(bodyObjects, context);
 
@@ -271,12 +175,10 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		return fieldInfos;
 	}
 
-	private JMethod translateVoteClassifier(TranslationContext context){
+	protected <S> JMethod createEvaluateNodeMethod(Scorer<S> scorer, TranslationContext context){
 		TreeModel treeModel = getModel();
 
 		Node node = treeModel.getNode();
-
-		NodeVoteManager voteManager = new NodeVoteManager(context, context.ref(Object.class), IdentifierUtil.create("scores", node));
 
 		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
 
@@ -285,178 +187,54 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		try {
 			context.pushScope(new MethodScope(evaluateNodeMethod));
 
-			translateNode(treeModel, node, voteManager, fieldInfos, context);
+			translateNode(treeModel, node, scorer, fieldInfos, context);
 		} finally {
 			context.popScope();
+		}
+
+		return evaluateNodeMethod;
+	}
+
+	protected JFieldVar initScoresVar(NodeScoreManager scoreManager, TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		Number[] values = scoreManager.getValues();
+
+		if(JResourceInitializerFactory.isEnabled(values.length)){
+			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TreeModel.class.getSimpleName(), treeModel), context);
+
+			return resourceInitializer.initNumberArray(scoreManager.getName(), ModelTranslator.getJavaType(treeModel), values);
 		}
 
 		JDefinedClass owner = context.getOwner();
 
-		voteManager.initArrayVar(owner);
-		voteManager.initArray();
+		scoreManager.initArrayVar(owner);
+		scoreManager.initArray();
 
-		JFieldVar scoresVar = voteManager.getArrayVar();
-
-		JMethod createVoteMethod = ModelTranslator.ensureCreateVoteMethod(context);
-
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Vote.class, treeModel, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeVoteManager.RESULT_MISSING), JExpr._null());
-
-			context._return(JExpr.invoke(createVoteMethod).arg(scoresVar.component(indexVar)));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
+		return scoreManager.getArrayVar();
 	}
 
-	private JMethod translateScoreDistributionClassifier(TranslationContext context){
+	protected JFieldVar initScoresVar(ListArraySetManager scoreManager, int length, TranslationContext context){
 		TreeModel treeModel = getModel();
 
-		Node node = treeModel.getNode();
+		Number[][] values = scoreManager.getValues();
 
-		List<?> categories = getTargetCategories();
+		if(JResourceInitializerFactory.isEnabled(values.length * length)){
+			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
 
-		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
+			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TreeModel.class.getSimpleName(), treeModel), context);
 
-		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), categories);
-
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
-
-		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateNodeMethod));
-
-			translateNode(treeModel, node, scoreDistributionManager, fieldInfos, context);
-		} finally {
-			context.popScope();
+			return resourceInitializer.initNumberMatrix(scoreManager.getName(), ModelTranslator.getJavaType(treeModel), values, length);
 		}
 
-		JFieldVar scoresVar = initScoresVar(treeModel, scoreDistributionManager, categories.size(), context);
+		JDefinedClass owner = context.getOwner();
 
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Classification.class, treeModel, true, context);
+		scoreManager.initArrayVar(owner);
+		scoreManager.initArray();
 
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeScoreDistributionManager.RESULT_MISSING), JExpr._null());
-
-			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexVar));
-
-			JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
-
-			context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
-	}
-
-	private JMethod translateMultiRegressor(TranslationContext context){
-		TreeModel treeModel = getModel();
-
-		Node node = treeModel.getNode();
-
-		List<String> targetFieldNames = getMultipleTargetFields().stream()
-			.map(TargetField::getName)
-			.collect(Collectors.toList());
-
-		NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetFieldNames);
-
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
-
-		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateNodeMethod));
-
-			translateNode(treeModel, node, multiScoreManager, fieldInfos, context);
-		} finally {
-			context.popScope();
-		}
-
-		JFieldVar scoresVar = initScoresVar(treeModel, multiScoreManager, targetFieldNames.size(), context);
-
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Number[].class, treeModel, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeMultiScoreManager.RESULT_MISSING), JExpr._null());
-
-			context._return(scoresVar.component(indexVar));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
-	}
-
-	private JMethod translateMultiClassifier(TranslationContext context){
-		TreeModel treeModel = getModel();
-
-		Node node = treeModel.getNode();
-
-		Map<String, List<?>> targetCategories = new LinkedHashMap<>();
-
-		List<TargetField> targetFields = getMultipleTargetFields();
-		for(TargetField targetField : targetFields){
-			List<?> categories = targetField.getCategories();
-
-			targetCategories.put(targetField.getName(), categories);
-		}
-
-		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-		NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories);
-
-		FieldInfoMap fieldInfos = getFieldInfos(Collections.singleton(node), context);
-
-		JMethod evaluateNodeMethod = createEvaluatorMethod(int.class, node, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateNodeMethod));
-
-			translateNode(treeModel, node, multiScoreDistributionManager, fieldInfos, context);
-		} finally {
-			context.popScope();
-		}
-
-		int length = 0;
-
-		for(List<?> categories : targetCategories.values()){
-			length += categories.size();
-		}
-
-		JFieldVar scoresVar = initScoresVar(treeModel, multiScoreDistributionManager, length, context);
-
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Number[].class, treeModel, false, context);
-
-		try {
-			context.pushScope(new MethodScope(evaluateTreeModelMethod));
-
-			JVar indexVar = context.declare(int.class, "index", createEvaluatorMethodInvocation(evaluateNodeMethod, context));
-
-			context._returnIf(indexVar.eq(NodeMultiScoreDistributionManager.RESULT_MISSING), JExpr._null());
-
-			context._return(scoresVar.component(indexVar));
-		} finally {
-			context.popScope();
-		}
-
-		return evaluateTreeModelMethod;
+		return scoreManager.getArrayVar();
 	}
 
 	public NodeType getNodeType(){
@@ -526,7 +304,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	public <S> void translateNode(TreeModel treeModel, Node node, List<Node> dependentNodes, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+	private <S> void translateNode(TreeModel treeModel, Node node, List<Node> dependentNodes, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
 		S score = scorer.prepare(node);
 
 		NodeScope nodeScope = translatePredicate(treeModel, node, dependentNodes, scorer, fieldInfos, context);
@@ -998,7 +776,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	public <S> NodeScope translatePredicate(TreeModel treeModel, Node node, List<Node> dependentNodes, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+	private <S> NodeScope translatePredicate(TreeModel treeModel, Node node, List<Node> dependentNodes, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
 		Predicate predicate = node.requirePredicate();
 
 		OperableRef operableRef;
@@ -1307,46 +1085,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		};
 
 		return context.ensureOperable(fieldInfo, function);
-	}
-
-	static
-	private JFieldVar initScoresVar(TreeModel treeModel, NodeScoreManager scoreManager, TranslationContext context){
-		Number[] values = scoreManager.getValues();
-
-		if(JResourceInitializerFactory.isEnabled(values.length)){
-			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TreeModel.class.getSimpleName(), treeModel), context);
-
-			return resourceInitializer.initNumberArray(scoreManager.getName(), ModelTranslator.getJavaType(treeModel), values);
-		}
-
-		JDefinedClass owner = context.getOwner();
-
-		scoreManager.initArrayVar(owner);
-		scoreManager.initArray();
-
-		return scoreManager.getArrayVar();
-	}
-
-	static
-	private JFieldVar initScoresVar(TreeModel treeModel, ListArraySetManager scoreManager, int length, TranslationContext context){
-		Number[][] values = scoreManager.getValues();
-
-		if(JResourceInitializerFactory.isEnabled(values.length * length)){
-			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
-
-			JResourceInitializer resourceInitializer = resourceInitializerFactory.newResourceInitializer(IdentifierUtil.create(TreeModel.class.getSimpleName(), treeModel), context);
-
-			return resourceInitializer.initNumberMatrix(scoreManager.getName(), ModelTranslator.getJavaType(treeModel), values, length);
-		}
-
-		JDefinedClass owner = context.getOwner();
-
-		scoreManager.initArrayVar(owner);
-		scoreManager.initArray();
-
-		return scoreManager.getArrayVar();
 	}
 
 	static

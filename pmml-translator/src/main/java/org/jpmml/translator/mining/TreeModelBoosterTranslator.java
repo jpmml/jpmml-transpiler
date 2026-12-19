@@ -71,6 +71,7 @@ import org.jpmml.translator.ValueBuilder;
 import org.jpmml.translator.tree.NodeGroup;
 import org.jpmml.translator.tree.NodeGroupUtil;
 import org.jpmml.translator.tree.Scorer;
+import org.jpmml.translator.tree.SoleTargetTreeModelTranslator;
 import org.jpmml.translator.tree.TreeModelTranslator;
 
 public class TreeModelBoosterTranslator extends MiningModelTranslator {
@@ -164,7 +165,7 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 			intercept = 0;
 		}
 
-		ModelTranslator<?> modelTranslator = new TreeModelTranslator(pmml, treeModel);
+		ModelTranslator<?> modelTranslator = new SoleTargetTreeModelTranslator(pmml, treeModel);
 
 		Node root = treeModel.getNode();
 
