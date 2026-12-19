@@ -21,12 +21,10 @@ package org.jpmml.translator.regression;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -56,7 +54,6 @@ import org.dmg.pmml.regression.RegressionTable;
 import org.jpmml.evaluator.Classification;
 import org.jpmml.evaluator.ClassificationUtil;
 import org.jpmml.evaluator.ModelEvaluationContext;
-import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TokenizedString;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.java.JavaModel;
@@ -83,6 +80,7 @@ import org.jpmml.translator.TranslationContext;
 import org.jpmml.translator.ValueBuilder;
 import org.jpmml.translator.ValueMapBuilder;
 
+abstract
 public class RegressionModelTranslator extends ModelTranslator<RegressionModel> {
 
 	public RegressionModelTranslator(PMML pmml, RegressionModel regressionModel){
@@ -97,15 +95,6 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 				throw new UnsupportedAttributeException(regressionModel, miningFunction);
 		}
 
-		switch(miningFunction){
-			case REGRESSION:
-			case CLASSIFICATION:
-				break;
-			default:
-				checkSoleTargetField(regressionModel);
-				break;
-		}
-
 		List<RegressionTable> regressionTables = regressionModel.requireRegressionTables();
 		for(RegressionTable regressionTable : regressionTables){
 
@@ -117,47 +106,8 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		}
 	}
 
-	@Override
-	public void createEvaluateMethod(TranslationContext context){
-
-		if(hasSoleTargetField()){
-			super.createEvaluateMethod(context);
-		} else
-
-		{
-			RegressionModel regressionModel = getModel();
-
-			MiningFunction miningFunction = regressionModel.requireMiningFunction();
-			switch(miningFunction){
-				case REGRESSION:
-					{
-						Map<TargetField, JMethod> regressorMethods = translateMultiRegressor(context);
-
-						createEvaluateMultiRegressionMethod(regressorMethods, context);
-					}
-					break;
-				case CLASSIFICATION:
-					{
-						Map<TargetField, JMethod> classifierMethods = translateMultiClassifier(context);
-
-						createEvaluateMultiClassificationMethod(classifierMethods, context);
-					}
-					break;
-				default:
-					throw new UnsupportedAttributeException(regressionModel, miningFunction);
-			}
-		}
-	}
-
-	@Override
-	public JMethod translateRegressor(TranslationContext context){
+	protected JMethod translateRegressor(RegressionTable regressionTable, FieldInfoMap fieldInfos, TranslationContext context){
 		RegressionModel regressionModel = getModel();
-
-		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
-
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
-
-		RegressionTable regressionTable = Iterables.getOnlyElement(regressionTables);
 
 		JMethod evaluateMethod = createEvaluatorMethod(Value.class, regressionTable, true, context);
 
@@ -174,13 +124,8 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 		return evaluateMethod;
 	}
 
-	@Override
-	public JMethod translateClassifier(TranslationContext context){
+	protected JMethod translateClassifier(List<RegressionTable> regressionTables, FieldInfoMap fieldInfos, TranslationContext context){
 		RegressionModel regressionModel = getModel();
-
-		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
-
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
 
 		JMethod evaluateListMethod = createEvaluatorMethod(Classification.class, regressionTables, true, context);
 
@@ -210,129 +155,12 @@ public class RegressionModelTranslator extends ModelTranslator<RegressionModel> 
 				valueMapBuilder.update("put", regressionTable.getTargetCategory(), valueVar);
 			}
 
-			computeClassification(valueMapBuilder, regressionModel, context);
+			computeClassification(valueMapBuilder, regressionModel, regressionTables, context);
 		} finally {
 			context.popScope();
 		}
 
 		return evaluateListMethod;
-	}
-
-	private Map<TargetField, JMethod> translateMultiRegressor(TranslationContext context){
-		RegressionModel regressionModel = getModel();
-
-		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
-
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
-
-		Map<TargetField, JMethod> result = new LinkedHashMap<>();
-
-		List<TargetField> targetFields = getMultipleTargetFields();
-		for(TargetField targetField : targetFields){
-			RegressionTable regressionTable = getRegressionTable(regressionTables, targetField);
-
-			JMethod evaluateMethod = createEvaluatorMethod(Value.class, regressionTable, true, context);
-
-			try {
-				context.pushScope(new MethodScope(evaluateMethod));
-
-				ValueBuilder valueBuilder = translateRegressionTable(regressionModel, regressionTable, fieldInfos, context);
-
-				computeValue(valueBuilder, regressionModel, context);
-			} finally {
-				context.popScope();
-			}
-
-			result.put(targetField, evaluateMethod);
-		}
-
-		return result;
-	}
-
-	private Map<TargetField, JMethod> translateMultiClassifier(TranslationContext context){
-		RegressionModel regressionModel = getModel();
-
-		List<RegressionTable> regressionTables = regressionModel.getRegressionTables();
-
-		FieldInfoMap fieldInfos = getFieldInfos(new HashSet<>(regressionTables), context);
-
-		Map<TargetField, JMethod> result = new LinkedHashMap<>();
-
-		List<TargetField> targetFields = getMultipleTargetFields();
-		for(TargetField targetField : targetFields){
-			List<RegressionTable> targetRegressionTables = getRegressionTables(regressionTables, targetField);
-
-			JMethod evaluateListMethod = createEvaluatorMethod(Classification.class, targetRegressionTables, true, context);
-
-			try {
-				context.pushScope(new MethodScope(evaluateListMethod));
-
-				ValueMapBuilder valueMapBuilder = new ValueMapBuilder(context)
-					.construct("values");
-
-				for(RegressionTable regressionTable : targetRegressionTables){
-					JMethod evaluateMethod = createEvaluatorMethod(Value.class, regressionTable, true, context);
-
-					try {
-						context.pushScope(new MethodScope(evaluateMethod));
-
-						ValueBuilder valueBuilder = translateRegressionTable(regressionModel, regressionTable, fieldInfos, context);
-
-						context._return(valueBuilder.getVariable());
-					} finally {
-						context.popScope();
-					}
-
-					JVar valueVar = context.declare(context.getValueType(), IdentifierUtil.create("value", regressionTable), createEvaluatorMethodInvocation(evaluateMethod, context));
-
-					context._returnIf(valueVar.eq(JExpr._null()), JExpr._null());
-
-					valueMapBuilder.update("put", regressionTable.getTargetCategory(), valueVar);
-				}
-
-				computeClassification(valueMapBuilder, regressionModel, targetRegressionTables, context);
-			} finally {
-				context.popScope();
-			}
-
-			result.put(targetField, evaluateListMethod);
-		}
-
-		return result;
-	}
-
-	static
-	private RegressionTable getRegressionTable(List<RegressionTable> regressionTables, TargetField targetField){
-		String name = targetField.getName();
-
-		for(RegressionTable regressionTable : regressionTables){
-
-			if(Objects.equals(regressionTable.getTargetField(), name)){
-				return regressionTable;
-			}
-		}
-
-		throw new IllegalArgumentException();
-	}
-
-	static
-	private List<RegressionTable> getRegressionTables(List<RegressionTable> regressionTables, TargetField targetField){
-		String name = targetField.getName();
-
-		List<RegressionTable> result = new ArrayList<>();
-
-		for(RegressionTable regressionTable : regressionTables){
-
-			if(Objects.equals(regressionTable.getTargetField(), name)){
-				result.add(regressionTable);
-			}
-		}
-
-		if(result.isEmpty()){
-			throw new IllegalArgumentException();
-		}
-
-		return result;
 	}
 
 	static
