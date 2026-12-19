@@ -574,6 +574,19 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					}
 				}
 
+				TreeModel.NoTrueChildStrategy noTrueChildStrategy = treeModel.getNoTrueChildStrategy();
+				switch(noTrueChildStrategy){
+					case RETURN_NULL_PREDICTION:
+						if(score != null){
+							score = null;
+						}
+						break;
+					case RETURN_LAST_PREDICTION:
+						break;
+					default:
+						throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
+				}
+
 				JStatement firstStatement = null;
 
 				int offset = 0;
@@ -581,7 +594,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				for(int i = 0; i < nodeGroups.size(); i++){
 					NodeGroup nodeGroup = nodeGroups.get(i);
 
-					translateNodeGroup(treeModel, nodeGroup, nodeGroups, declarableNames, scorer, fieldInfos, context);
+					translateNodeGroup(treeModel, nodeGroup, nodeGroups, score, declarableNames, scorer, fieldInfos, context);
 
 					JStatement statement = nodeScope.chainContent(offset);
 
@@ -596,26 +609,14 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					offset = nodeScope.reInit();
 				}
 
-				TreeModel.NoTrueChildStrategy noTrueChildStrategy = treeModel.getNoTrueChildStrategy();
-				switch(noTrueChildStrategy){
-					case RETURN_NULL_PREDICTION:
-						if(score != null){
-							score = null;
-						}
-						break;
-					case RETURN_LAST_PREDICTION:
-						break;
-					default:
-						throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
-				}
-
 				JBlock elseBlock;
 
 				if(firstStatement instanceof JIfStatement){
 					JIfStatement ifStatement = (JIfStatement)firstStatement;
 
+					// The else branch is taken by a complementary sibling, so the no true child case is unreachable
 					if(ifStatement.hasElse()){
-						throw new IllegalStateException();
+						return;
 					}
 
 					elseBlock = ifStatement._else();
@@ -655,7 +656,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private <S> void translateNodeGroup(TreeModel treeModel, NodeGroup nodeGroup, List<NodeGroup> nodeGroups, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+	private <S> void translateNodeGroup(TreeModel treeModel, NodeGroup nodeGroup, List<NodeGroup> nodeGroups, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
 		List<Node> nodes = nodeGroup;
 
 		if(!declarableNames.isEmpty()){
@@ -681,6 +682,10 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 			if(offset == 0){
 				offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+			} // End if
+
+			if(offset == 0){
+				offset = translateComplementaryPair(treeModel, nodes, noTrueChildScore, declarableNames, scorer, fieldInfos, context);
 			}
 		}
 
@@ -807,6 +812,61 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return caseNodes.size();
+	}
+
+	static
+	private <S> int translateComplementaryPair(TreeModel treeModel, List<Node> nodes, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+
+		if(nodes.size() != 2){
+			return 0;
+		}
+
+		Node firstNode = nodes.get(0);
+		Node secondNode = nodes.get(1);
+
+		if(!isComplementary(firstNode.requirePredicate(), secondNode.requirePredicate())){
+			return 0;
+		}
+
+		List<Node> dependentNodes = collectDependentNodes(firstNode, nodes.subList(1, nodes.size()));
+
+		SimplePredicate firstPredicate = firstNode.requirePredicate(SimplePredicate.class);
+
+		OperableRef operableRef = ensureOperable(firstPredicate, dependentNodes, fieldInfos, context);
+
+		if(!context.isNonMissing(operableRef)){
+			TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
+
+			switch(missingValueStrategy){
+				case NONE:
+					// Both predicates evaluate to UNKNOWN
+					scorer.yieldIf(operableRef.isMissing(), noTrueChildScore, context);
+					break;
+				case NULL_PREDICTION:
+					scorer.yieldIf(operableRef.isMissing(), null, context);
+					break;
+				default:
+					throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
+			}
+
+			// The mark applies to (subsequent-) siblings and children alike
+			context.markNonMissing(operableRef);
+		}
+
+		translateNode(treeModel, firstNode, dependentNodes, declarableNames, scorer, fieldInfos, context);
+
+		JBlock block = context.block();
+
+		JIfStatement ifStatement = (JIfStatement)Iterables.getLast(block.getContents());
+
+		S score = scorer.prepare(secondNode);
+
+		// The field value is not missing, and does not satisfy the first predicate
+		NodeScope nodeScope = new NodeScope(ifStatement._else());
+
+		translateNode(treeModel, secondNode, score, nodeScope, declarableNames, scorer, fieldInfos, context);
+
+		return nodes.size();
 	}
 
 	static
@@ -1280,6 +1340,66 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		block.add(ifStatement);
 
 		return new NodeScope(ifStatement);
+	}
+
+	static
+	private boolean isComplementary(Predicate left, Predicate right){
+
+		if((left instanceof SimplePredicate) && (right instanceof SimplePredicate)){
+			SimplePredicate leftPredicate = (SimplePredicate)left;
+			SimplePredicate rightPredicate = (SimplePredicate)right;
+
+			if(!Objects.equals(leftPredicate.requireField(), rightPredicate.requireField())){
+				return false;
+			}
+
+			SimplePredicate.Operator leftOperator = leftPredicate.requireOperator();
+			SimplePredicate.Operator rightOperator = rightPredicate.requireOperator();
+
+			switch(leftOperator){
+				case EQUAL:
+				case NOT_EQUAL:
+				case LESS_THAN:
+				case LESS_OR_EQUAL:
+				case GREATER_THAN:
+				case GREATER_OR_EQUAL:
+					{
+						if(negate(leftOperator) != rightOperator){
+							return false;
+						}
+					}
+					break;
+				default:
+					return false;
+			}
+
+			return Objects.equals(leftPredicate.requireValue(), rightPredicate.requireValue());
+		} else
+
+		{
+			return false;
+		}
+	}
+
+	static
+	private SimplePredicate.Operator negate(SimplePredicate.Operator operator){
+
+		switch(operator){
+			case EQUAL:
+				return SimplePredicate.Operator.NOT_EQUAL;
+			case NOT_EQUAL:
+				return SimplePredicate.Operator.EQUAL;
+			case LESS_THAN:
+				return SimplePredicate.Operator.GREATER_OR_EQUAL;
+			case LESS_OR_EQUAL:
+				return SimplePredicate.Operator.GREATER_THAN;
+			case GREATER_THAN:
+				return SimplePredicate.Operator.LESS_OR_EQUAL;
+			case GREATER_OR_EQUAL:
+				return SimplePredicate.Operator.LESS_THAN;
+			default:
+				throw new IllegalArgumentException();
+		}
 	}
 
 	static
