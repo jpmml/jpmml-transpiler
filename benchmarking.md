@@ -7,7 +7,7 @@ For example, evaluating the `LightGBMAudit.pmml` model with the `Audit.csv` inpu
 Evaluating the model in interpreted mode:
 
 ```
-$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.pmml --input Audit.csv --output /dev/null --parallelism 1 --optimize --intern --loop 1000
+$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.pmml --input Audit.csv --output /dev/null --parallelism 1 --prepare true --optimize --intern --loop 1000
 
 -- Timers ----------------------------------------------------------------------
 main
@@ -32,19 +32,19 @@ $ java -jar pmml-transpiler-example-executable-1.5.3.jar --help
 Evaluating the model in transpiled mode:
 
 ```
-$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.jar --input Audit.csv --output /dev/null --parallelism 1 --loop 1000
+$ java -jar pmml-evaluator-example-executable-1.7.9.jar --model LightGBMAudit.jar --input Audit.csv --output /dev/null --parallelism 1 --prepare true --optimize --intern --loop 1000
 
 -- Timers ----------------------------------------------------------------------
 main
              count = 1000
              (...)
-            median = 6.05 milliseconds
+            median = 5.24 milliseconds
              (...)
 ```
 
 The `--parallelism 1` option disables the parallel evaluation of data records, so that the measurements reflect single-thread execution speed.
 
-In the current case, the transpilation has reduced the median evaluation time from 31 millis (for a batch of 1899 data records) to 6 millis, which is more than five times difference.
+In the current case, the transpilation has reduced the median evaluation time from 31 millis (for a batch of 1899 data records) to 5 millis, which is six times difference.
 
 # Results #
 
@@ -67,13 +67,13 @@ Binary classification using three continuous features and five categorical (stri
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeAudit.pmml | 1.38 | 1.02 | 1.4 |
-| GradientBoostingAudit.pmml | 17.81 | 3.36 | 5.3 |
-| HistGradientBoostingAudit.pmml | 33.99 | 6.31 | 5.4 |
-| LightGBMAudit.pmml | 31.38 | 6.05 | 5.2 |
-| RandomForestAudit.pmml | 14.10 | 3.50 | 4.0 |
-| VotingRandomForestAudit.pmml | 13.55 | 3.15 | 4.3 |
-| XGBoostAudit.pmml | 33.40 | 5.63 | 5.9 |
+| DecisionTreeAudit.pmml | 0.92 | 0.64 | 1.4 |
+| GradientBoostingAudit.pmml | 16.85 | 2.42 | 7.0 |
+| HistGradientBoostingAudit.pmml | 31.00 | 5.61 | 5.5 |
+| LightGBMAudit.pmml | 31.38 | 5.24 | 6.0 |
+| RandomForestAudit.pmml | 13.41 | 2.68 | 5.0 |
+| VotingRandomForestAudit.pmml | 13.64 | 2.60 | 5.2 |
+| XGBoostAudit.pmml | 33.77 | 4.85 | 7.0 |
 
 ### Iris dataset
 
@@ -81,13 +81,13 @@ Multi-class classification using four continuous features.
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeIris.pmml | 0.14 | 0.12 | 1.2 |
-| GradientBoostingIris.pmml | 0.71 | 0.15 | 4.7 |
-| HistGradientBoostingIris.pmml | 0.97 | 0.14 | 6.9 |
-| LightGBMIris.pmml | 0.75 | 0.15 | 5.0 |
-| RandomForestIris.pmml | 0.47 | 0.19 | 2.5 |
-| VotingRandomForestIris.pmml | 0.29 | 0.15 | 1.9 |
-| XGBoostIris.pmml | 0.71 | 0.15 | 4.7 |
+| DecisionTreeIris.pmml | 0.11 | 0.12 | 0.9 |
+| GradientBoostingIris.pmml | 0.81 | 0.17 | 4.8 |
+| HistGradientBoostingIris.pmml | 1.11 | 0.15 | 7.4 |
+| LightGBMIris.pmml | 0.80 | 0.14 | 5.7 |
+| RandomForestIris.pmml | 0.42 | 0.14 | 3.0 |
+| VotingRandomForestIris.pmml | 0.24 | 0.15 | 1.6 |
+| XGBoostIris.pmml | 0.96 | 0.14 | 6.9 |
 
 ### Auto dataset
 
@@ -95,9 +95,9 @@ Regression using four continuous features and three categorical (integer) featur
 
 | Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |
 | ----- | ---------------- | --------------- | --------------- |
-| DecisionTreeAuto.pmml | 0.30 | 0.24 | 1.2 |
-| GradientBoostingAuto.pmml | 1.32 | 0.37 | 3.6 |
-| HistGradientBoostingAuto.pmml | 1.73 | 0.83 | 2.1 |
-| LightGBMAuto.pmml | 1.79 | 0.99 | 1.8 |
-| RandomForestAuto.pmml | 2.21 | 0.64 | 3.5 |
-| XGBoostAuto.pmml | 2.18 | 0.56 | 3.9 |
+| DecisionTreeAuto.pmml | 0.11 | 0.09 | 1.2 |
+| GradientBoostingAuto.pmml | 1.23 | 0.17 | 7.2 |
+| HistGradientBoostingAuto.pmml | 1.61 | 0.61 | 2.6 |
+| LightGBMAuto.pmml | 1.59 | 0.73 | 2.2 |
+| RandomForestAuto.pmml | 2.03 | 0.40 | 5.1 |
+| XGBoostAuto.pmml | 2.00 | 0.29 | 6.9 |
