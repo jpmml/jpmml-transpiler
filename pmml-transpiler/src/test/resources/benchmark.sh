@@ -32,6 +32,8 @@ JPMML_TRANSPILER_JAR=$(ls ${ROOT_DIR}/pmml-transpiler-example/target/pmml-transp
 
 JAVA="java -Duser.language=en -Duser.country=US"
 
+EVALUATION_OPTIONS="--parallelism 1 --prepare true --optimize --intern --loop ${LOOPS}"
+
 mkdir -p ${WORK_DIR}
 
 if [ ! -f ${JPMML_EVALUATOR_JAR} ]; then
@@ -62,11 +64,11 @@ for dataset in "Audit" "Iris" "Auto"; do
 		csv_file=${RESOURCES_DIR}/csv/${dataset}.csv
 		jar_file=${WORK_DIR}/${model}.jar
 
-		interpreted=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${pmml_file} --input ${csv_file} --output /dev/null --parallelism 1 --optimize --intern --loop ${LOOPS} 2> /dev/null | median)
+		interpreted=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${pmml_file} --input ${csv_file} --output /dev/null ${EVALUATION_OPTIONS} 2> /dev/null | median)
 
 		${JAVA} -jar ${JPMML_TRANSPILER_JAR} --xml-input ${pmml_file} --jar-output ${jar_file} > /dev/null 2>&1
 
-		transpiled=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${jar_file} --input ${csv_file} --output /dev/null --parallelism 1 --loop ${LOOPS} 2> /dev/null | median)
+		transpiled=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${jar_file} --input ${csv_file} --output /dev/null ${EVALUATION_OPTIONS} 2> /dev/null | median)
 
 		speedup=$(awk "BEGIN {printf \"%.1f\", ${interpreted} / ${transpiled}}")
 
