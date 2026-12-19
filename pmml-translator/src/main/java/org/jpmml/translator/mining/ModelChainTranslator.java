@@ -222,7 +222,7 @@ public class ModelChainTranslator extends MiningModelTranslator {
 
 			TargetField targetField = modelTranslator.getSoleTargetField();
 
-			JMethod evaluateMethod = modelTranslator.translateRegressor(context);
+			JMethod evaluateMethod = (JMethod)modelTranslator.translateRegressor(context);
 
 			JInvocation methodInvocation = createEvaluatorMethodInvocation(evaluateMethod, context);
 

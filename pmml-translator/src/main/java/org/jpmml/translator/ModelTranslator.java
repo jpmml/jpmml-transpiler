@@ -155,14 +155,14 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		switch(miningFunction){
 			case REGRESSION:
 				{
-					JMethod regressorMethod = translateRegressor(context);
+					JMethod regressorMethod = (JMethod)translateRegressor(context);
 
 					createEvaluateRegressionMethod(regressorMethod, context);
 				}
 				break;
 			case CLASSIFICATION:
 				{
-					JMethod classifierMethod = translateClassifier(context);
+					JMethod classifierMethod = (JMethod)translateClassifier(context);
 
 					createEvaluateClassificationMethod(classifierMethod, context);
 				}
@@ -172,11 +172,11 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 		}
 	}
 
-	public JMethod translateRegressor(TranslationContext context){
+	public Object translateRegressor(TranslationContext context){
 		throw new UnsupportedOperationException();
 	}
 
-	public JMethod translateClassifier(TranslationContext context){
+	public Object translateClassifier(TranslationContext context){
 		throw new UnsupportedOperationException();
 	}
 
