@@ -1,15 +1,75 @@
 #!/bin/bash
 
-export JPMML_EVALUATOR_JAR=~/Workspace/jpmml-evaluator/pmml-evaluator-example/target/pmml-evaluator-example-executable-*.jar
-export JPMML_TRANSPILER_JAR=~/Workspace/jpmml-transpiler/pmml-transpiler-example/target/pmml-transpiler-example-executable-*.jar
+# Benchmarks the evaluation of PMML models in interpreted mode against transpiled mode.
+#
+# Usage, from the project root directory:
+# $ mvn clean package
+# $ bash pmml-transpiler/src/test/resources/benchmark.sh [<loops>]
+#
+# The number of evaluation loops per model defaults to 1000.
+# The evaluation is performed serially, in order to measure per-thread execution speed.
+#
+# All files, including the downloaded JPMML-Evaluator executable, are written into the 'target/benchmark' directory of the project.
+
+set -euo pipefail
+
+if [ ! -t 0 ]; then
+	echo "This script must be run from a terminal" >&2
+	exit 1
+fi
+
+LOOPS=${1:-1000}
+
+ROOT_DIR=$(cd "$(dirname "$0")/../../../.." && pwd)
+
+RESOURCES_DIR=${ROOT_DIR}/pmml-transpiler/src/test/resources
+WORK_DIR=${ROOT_DIR}/target/benchmark
+
+JPMML_EVALUATOR_VERSION=$(sed -n 's:.*<jpmml-evaluator.version>\(.*\)</jpmml-evaluator.version>.*:\1:p' ${ROOT_DIR}/pom.xml)
+JPMML_EVALUATOR_JAR=${WORK_DIR}/pmml-evaluator-example-executable-${JPMML_EVALUATOR_VERSION}.jar
+
+JPMML_TRANSPILER_JAR=$(ls ${ROOT_DIR}/pmml-transpiler-example/target/pmml-transpiler-example-executable-*.jar)
+
+JAVA="java -Duser.language=en -Duser.country=US"
+
+mkdir -p ${WORK_DIR}
+
+if [ ! -f ${JPMML_EVALUATOR_JAR} ]; then
+	curl -fsSL -o ${JPMML_EVALUATOR_JAR} https://github.com/jpmml/jpmml-evaluator/releases/download/${JPMML_EVALUATOR_VERSION}/pmml-evaluator-example-executable-${JPMML_EVALUATOR_VERSION}.jar
+fi
+
+function median {
+	grep "median =" | awk '{print $3}'
+}
+
+echo "Measured with $(basename ${JPMML_EVALUATOR_JAR}) and $(basename ${JPMML_TRANSPILER_JAR}) on $(java -version 2>&1 | grep -v '^Picked up' | head -n 1), $(lscpu | sed -n 's/^Model name: *//p'), $(. /etc/os-release && echo ${PRETTY_NAME})"
 
 for dataset in "Audit" "Iris" "Auto"; do
-	echo ${dataset}
-	for model in $(ls pmml/*${dataset}.pmml); do
-		echo ${model}
-		java -jar ${JPMML_EVALUATOR_JAR} --model ${model} --input csv/${dataset}.csv --output /dev/null --optimize --intern --loop 10000 | grep "min =\|median ="
-		java -jar ${JPMML_TRANSPILER_JAR} --xml-input ${model} --jar-output ${model}.jar
-		java -jar ${JPMML_EVALUATOR_JAR} --model ${model}.jar --input csv/${dataset}.csv --output /dev/null --loop 10000 | grep "min =\|median ="
-		rm ${model}.jar
+	echo
+	echo "### ${dataset} dataset"
+	echo
+	echo "| Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |"
+	echo "| ----- | ---------------- | --------------- | --------------- |"
+
+	for algorithm in "DecisionTree" "GradientBoosting" "HistGradientBoosting" "LightGBM" "RandomForest" "VotingRandomForest" "XGBoost"; do
+		model=${algorithm}${dataset}
+
+		pmml_file=${RESOURCES_DIR}/pmml/${model}.pmml
+		if [ ! -f ${pmml_file} ]; then
+			continue
+		fi
+
+		csv_file=${RESOURCES_DIR}/csv/${dataset}.csv
+		jar_file=${WORK_DIR}/${model}.jar
+
+		interpreted=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${pmml_file} --input ${csv_file} --output /dev/null --parallelism 1 --optimize --intern --loop ${LOOPS} 2> /dev/null | median)
+
+		${JAVA} -jar ${JPMML_TRANSPILER_JAR} --xml-input ${pmml_file} --jar-output ${jar_file} > /dev/null 2>&1
+
+		transpiled=$(${JAVA} -jar ${JPMML_EVALUATOR_JAR} --model ${jar_file} --input ${csv_file} --output /dev/null --parallelism 1 --loop ${LOOPS} 2> /dev/null | median)
+
+		speedup=$(awk "BEGIN {printf \"%.1f\", ${interpreted} / ${transpiled}}")
+
+		echo "| ${model}.pmml | ${interpreted} | ${transpiled} | ${speedup} |"
 	done
 done
