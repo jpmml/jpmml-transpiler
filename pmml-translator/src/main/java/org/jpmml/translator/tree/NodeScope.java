@@ -24,6 +24,8 @@ import java.util.Iterator;
 import java.util.List;
 
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JStatement;
+import com.sun.codemodel.JSwitch;
 import com.sun.codemodel.JVar;
 import org.jpmml.codemodel.JBlockUtil;
 import org.jpmml.codemodel.JIfStatement;
@@ -32,7 +34,11 @@ import org.jpmml.translator.Scope;
 public class NodeScope extends Scope {
 
 	public NodeScope(JIfStatement ifStatement){
-		super(ifStatement._then());
+		this(ifStatement._then());
+	}
+
+	public NodeScope(JBlock block){
+		super(block);
 	}
 
 	public int reInit(){
@@ -54,11 +60,11 @@ public class NodeScope extends Scope {
 		return objects.size();
 	}
 
-	Object chainContent(){
+	JStatement chainContent(){
 		return chainContent(0);
 	}
 
-	Object chainContent(int offset){
+	JStatement chainContent(int offset){
 		JBlock block = getBlock();
 
 		List<?> objects = block.getContents();
@@ -76,10 +82,10 @@ public class NodeScope extends Scope {
 		} else
 
 		if(activeObjects.size() == 1){
-			return activeObjects.get(0);
+			return asStatement(activeObjects.get(0));
 		}
 
-		Object result = activeObjects.get(activeObjects.size() - 1);
+		JStatement result = asStatement(activeObjects.get(activeObjects.size() - 1));
 
 		List<?> chainedActiveObjects = chainContent(activeObjects);
 
@@ -89,6 +95,22 @@ public class NodeScope extends Scope {
 		JBlockUtil.insertAll(block, chainedActiveObjects);
 
 		return result;
+	}
+
+	static
+	private JStatement asStatement(Object object){
+
+		if(object instanceof JIfStatement){
+			return (JIfStatement)object;
+		} else
+
+		if(object instanceof JSwitch){
+			return (JSwitch)object;
+		} else
+
+		{
+			throw new IllegalStateException();
+		}
 	}
 
 	static

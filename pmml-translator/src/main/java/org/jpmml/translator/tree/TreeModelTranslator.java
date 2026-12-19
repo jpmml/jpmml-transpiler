@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -39,12 +40,15 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Streams;
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JCase;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
+import com.sun.codemodel.JStatement;
+import com.sun.codemodel.JSwitch;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
 import org.dmg.pmml.ComplexArray;
@@ -96,6 +100,7 @@ import org.jpmml.translator.ModelTranslator;
 import org.jpmml.translator.Modifiers;
 import org.jpmml.translator.OperableRef;
 import org.jpmml.translator.OrdinalEncoder;
+import org.jpmml.translator.OrdinalRef;
 import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
@@ -526,6 +531,12 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 		NodeScope nodeScope = translatePredicate(treeModel, node, dependentNodes, scorer, fieldInfos, context);
 
+		translateNode(treeModel, node, score, nodeScope, declarableNames, scorer, fieldInfos, context);
+	}
+
+	static
+	private <S> void translateNode(TreeModel treeModel, Node node, S score, NodeScope nodeScope, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+
 		try {
 			context.pushScope(nodeScope);
 
@@ -563,7 +574,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					}
 				}
 
-				JIfStatement firstIfStatement = null;
+				JStatement firstStatement = null;
 
 				int offset = 0;
 
@@ -572,10 +583,10 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 					translateNodeGroup(treeModel, nodeGroup, nodeGroups, declarableNames, scorer, fieldInfos, context);
 
-					JIfStatement ifStatement = (JIfStatement)nodeScope.chainContent(offset);
+					JStatement statement = nodeScope.chainContent(offset);
 
 					if(i == 0){
-						firstIfStatement = ifStatement;
+						firstStatement = statement;
 					} // End if
 
 					if(i < (nodeGroups.size() - 1)){
@@ -598,11 +609,31 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 						throw new UnsupportedAttributeException(treeModel, noTrueChildStrategy);
 				}
 
-				if(firstIfStatement == null || firstIfStatement.hasElse()){
+				JBlock elseBlock;
+
+				if(firstStatement instanceof JIfStatement){
+					JIfStatement ifStatement = (JIfStatement)firstStatement;
+
+					if(ifStatement.hasElse()){
+						throw new IllegalStateException();
+					}
+
+					elseBlock = ifStatement._else();
+				} else
+
+				if(firstStatement instanceof JSwitch){
+					JSwitch switchStatement = (JSwitch)firstStatement;
+
+					JCase defaultCase = switchStatement._default();
+
+					elseBlock = defaultCase.body();
+				} else
+
+				{
 					throw new IllegalStateException();
 				}
 
-				context.pushScope(new Scope(firstIfStatement._else()));
+				context.pushScope(new Scope(elseBlock));
 
 				try {
 					scorer.yield(score, context);
@@ -643,7 +674,17 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			}
 		}
 
-		for(int i = 0; i < nodes.size(); i++){
+		int offset = 0;
+
+		if(nodeGroups.size() == 1){
+			offset = translateBinarySwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+
+			if(offset == 0){
+				offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+			}
+		}
+
+		for(int i = offset; i < nodes.size(); i++){
 			Node node = nodes.get(i);
 
 			List<Node> dependentNodes = collectDependentNodes(node, nodes.subList(i + 1, nodes.size()));
@@ -665,6 +706,235 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 			translateNode(treeModel, node, dependentNodes, declarableNames, scorer, fieldInfos, context);
 		}
+	}
+
+	static
+	private <S> int translateBinarySwitch(TreeModel treeModel, List<Node> nodes, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+		List<Node> caseNodes = new ArrayList<>();
+
+		Node defaultNode = null;
+
+		String name = null;
+		Object value;
+
+		Set<Object> values = new HashSet<>();
+
+		List<Node> levelNodes = nodes;
+
+		while(true){
+			Node[] pair = getBinaryPair(levelNodes, name);
+
+			if(pair == null){
+				break;
+			}
+
+			Node equalNode = pair[0];
+			Node notEqualNode = pair[1];
+
+			SimplePredicate equalPredicate = equalNode.requirePredicate(SimplePredicate.class);
+
+			name = equalPredicate.requireField();
+			value = equalPredicate.requireValue();
+
+			if(!values.add(value)){
+				break;
+			}
+
+			caseNodes.add(equalNode);
+
+			defaultNode = notEqualNode;
+
+			if(!notEqualNode.hasNodes()){
+				break;
+			}
+
+			levelNodes = notEqualNode.getNodes();
+		}
+
+		if(caseNodes.size() < 2){
+			return 0;
+		}
+
+		OrdinalRef ordinalRef = ensureOrdinal(caseNodes.get(0), nodes, fieldInfos, context);
+		if(ordinalRef == null){
+			return 0;
+		}
+
+		JSwitch switchStatement = createSwitch(treeModel, ordinalRef, scorer, context);
+
+		for(Node caseNode : caseNodes){
+			translateCase(treeModel, caseNode, switchStatement, ordinalRef, declarableNames, scorer, fieldInfos, context);
+		}
+
+		S score = scorer.prepare(defaultNode);
+
+		NodeScope nodeScope;
+
+		if(context.isNonMissing(ordinalRef)){
+			// The field value is not missing, and is different from all case values
+			nodeScope = createBranch(JExpr.TRUE, context);
+		} else
+
+		{
+			nodeScope = createBranch(ordinalRef.isNotMissing(), context);
+		}
+
+		// The mark applies to children only
+		nodeScope.markNonMissing(ordinalRef);
+
+		translateNode(treeModel, defaultNode, score, nodeScope, declarableNames, scorer, fieldInfos, context);
+
+		return nodes.size();
+	}
+
+	static
+	private <S> int translateSwitch(TreeModel treeModel, List<Node> nodes, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+		List<Node> caseNodes = collectCaseNodes(nodes);
+
+		if(caseNodes.size() < 2){
+			return 0;
+		}
+
+		OrdinalRef ordinalRef = ensureOrdinal(caseNodes.get(0), nodes.subList(1, nodes.size()), fieldInfos, context);
+		if(ordinalRef == null){
+			return 0;
+		}
+
+		JSwitch switchStatement = createSwitch(treeModel, ordinalRef, scorer, context);
+
+		for(Node caseNode : caseNodes){
+			translateCase(treeModel, caseNode, switchStatement, ordinalRef, declarableNames, scorer, fieldInfos, context);
+		}
+
+		return caseNodes.size();
+	}
+
+	static
+	private OrdinalRef ensureOrdinal(Node caseNode, List<Node> siblings, FieldInfoMap fieldInfos, TranslationContext context){
+		SimplePredicate simplePredicate = caseNode.requirePredicate(SimplePredicate.class);
+
+		List<Node> dependentNodes = collectDependentNodes(caseNode, siblings);
+
+		OperableRef operableRef = ensureOperable(simplePredicate, dependentNodes, fieldInfos, context);
+		if(operableRef instanceof OrdinalRef){
+			return (OrdinalRef)operableRef;
+		}
+
+		return null;
+	}
+
+	static
+	private <S> JSwitch createSwitch(TreeModel treeModel, OrdinalRef ordinalRef, Scorer<S> scorer, TranslationContext context){
+		JBlock block = context.block();
+		boolean isNonMissing = context.isNonMissing(ordinalRef);
+
+		TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
+		switch(missingValueStrategy){
+			case NONE:
+				break;
+			case NULL_PREDICTION:
+				{
+					if(!isNonMissing){
+						scorer.yieldIf(ordinalRef.isMissing(), null, context);
+
+						// The mark applies to (subsequent-) siblings and children alike
+						context.markNonMissing(ordinalRef);
+					}
+				}
+				break;
+			default:
+				throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
+		}
+
+		return block._switch(ordinalRef.getExpression());
+	}
+
+	static
+	private <S> void translateCase(TreeModel treeModel, Node node, JSwitch switchStatement, OrdinalRef ordinalRef, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+		SimplePredicate simplePredicate = node.requirePredicate(SimplePredicate.class);
+
+		OrdinalEncoder encoder = ordinalRef.getEncoder();
+
+		Object value = encoder.encode(simplePredicate.requireValue());
+
+		JCase switchCase = switchStatement._case(ordinalRef.literal(value, context));
+
+		// XXX
+		JBlock caseBlock = new JBlock(true, true);
+
+		(switchCase.body()).add(caseBlock);
+
+		S score = scorer.prepare(node);
+
+		NodeScope nodeScope = new NodeScope(caseBlock);
+
+		// The mark applies to children only
+		nodeScope.markNonMissing(ordinalRef);
+
+		translateNode(treeModel, node, score, nodeScope, declarableNames, scorer, fieldInfos, context);
+	}
+
+	static
+	private Node[] getBinaryPair(List<Node> nodes, String name){
+
+		if(nodes.size() != 2){
+			return null;
+		}
+
+		Node equalNode = null;
+		Node notEqualNode = null;
+
+		for(Node node : nodes){
+			Predicate predicate = node.requirePredicate();
+
+			if(predicate instanceof SimplePredicate){
+				SimplePredicate simplePredicate = (SimplePredicate)predicate;
+
+				SimplePredicate.Operator operator = simplePredicate.requireOperator();
+				switch(operator){
+					case EQUAL:
+						equalNode = node;
+						break;
+					case NOT_EQUAL:
+						notEqualNode = node;
+						break;
+					default:
+						return null;
+				}
+			} else
+
+			{
+				return null;
+			}
+		}
+
+		if(equalNode == null){
+			return null;
+		} // End if
+
+		if(notEqualNode == null){
+			return null;
+		}
+
+		SimplePredicate equalPredicate = equalNode.requirePredicate(SimplePredicate.class);
+		SimplePredicate notEqualPredicate = notEqualNode.requirePredicate(SimplePredicate.class);
+
+		if(!Objects.equals(equalPredicate.requireField(), notEqualPredicate.requireField())){
+			return null;
+		} // End if
+
+		if(!Objects.equals(equalPredicate.requireValue(), notEqualPredicate.requireValue())){
+			return null;
+		} // End if
+
+		if(name != null){
+
+			if(!Objects.equals(name, equalPredicate.requireField())){
+				return null;
+			}
+		}
+
+		return new Node[]{equalNode, notEqualNode};
 	}
 
 	static
@@ -1010,6 +1280,47 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		block.add(ifStatement);
 
 		return new NodeScope(ifStatement);
+	}
+
+	static
+	private List<Node> collectCaseNodes(List<Node> nodes){
+		List<Node> result = new ArrayList<>();
+
+		String name = null;
+
+		Set<Object> values = new HashSet<>();
+
+		for(Node node : nodes){
+			Predicate predicate = node.requirePredicate();
+
+			if(predicate instanceof SimplePredicate){
+				SimplePredicate simplePredicate = (SimplePredicate)predicate;
+
+				if(simplePredicate.requireOperator() != SimplePredicate.Operator.EQUAL){
+					break;
+				} // End if
+
+				if(name == null){
+					name = simplePredicate.requireField();
+				} else
+
+				if(!Objects.equals(name, simplePredicate.requireField())){
+					break;
+				} // End if
+
+				if(!values.add(simplePredicate.requireValue())){
+					break;
+				}
+
+				result.add(node);
+			} else
+
+			{
+				break;
+			}
+		}
+
+		return result;
 	}
 
 	static
