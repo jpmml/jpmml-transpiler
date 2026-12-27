@@ -73,7 +73,13 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 
 			@Override
 			public PMML transpile(PMML xmlPMML) throws IOException {
+				Visitor listInspector = new ListInspector();
+
+				listInspector.applyTo(xmlPMML);
+
 				PMML javaPMML = super.transpile(xmlPMML);
+
+				listInspector.applyTo(javaPMML);
 
 				validatePMML(javaPMML);
 
