@@ -38,7 +38,6 @@ import org.jpmml.evaluator.testing.SimpleArchiveBatch;
 import org.jpmml.model.JavaSerializer;
 import org.jpmml.model.SerializationUtil;
 import org.jpmml.translator.ConfigurationUtil;
-import org.jpmml.translator.visitors.ModelTranslatorVisitorBattery;
 import org.jpmml.transpiler.InMemoryTranspiler;
 import org.jpmml.transpiler.Transpiler;
 import org.jpmml.transpiler.TranspilerTransformer;
@@ -62,8 +61,8 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 		LoadingModelEvaluatorBuilder evaluatorBuilder = super.createLoadingModelEvaluatorBuilder();
 
 		evaluatorBuilder
-			.setVisitors(new ModelTranslatorVisitorBattery())
-			.setOutputFilter(OutputFilters.KEEP_FINAL_RESULTS);
+			.setOutputFilter(OutputFilters.KEEP_FINAL_RESULTS)
+			.setMutable(true);
 
 		return evaluatorBuilder;
 	}
