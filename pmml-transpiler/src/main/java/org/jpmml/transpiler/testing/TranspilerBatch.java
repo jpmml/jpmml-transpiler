@@ -20,6 +20,7 @@ package org.jpmml.transpiler.testing;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
@@ -29,7 +30,6 @@ import com.sun.codemodel.CodeWriter;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.writer.FileCodeWriter;
 import org.dmg.pmml.PMML;
-import org.dmg.pmml.Visitor;
 import org.jpmml.evaluator.LoadingModelEvaluatorBuilder;
 import org.jpmml.evaluator.OutputFilters;
 import org.jpmml.evaluator.PMMLTransformer;
@@ -37,6 +37,7 @@ import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.SimpleArchiveBatch;
 import org.jpmml.model.JavaSerializer;
 import org.jpmml.model.SerializationUtil;
+import org.jpmml.model.visitors.MarkupInspector;
 import org.jpmml.translator.ConfigurationUtil;
 import org.jpmml.transpiler.InMemoryTranspiler;
 import org.jpmml.transpiler.Transpiler;
@@ -73,13 +74,14 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 
 			@Override
 			public PMML transpile(PMML xmlPMML) throws IOException {
-				Visitor listInspector = new ListInspector();
+				List<MarkupInspector<?>> xmlInspectors = getXMLInspectors();
+				List<MarkupInspector<?>> javaInspectors = getJavaInspectors();
 
-				listInspector.applyTo(xmlPMML);
+				inspect(xmlPMML, xmlInspectors);
 
 				PMML javaPMML = super.transpile(xmlPMML);
 
-				listInspector.applyTo(javaPMML);
+				inspect(javaPMML, javaInspectors);
 
 				validatePMML(javaPMML);
 
@@ -129,14 +131,15 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 		return Collections.singletonList(new TranspilerTransformer(transpiler));
 	}
 
+	protected List<MarkupInspector<?>> getXMLInspectors(){
+		return Collections.singletonList(new ListInspector());
+	}
+
+	protected List<MarkupInspector<?>> getJavaInspectors(){
+		return Arrays.asList(new ListInspector(), new DefaultTranslationChecker());
+	}
+
 	protected void validatePMML(PMML pmml) throws IOException {
-		TranspilerBatchTest transpilerTest = getArchiveBatchTest();
-
-		Visitor checker = transpilerTest.getChecker();
-		if(checker != null){
-			checker.applyTo(pmml);
-		}
-
 		Class<? extends PMML> pmmlClazz = pmml.getClass();
 
 		ClassLoader clazzLoader = pmmlClazz.getClassLoader();
@@ -148,6 +151,14 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 			PMML clonedPMML = SerializationUtil.clone(serializer, pmml);
 		} catch(Exception e){
 			throw new RuntimeException(e);
+		}
+	}
+
+	static
+	private void inspect(PMML pmml, List<MarkupInspector<?>> inspectors){
+
+		for(MarkupInspector<?> inspector : inspectors){
+			inspector.applyTo(pmml);
 		}
 	}
 }

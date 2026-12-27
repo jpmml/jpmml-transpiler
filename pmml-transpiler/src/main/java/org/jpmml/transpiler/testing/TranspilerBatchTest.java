@@ -21,23 +21,13 @@ package org.jpmml.transpiler.testing;
 import java.util.function.Predicate;
 
 import com.google.common.base.Equivalence;
-import org.dmg.pmml.Visitor;
 import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.SimpleArchiveBatchTest;
 
 public class TranspilerBatchTest extends SimpleArchiveBatchTest {
 
-	private Visitor checker = null;
-
-
 	public TranspilerBatchTest(Equivalence<Object> equivalence){
-		this(equivalence, new DefaultTranslationChecker());
-	}
-
-	public TranspilerBatchTest(Equivalence<Object> equivalence, Visitor checker){
 		super(equivalence);
-
-		setChecker(checker);
 	}
 
 	@Override
@@ -51,13 +41,5 @@ public class TranspilerBatchTest extends SimpleArchiveBatchTest {
 		};
 
 		return result;
-	}
-
-	public Visitor getChecker(){
-		return this.checker;
-	}
-
-	public void setChecker(Visitor checker){
-		this.checker = checker;
 	}
 }
