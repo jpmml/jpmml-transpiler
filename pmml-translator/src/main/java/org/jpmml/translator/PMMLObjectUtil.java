@@ -394,8 +394,6 @@ public class PMMLObjectUtil {
 							discreteValues.put(pmmlValue.getProperty(), pmmlValue.requireValue());
 						}
 
-						pmmlValues = ensureEditableValues(field);
-
 						suppressedPmmlValues = new ArrayList<>(pmmlValues);
 
 						pmmlValues.clear();
@@ -645,21 +643,6 @@ public class PMMLObjectUtil {
 		}
 
 		return invocation;
-	}
-
-	static
-	private List<Value> ensureEditableValues(org.dmg.pmml.Field<?> field){
-		Field valuesField = ReflectionUtil.getField(field.getClass(), "values");
-
-		List<Value> values = ReflectionUtil.getFieldValue(valuesField, field);
-
-		if(!(values instanceof ArrayList)){
-			values = new ArrayList<>(values);
-
-			ReflectionUtil.setFieldValue(valuesField, field, values);
-		}
-
-		return values;
 	}
 
 	private static final int CHUNK_SIZE = 256;
