@@ -136,7 +136,7 @@ public class TranspilerBatch extends SimpleArchiveBatch {
 	}
 
 	protected List<MarkupInspector<?>> getJavaInspectors(){
-		return Arrays.asList(new ListInspector(), new DefaultTranslationChecker());
+		return Arrays.asList(new ListInspector(), new ModelInspector());
 	}
 
 	protected void validatePMML(PMML pmml) throws IOException {

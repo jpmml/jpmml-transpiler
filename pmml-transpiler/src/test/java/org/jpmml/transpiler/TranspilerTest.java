@@ -31,7 +31,7 @@ import org.jpmml.evaluator.PMMLTransformer;
 import org.jpmml.model.PMMLUtil;
 import org.jpmml.model.resources.ResourceUtil;
 import org.jpmml.model.visitors.MarkupInspector;
-import org.jpmml.transpiler.testing.DefaultTranslationChecker;
+import org.jpmml.transpiler.testing.ModelInspector;
 
 abstract
 public class TranspilerTest {
@@ -68,7 +68,7 @@ public class TranspilerTest {
 
 		PMML javaPmml = transpiler.transpile(xmlPmml);
 
-		MarkupInspector<?> inspector = new DefaultTranslationChecker();
+		MarkupInspector<?> inspector = new ModelInspector();
 		inspector.applyTo(javaPmml);
 
 		return javaPmml;

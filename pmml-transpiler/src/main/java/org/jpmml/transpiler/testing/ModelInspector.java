@@ -26,7 +26,7 @@ import org.dmg.pmml.regression.RegressionModel;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.model.visitors.MarkupInspector;
 
-public class DefaultTranslationChecker extends MarkupInspector<UntranslatedElementException> {
+public class ModelInspector extends MarkupInspector<UntranslatedElementException> {
 
 	@Override
 	public VisitorAction visit(MiningModel miningModel){
