@@ -100,7 +100,7 @@ public class Template {
 				Property property = (Property)parameterAnnotations[i][0];
 
 				Field valueConstructorField = fields.get(property.value());
-				if(!this.suppressedValueConstructorFields.contains(valueConstructorField)){
+				if(!isSuppressed(valueConstructorField)){
 					fields.remove(property.value());
 				}
 
@@ -121,7 +121,7 @@ public class Template {
 		for(Field valueConstructorField : valueConstructorFields){
 			Object value;
 
-			if(!this.suppressedValueConstructorFields.contains(valueConstructorField)){
+			if(!isSuppressed(valueConstructorField)){
 				value = ReflectionUtil.getFieldValue(valueConstructorField, object);
 			} else
 
@@ -170,6 +170,16 @@ public class Template {
 
 	public List<Field> getSetterMethodFields(){
 		return this.setterMethodFields;
+	}
+
+	private boolean isSuppressed(Field valueConstructorField){
+		Class<?> type = valueConstructorField.getType();
+
+		if((List.class).isAssignableFrom(type)){
+			return true;
+		}
+
+		return this.suppressedValueConstructorFields.contains(valueConstructorField);
 	}
 
 	static

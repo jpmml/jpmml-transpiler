@@ -23,7 +23,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -556,21 +555,9 @@ public class PMMLObjectUtil {
 			invocation.arg(JExpr._null());
 
 			return;
-		} // End if
-
-		if(value instanceof List){
-			List<?> elements = (List<?>)value;
-
-			JInvocation listInvocation = context.staticInvoke(Arrays.class, "asList");
-
-			initializeArray(valueConstructorField, elements, listInvocation, context);
-
-			invocation.arg(listInvocation);
-		} else
-
-		{
-			invocation.arg(createExpression(value, context));
 		}
+
+		invocation.arg(createExpression(value, context));
 	}
 
 	static
