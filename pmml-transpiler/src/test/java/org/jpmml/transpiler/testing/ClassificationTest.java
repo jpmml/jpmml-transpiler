@@ -18,12 +18,16 @@
  */
 package org.jpmml.transpiler.testing;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 
 import com.google.common.base.Equivalence;
+import org.jpmml.evaluator.PMMLTransformer;
 import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.FloatEquivalence;
 import org.jpmml.evaluator.testing.PMMLEquivalence;
+import org.jpmml.transpiler.ScoreProbabilityTransformer;
 import org.junit.jupiter.api.Test;
 
 public class ClassificationTest extends TranspilerBatchTest implements Algorithms, Datasets {
@@ -48,6 +52,41 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 				path = path.replace("Cat", "");
 
 				return path;
+			}
+
+			@Override
+			public String getOutputCsvPath(){
+				String path = super.getOutputCsvPath();
+
+				path = path.replace("Probabilistic", "");
+
+				return path;
+			}
+
+			@Override
+			public String getPmmlPath(){
+				String path = super.getPmmlPath();
+
+				path = path.replace("Probabilistic", "");
+
+				return path;
+			}
+
+			@Override
+			protected List<PMMLTransformer<?>> getTransformers(){
+				String algorithm = getAlgorithm();
+
+				List<PMMLTransformer<?>> transformers = super.getTransformers();
+
+				if(algorithm.startsWith("Probabilistic")){
+					List<PMMLTransformer<?>> result = new ArrayList<>();
+					result.add(new ScoreProbabilityTransformer());
+					result.addAll(transformers);
+
+					return result;
+				}
+
+				return transformers;
 			}
 		};
 
@@ -110,6 +149,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateProbabilisticMultiRandomForestAudit() throws Exception {
+		evaluate("ProbabilisticMultiRandomForest", AUDIT);
+	}
+
+	@Test
 	public void evaluateMultiRandomForestAuditNA() throws Exception {
 		evaluate("MultiRandomForest", AUDIT_NA);
 	}
@@ -137,6 +181,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateRandomForestAudit() throws Exception {
 		evaluate(RANDOM_FOREST, AUDIT);
+	}
+
+	@Test
+	public void evaluateProbabilisticRandomForestAudit() throws Exception {
+		evaluate("ProbabilisticRandomForest", AUDIT);
 	}
 
 	@Test
@@ -227,6 +276,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateRandomForestIris() throws Exception {
 		evaluate(RANDOM_FOREST, IRIS);
+	}
+
+	@Test
+	public void evaluateProbabilisticRandomForestIris() throws Exception {
+		evaluate("ProbabilisticRandomForest", IRIS);
 	}
 
 	@Test

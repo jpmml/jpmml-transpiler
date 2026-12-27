@@ -19,11 +19,12 @@
 package org.jpmml.translator.tree;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.ListMultimap;
 import com.sun.codemodel.JType;
 import org.dmg.pmml.ScoreDistribution;
 import org.dmg.pmml.tree.Node;
@@ -55,25 +56,13 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 			return null;
 		}
 
-		Map<String, ValueMap<Object, V>> probabilityMaps = new LinkedHashMap<>();
+		ListMultimap<String, ScoreDistribution> targetFieldScoreDistributions = ArrayListMultimap.create();
 
 		List<ScoreDistribution> scoreDistributions = node.getScoreDistributions();
 		for(ScoreDistribution scoreDistribution : scoreDistributions){
 			String targetFieldName = scoreDistribution.requireTargetField();
 
-			ValueMap<Object, V> probabilityMap = probabilityMaps.get(targetFieldName);
-			if(probabilityMap == null){
-				probabilityMap = new ValueMap<>();
-
-				probabilityMaps.put(targetFieldName, probabilityMap);
-			}
-
-			Number recordCount = scoreDistribution.requireRecordCount();
-
-			Object category = scoreDistribution.requireValue();
-			Value<V> value = valueFactory.newValue(recordCount);
-
-			probabilityMap.put(category, value);
+			targetFieldScoreDistributions.put(targetFieldName, scoreDistribution);
 		}
 
 		List<Number> result = new ArrayList<>();
@@ -83,10 +72,12 @@ public class NodeMultiScoreDistributionManager<V extends Number> extends ListArr
 			String targetFieldName = entry.getKey();
 			List<?> categories = entry.getValue();
 
-			ValueMap<Object, V> probabilityMap = probabilityMaps.get(targetFieldName);
-			if(probabilityMap == null){
+			List<ScoreDistribution> targetScoreDistributions = targetFieldScoreDistributions.get(targetFieldName);
+			if(targetScoreDistributions.isEmpty()){
 				throw new InvalidElementListException(scoreDistributions);
 			}
+
+			ValueMap<Object, V> probabilityMap = NodeScoreDistributionManager.createProbabilityMap(valueFactory, targetScoreDistributions);
 
 			ValueUtil.normalizeSimpleMax(probabilityMap.values());
 

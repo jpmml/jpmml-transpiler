@@ -23,12 +23,14 @@ import java.util.List;
 import java.util.Objects;
 
 import com.sun.codemodel.JType;
+import org.dmg.pmml.PMMLAttributes;
 import org.dmg.pmml.ScoreDistribution;
 import org.dmg.pmml.tree.Node;
 import org.jpmml.evaluator.Value;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.ValueMap;
 import org.jpmml.evaluator.ValueUtil;
+import org.jpmml.model.InvalidAttributeException;
 
 public class NodeScoreDistributionManager<V extends Number> extends ListArraySetManager {
 
@@ -52,17 +54,9 @@ public class NodeScoreDistributionManager<V extends Number> extends ListArraySet
 			return null;
 		}
 
-		ValueMap<Object, V> probabilityMap = new ValueMap<>();
-
 		List<ScoreDistribution> scoreDistributions = node.getScoreDistributions();
-		for(ScoreDistribution scoreDistribution : scoreDistributions){
-			Number recordCount = scoreDistribution.requireRecordCount();
 
-			Object category = scoreDistribution.requireValue();
-			Value<V> value = valueFactory.newValue(recordCount);
-
-			probabilityMap.put(category, value);
-		}
+		ValueMap<Object, V> probabilityMap = createProbabilityMap(valueFactory, scoreDistributions);
 
 		ValueUtil.normalizeSimpleMax(probabilityMap.values());
 
@@ -95,5 +89,47 @@ public class NodeScoreDistributionManager<V extends Number> extends ListArraySet
 
 	private void setCategories(List<?> categories){
 		this.categories = Objects.requireNonNull(categories);
+	}
+
+	static
+	public <V extends Number> ValueMap<Object, V> createProbabilityMap(ValueFactory<V> valueFactory, List<ScoreDistribution> scoreDistributions){
+		ValueMap<Object, V> result = new ValueMap<>();
+
+		// "If the predicted probability is defined for any class label, then it must be defined for all"
+		boolean hasProbabilities = false;
+
+		for(int i = 0, max = scoreDistributions.size(); i < max; i++){
+			ScoreDistribution scoreDistribution = scoreDistributions.get(i);
+
+			if(i == 0){
+				Number probability = scoreDistribution.getProbability();
+
+				hasProbabilities = (probability != null);
+			}
+
+			Value<V> value;
+
+			if(hasProbabilities){
+				Number probability = scoreDistribution.requireProbability();
+
+				if(probability.doubleValue() < 0d || probability.doubleValue() > 1d){
+					throw new InvalidAttributeException(scoreDistribution, PMMLAttributes.COMPLEXSCOREDISTRIBUTION_PROBABILITY, probability);
+				}
+
+				value = valueFactory.newValue(probability);
+			} else
+
+			{
+				Number recordCount = scoreDistribution.requireRecordCount();
+
+				value = valueFactory.newValue(recordCount);
+			}
+
+			Object category = scoreDistribution.requireValue();
+
+			result.put(category, value);
+		}
+
+		return result;
 	}
 }
