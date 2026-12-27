@@ -54,18 +54,13 @@ public class ListInspector extends MarkupInspector<MarkupException> {
 
 			Class<?> elementType = XPathUtil.getElementType(field);
 
-			String message;
-
 			if((PMMLObject.class).isAssignableFrom(elementType)){
-				message = "List of elements " + XPathUtil.formatElementOrAttribute(clazz, field) + " is not mutable";
+				report(new ImmutableElementListException(object, field));
 			} else
 
 			{
-				message = "List of mixed content " + XPathUtil.formatElement(clazz) + "/node() is not mutable";
+				report(new ImmutableMixedContentException(object));
 			}
-
-			report(new MarkupException(message, object){
-			});
 		}
 
 		return super.visit(object);
