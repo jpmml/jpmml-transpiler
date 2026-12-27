@@ -24,16 +24,16 @@ import org.dmg.pmml.VisitorAction;
 import org.dmg.pmml.mining.MiningModel;
 import org.dmg.pmml.regression.RegressionModel;
 import org.dmg.pmml.tree.TreeModel;
-import org.jpmml.model.visitors.AbstractVisitor;
+import org.jpmml.model.visitors.MarkupInspector;
 
-public class DefaultTranslationChecker extends AbstractVisitor {
+public class DefaultTranslationChecker extends MarkupInspector<UntranslatedElementException> {
 
 	@Override
 	public VisitorAction visit(MiningModel miningModel){
 		PMMLObject parent = getParent();
 
 		if(!(parent instanceof PMML)){
-			throw new UntranslatedElementException(miningModel);
+			report(new UntranslatedElementException(miningModel));
 		}
 
 		return super.visit(miningModel);
@@ -41,11 +41,15 @@ public class DefaultTranslationChecker extends AbstractVisitor {
 
 	@Override
 	public VisitorAction visit(RegressionModel regressionModel){
-		throw new UntranslatedElementException(regressionModel);
+		report(new UntranslatedElementException(regressionModel));
+
+		return super.visit(regressionModel);
 	}
 
 	@Override
 	public VisitorAction visit(TreeModel treeModel){
-		throw new UntranslatedElementException(treeModel);
+		report(new UntranslatedElementException(treeModel));
+
+		return super.visit(treeModel);
 	}
 }
