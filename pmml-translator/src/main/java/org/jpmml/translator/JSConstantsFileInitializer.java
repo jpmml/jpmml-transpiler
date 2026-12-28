@@ -20,6 +20,7 @@ package org.jpmml.translator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +31,7 @@ import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
+import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JPackage;
 import com.sun.codemodel.JResourceFile;
@@ -107,6 +109,14 @@ public class JSConstantsFileInitializer extends JResourceInitializer {
 		this.objects.add(values);
 
 		return this.dataLoaderVar.invoke("read" + (type.elementType()).name() + "ArrayList");
+	}
+
+	@Override
+	public JInvocation initNumberMatrix(JType type, Number[][] values, int length){
+		JInvocation invocation = initNumberMatrixList(type, Collections.singletonList(values), length);
+
+		// XXX
+		return invocation.invoke("get").arg(JExpr.lit(0));
 	}
 
 	@Override

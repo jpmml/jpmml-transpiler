@@ -173,6 +173,24 @@ public class JBinaryFileInitializer extends JResourceInitializer {
 	}
 
 	@Override
+	public JInvocation initNumberMatrix(JType type, Number[][] values, int length){
+		TranslationContext context = getContext();
+		JBinaryFile binaryFile = getBinaryFile();
+
+		String readArraysMethod;
+
+		try(OutputStream os = binaryFile.getDataStore()){
+			DataOutput dataOutput = new DataOutputStream(os);
+
+			readArraysMethod = recordArrayValues(dataOutput, type.elementType(), values);
+		} catch(IOException ioe){
+			throw new RuntimeException(ioe);
+		}
+
+		return context.staticInvoke(ResourceUtil.class, readArraysMethod, this.dataInputVar, values.length, length);
+	}
+
+	@Override
 	public JInvocation initNumberMatrixList(JType type, List<Number[][]> elements, int length){
 		TranslationContext context = getContext();
 		JBinaryFile binaryFile = getBinaryFile();

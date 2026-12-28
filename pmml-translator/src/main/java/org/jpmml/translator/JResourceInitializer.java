@@ -21,7 +21,6 @@ package org.jpmml.translator;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,7 +34,6 @@ import com.google.common.collect.Iterables;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JCatchBlock;
 import com.sun.codemodel.JClass;
-import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
@@ -66,6 +64,9 @@ public class JResourceInitializer extends JClassInitializer {
 
 	abstract
 	public JInvocation initNumberArrayList(JType type, List<Number[]> elements);
+
+	abstract
+	public JInvocation initNumberMatrix(JType type, Number[][] values, int length);
 
 	abstract
 	public JInvocation initNumberMatrixList(JType type, List<Number[][]> elements, int length);
@@ -176,12 +177,7 @@ public class JResourceInitializer extends JClassInitializer {
 			.map(row -> toNumbers(clazz, row))
 			.toArray(Number[][]::new);
 
-		JInvocation invocation = initNumberMatrixList(type, Collections.singletonList(element), length);
-
-		// XXX
-		invocation = invocation.invoke("get").arg(JExpr.lit(0));
-
-		assign(constant, invocation);
+		assign(constant, initNumberMatrix(type, element, length));
 
 		return constant;
 	}
