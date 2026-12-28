@@ -317,7 +317,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		AggregatorBuilder aggregatorBuilder = createValueAggregatorBuilder(segmentation, "aggregator", context);
 
-		List<NodeScoreManager> scoreManagers = new ArrayList<>();
+		NodeScoreManager scoreManager = new NodeScoreManager(context.ref(Number.class), IdentifierUtil.create("scores", segmentation));
 
 		List<Number> weights = null;
 
@@ -329,10 +329,6 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
 			Node node = treeModel.getNode();
-
-			NodeScoreManager scoreManager = new NodeScoreManager(context.ref(Number.class), IdentifierUtil.create("scores", node));
-
-			scoreManagers.add(scoreManager);
 
 			switch(multipleModelMethod){
 				case SUM:
@@ -363,13 +359,11 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		List<Number[]> scoreValues = scoreManagers.stream()
-			.map(scoreManager -> scoreManager.getValues())
-			.collect(Collectors.toList());
+		Number[] scoreValues = scoreManager.getValues();
 
 		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, context);
 
-		JFieldVar scoresVar = valuesInitializer.initNumberArrayList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues);
+		JFieldVar scoresVar = valuesInitializer.initNumberArray(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues);
 
 		JFieldVar weightsVar = null;
 
@@ -417,7 +411,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			context._returnIf(indexExpr.eq(NodeScoreManager.RESULT_MISSING), JExpr._null());
 
-			JExpression scoreExpr = (scoresVar.invoke("get").arg(loopVar)).component(indexExpr);
+			JExpression scoreExpr = scoresVar.component(indexExpr);
 
 			switch(multipleModelMethod){
 				case SUM:
@@ -484,7 +478,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			aggregatorBuilders.add(aggregatorBuilder);
 		}
 
-		List<NodeMultiScoreManager> multiScoreManagers = new ArrayList<>();
+		NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", segmentation), targetFieldNames);
 
 		List<Number> weights = null;
 
@@ -496,10 +490,6 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
 			Node node = treeModel.getNode();
-
-			NodeMultiScoreManager multiScoreManager = new NodeMultiScoreManager(context.ref(Number[].class), IdentifierUtil.create("scores", node), targetFieldNames);
-
-			multiScoreManagers.add(multiScoreManager);
 
 			switch(multipleModelMethod){
 				case SUM:
@@ -530,13 +520,11 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		List<Number[][]> scoreValues = multiScoreManagers.stream()
-			.map(multiScoreManager -> multiScoreManager.getValues())
-			.collect(Collectors.toList());
+		Number[][] scoreValues = multiScoreManager.getValues();
 
 		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, targetFields.size(), context);
 
-		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, targetFields.size());
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrix(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, targetFields.size());
 
 		JFieldVar weightsVar = null;
 
@@ -587,7 +575,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			context._returnIf(indexExpr.eq(NodeMultiScoreManager.RESULT_MISSING), JExpr._null());
 
-			JVar scoreVar = context.declare(Number[].class, "score", (scoresVar.invoke("get").arg(loopVar)).component(indexExpr));
+			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexExpr));
 
 			for(int i = 0; i < aggregatorBuilders.size(); i++){
 				AggregatorBuilder aggregatorBuilder = aggregatorBuilders.get(i);
@@ -774,7 +762,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		List<?> categories = getTargetCategories();
 
-		List<NodeScoreDistributionManager<?>> scoreDistributionManagers = new ArrayList<>();
+		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(miningModel);
+
+		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", segmentation), categories);
 
 		List<Number> weights = null;
 
@@ -786,12 +776,6 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
 			Node node = treeModel.getNode();
-
-			ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-			NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), categories);
-
-			scoreDistributionManagers.add(scoreDistributionManager);
 
 			switch(multipleModelMethod){
 				case AVERAGE:
@@ -818,13 +802,11 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		List<Number[][]> scoreValues = scoreDistributionManagers.stream()
-			.map(scoreDistributionManager -> scoreDistributionManager.getValues())
-			.collect(Collectors.toList());
+		Number[][] scoreValues = scoreDistributionManager.getValues();
 
 		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, categories.size(), context);
 
-		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.size());
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrix(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, categories.size());
 
 		JFieldVar weightsVar = null;
 
@@ -857,7 +839,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			context._returnIf(indexExpr.eq(NodeScoreDistributionManager.RESULT_MISSING), JExpr._null());
 
-			JExpression scoreExpr = (scoresVar.invoke("get").arg(loopVar)).component(indexExpr);
+			JExpression scoreExpr = scoresVar.component(indexExpr);
 
 			switch(multipleModelMethod){
 				case AVERAGE:
@@ -958,7 +940,9 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			aggregatorBuilders.add(aggregatorBuilder);
 		}
 
-		List<NodeMultiScoreDistributionManager<?>> multiScoreDistributionManagers = new ArrayList<>();
+		ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(miningModel);
+
+		NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", segmentation), targetCategories);
 
 		List<Number> weights = null;
 
@@ -970,12 +954,6 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 			TreeModel treeModel = segment.requireModel(TreeModel.class);
 
 			Node node = treeModel.getNode();
-
-			ValueFactory<Number> valueFactory = ModelTranslator.getValueFactory(treeModel);
-
-			NodeMultiScoreDistributionManager<?> multiScoreDistributionManager = new NodeMultiScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), targetCategories);
-
-			multiScoreDistributionManagers.add(multiScoreDistributionManager);
 
 			switch(multipleModelMethod){
 				case AVERAGE:
@@ -1002,9 +980,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JDefinedClass modelFuncInterface = ensureFunctionalInterface(int.class, context);
 
-		List<Number[][]> scoreValues = multiScoreDistributionManagers.stream()
-			.map(multiScoreDistributionManager -> multiScoreDistributionManager.getValues())
-			.collect(Collectors.toList());
+		Number[][] scoreValues = multiScoreDistributionManager.getValues();
 
 		int size = 0;
 
@@ -1014,7 +990,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 		JClassInitializer valuesInitializer = createClassInitializer(segmentation, scoreValues, size, context);
 
-		JFieldVar scoresVar = valuesInitializer.initNumberMatrixList(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, size);
+		JFieldVar scoresVar = valuesInitializer.initNumberMatrix(IdentifierUtil.create("scores", segmentation), ModelTranslator.getJavaType(miningModel), scoreValues, size);
 
 		JFieldVar weightsVar = null;
 
@@ -1054,7 +1030,7 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 
 			context._returnIf(indexExpr.eq(NodeMultiScoreDistributionManager.RESULT_MISSING), createMissingResultsInvocation(targetFields, context));
 
-			JVar scoreVar = context.declare(Number[].class, "score", (scoresVar.invoke("get").arg(loopVar)).component(indexExpr));
+			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexExpr));
 
 			int offset = 0;
 
@@ -1141,23 +1117,15 @@ public class TreeModelAggregatorTranslator extends MiningModelTranslator {
 	}
 
 	static
-	private JClassInitializer createClassInitializer(Segmentation segmentation, List<Number[]> scoreValues, TranslationContext context){
-		int count = 0;
-
-		for(Number[] scoreValue : scoreValues){
-			count += scoreValue.length;
-		}
+	private JClassInitializer createClassInitializer(Segmentation segmentation, Number[] scoreValues, TranslationContext context){
+		int count = scoreValues.length;
 
 		return createClassInitializer(segmentation, count, context);
 	}
 
 	static
-	private JClassInitializer createClassInitializer(Segmentation segmentation, List<Number[][]> scoreValues, int length, TranslationContext context){
-		int count = 0;
-
-		for(Number[][] scoreValue : scoreValues){
-			count += (scoreValue.length * length);
-		}
+	private JClassInitializer createClassInitializer(Segmentation segmentation, Number[][] scoreValues, int length, TranslationContext context){
+		int count = (scoreValues.length * length);
 
 		return createClassInitializer(segmentation, count, context);
 	}

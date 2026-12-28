@@ -119,6 +119,21 @@ public class JDirectInitializer extends JClassInitializer {
 	}
 
 	@Override
+	public JFieldVar initNumberArray(String name, Class<? extends Number> clazz, Number[] values){
+		TranslationContext context = getContext();
+
+		JClass type = context.ref(clazz);
+
+		JFieldVar constant = createConstant(name, type.array(), context);
+
+		JArray array = createNumberArray(type, toNumbers(clazz, values), context);
+
+		constant.init(array);
+
+		return constant;
+	}
+
+	@Override
 	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements){
 		TranslationContext context = getContext();
 
@@ -133,6 +148,30 @@ public class JDirectInitializer extends JClassInitializer {
 		}
 
 		constant.init(context.staticInvoke(Arrays.class, "asList", array));
+
+		return constant;
+	}
+
+	@Override
+	public JFieldVar initNumberMatrix(String name, Class<? extends Number> clazz, Number[][] values, int length){
+		TranslationContext context = getContext();
+
+		JClass type = (context.ref(clazz)).array().array();
+
+		JFieldVar constant = createConstant(name, type, context);
+
+		JArray array = JExpr.newArray(type.elementType());
+
+		for(Number[] row : values){
+
+			if(row.length != length){
+				throw new IllegalArgumentException();
+			}
+
+			array.add(createNumberArray((type.elementType()).elementType(), toNumbers(clazz, row), context));
+		}
+
+		constant.init(array);
 
 		return constant;
 	}

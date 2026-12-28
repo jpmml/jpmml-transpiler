@@ -133,6 +133,7 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
 	public JFieldVar initNumberArray(String name, Class<? extends Number> clazz, Number[] values){
 		TranslationContext context = getContext();
 
@@ -164,6 +165,7 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
 	public JFieldVar initNumberMatrix(String name, Class<? extends Number> clazz, Number[][] values, int length){
 		TranslationContext context = getContext();
 
