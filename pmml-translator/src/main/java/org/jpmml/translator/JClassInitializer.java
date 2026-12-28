@@ -52,9 +52,6 @@ public class JClassInitializer {
 	abstract
 	public JFieldVar initNumberMatrix(String name, Class<? extends Number> clazz, Number[][] values, int length);
 
-	abstract
-	public JFieldVar initNumberMatrixList(String name, Class<? extends Number> clazz, List<Number[][]> elements, int length);
-
 	public TranslationContext getContext(){
 		return this.context;
 	}

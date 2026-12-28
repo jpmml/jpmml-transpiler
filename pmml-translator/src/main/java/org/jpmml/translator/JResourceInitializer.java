@@ -186,27 +186,6 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
-	@Override
-	public JFieldVar initNumberMatrixList(String name, Class<? extends Number> clazz, List<Number[][]> elements, int length){
-		TranslationContext context = getContext();
-
-		JClass type = (context.ref(clazz)).array().array();
-
-		JFieldVar constant = createListConstant(name, type, context);
-
-		elements = elements.stream()
-			.map(element -> {
-				return Arrays.stream(element)
-					.map(row -> toNumbers(clazz, row))
-					.toArray(Number[][]::new);
-			})
-			.collect(Collectors.toList());
-
-		assign(constant, initNumberMatrixList(type, elements, length));
-
-		return constant;
-	}
-
 	public JFieldVar initNumberMap(String name, Class<? extends Number> valueClazz, Map<?, ? extends Number> map){
 		TranslationContext context = getContext();
 
