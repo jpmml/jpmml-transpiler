@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
-		<Application name="SkLearn2PMML package" version="0.134.0"/>
-		<Timestamp>2026-11-11T04:04:35Z</Timestamp>
+		<Application name="SkLearn2PMML package" version="0.135.0"/>
+		<Timestamp>2026-12-28T07:48:18Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Species" optype="categorical" dataType="string">
@@ -72,9 +72,9 @@
 								<MiningSchema>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-1.0000000000000002">
+								<Node score="-1.0000000000000009">
 									<True/>
-									<Node score="2.0000000000000004">
+									<Node score="2.0000000000000027">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 								</Node>
@@ -88,18 +88,18 @@
 									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Length"/>
 								</MiningSchema>
-								<Node score="-0.9518605817710228">
+								<Node score="-0.951860581771023">
 									<True/>
-									<Node score="1.6544242942422909">
+									<Node score="1.6544242942422933">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.9143777566951282">
+									<Node score="-0.9143777566951281">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
 										<Node score="-0.9513907025680941">
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
 										</Node>
 									</Node>
-									<Node score="-0.9502831742004956">
+									<Node score="-0.9502831742004957">
 										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.85"/>
 									</Node>
 								</Node>
@@ -113,9 +113,9 @@
 									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Length"/>
 								</MiningSchema>
-								<Node score="-0.9120076993614799">
+								<Node score="-0.9120076993614796">
 									<True/>
-									<Node score="1.4278947666851596">
+									<Node score="1.427894766685159">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
 									<Node score="-0.8570932442572089">
@@ -138,18 +138,18 @@
 									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Length"/>
 								</MiningSchema>
-								<Node score="-0.8784869277483347">
+								<Node score="-0.8784869277483349">
 									<True/>
-									<Node score="1.2692383115262686">
+									<Node score="1.2692383115262673">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.8164783361414721">
+									<Node score="-0.816478336141472">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
 										<Node score="-0.876315743223271">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="3.8999999"/>
 										</Node>
 									</Node>
-									<Node score="-0.8749149359641505">
+									<Node score="-0.8749149359641506">
 										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.95"/>
 									</Node>
 								</Node>
@@ -163,18 +163,18 @@
 									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Length"/>
 								</MiningSchema>
-								<Node score="-0.8465087974436658">
+								<Node score="-0.8465087974436655">
 									<True/>
-									<Node score="1.152960038522332">
+									<Node score="1.1529600385223315">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.7867853493029409">
+									<Node score="-0.7867853493029408">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
 										<Node score="-0.8479082619019592">
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
 										</Node>
 									</Node>
-									<Node score="-0.8509529799735204">
+									<Node score="-0.8509529799735202">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="5.95"/>
 									</Node>
 								</Node>
@@ -185,25 +185,18 @@
 							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Sepal.Length"/>
-									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.8198762751052812">
+								<Node score="-0.8198762751052813">
 									<True/>
 									<Node score="1.0648978974041994">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
-										<Node score="1.064897897404199">
-											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.5499997"/>
-										</Node>
-										<Node score="1.0648978974041992">
-											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="1.1"/>
-										</Node>
 									</Node>
 									<Node score="-0.7641905268237197">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
-										<Node score="-0.8237485002124765">
-											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
+										<Node score="-0.8237485002124763">
+											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="3.8999999"/>
 										</Node>
 									</Node>
 									<Node score="-0.8254422057139851">
@@ -220,18 +213,18 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7985799407246769">
+								<Node score="-0.7985799407246774">
 									<True/>
-									<Node score="0.996485703278887">
+									<Node score="0.9964857032788882">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.7495261995920656">
+									<Node score="-0.7495261995920655">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
-										<Node score="-0.8020736432273603">
+										<Node score="-0.8020736432273602">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="3.8999999"/>
 										</Node>
 									</Node>
-									<Node score="-0.804837260801055">
+									<Node score="-0.8048372608010549">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -245,18 +238,18 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7804681920031483">
+								<Node score="-0.7804681920031485">
 									<True/>
-									<Node score="0.9422825735348583">
+									<Node score="0.9422825735348586">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
 									<Node score="-0.7373606474236732">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
-										<Node score="-0.7836012081712677">
+										<Node score="-0.7836012081712675">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="3.8999999"/>
 										</Node>
 									</Node>
-									<Node score="-0.7873262947296125">
+									<Node score="-0.7873262947296127">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -269,18 +262,18 @@
 									<MiningField name="Sepal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7650720701760387">
+								<Node score="-0.7650720701760391">
 									<True/>
-									<Node score="0.8986564214437078">
+									<Node score="0.8986564214437065">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 									<Node score="-0.7279939781533423">
 										<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="4.95"/>
-										<Node score="-0.7678114948321874">
+										<Node score="-0.7678114948321875">
 											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.35"/>
 										</Node>
 									</Node>
-									<Node score="-0.7724354496615838">
+									<Node score="-0.7724354496615834">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -294,9 +287,9 @@
 									<MiningField name="Sepal.Width"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.75194590594979">
+								<Node score="-0.7519459059497904">
 									<True/>
-									<Node score="0.8630916360866473">
+									<Node score="0.8630916360866479">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 									<Node score="-0.7180893968876636">
@@ -305,7 +298,7 @@
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.45"/>
 										</Node>
 									</Node>
-									<Node score="-0.7594426776205829">
+									<Node score="-0.7594426776205832">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -319,9 +312,9 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7408057670769977">
+								<Node score="-0.7408057670769975">
 									<True/>
-									<Node score="0.8337920816536498">
+									<Node score="0.8337920816536485">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 									<Node score="-0.7126321302647113">
@@ -330,7 +323,7 @@
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="3.8999999"/>
 										</Node>
 									</Node>
-									<Node score="-0.7485719750433286">
+									<Node score="-0.7485719750433284">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -360,14 +353,14 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-1.0000000000000002">
+								<Node score="-1.0000000000000009">
 									<True/>
-									<Node score="-0.9999999999999998">
+									<Node score="-1.0000000000000013">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
 									<Node score="1.6653345369377346E-16">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.9375000000000002">
+										<Node score="1.9375000000000024">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
@@ -384,14 +377,14 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.9503716554588935">
+								<Node score="-0.9503716554588945">
 									<True/>
-									<Node score="-0.9503716554588938">
+									<Node score="-0.950371655458894">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
-									<Node score="0.0038202575627447185">
+									<Node score="0.003820257562744663">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.6062616988237866">
+										<Node score="1.6062616988237857">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
@@ -410,12 +403,12 @@
 								</MiningSchema>
 								<Node score="-0.9089662539014766">
 									<True/>
-									<Node score="-0.9089620164762351">
+									<Node score="-0.9089620164762363">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="0.009297598404632302">
+									<Node score="0.0092975984046323">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.3864298765992487">
+										<Node score="1.3864298765992498">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
@@ -432,14 +425,14 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.8742029898323503">
+								<Node score="-0.87420298983235">
 									<True/>
-									<Node score="-0.8741917995402392">
+									<Node score="-0.874191799540239">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 									<Node score="-0.998481844989391">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.1824665976358444">
+										<Node score="1.182466597635845">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
 										</Node>
 									</Node>
@@ -456,9 +449,9 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.8448770276331067">
+								<Node score="-0.8448770276331066">
 									<True/>
-									<Node score="-0.8448590640762464">
+									<Node score="-0.8448590640762463">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
 									<Node score="-0.9583083668656762">
@@ -467,7 +460,7 @@
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
 										</Node>
 									</Node>
-									<Node score="0.023056228722782394">
+									<Node score="0.023056228722782398">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
 									</Node>
 								</Node>
@@ -480,18 +473,18 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7441600459575414">
+								<Node score="-0.7441600459575411">
 									<True/>
-									<Node score="-0.8200105456408747">
+									<Node score="-0.8200105456408735">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
 									<Node score="-0.3710756626601063">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="1.0777597104895253">
+										<Node score="1.0777597104895258">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
-									<Node score="0.17588225687188797">
+									<Node score="0.17588225687188777">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
 									</Node>
 								</Node>
@@ -504,18 +497,18 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7162183158985661">
+								<Node score="-0.7162183158985659">
 									<True/>
-									<Node score="-0.7988908225699727">
+									<Node score="-0.7988908225699726">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.33289694615264265">
+									<Node score="-0.33289694615264276">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="1.0065435936910332">
+										<Node score="1.006543593691033">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
-									<Node score="0.16715716076301415">
+									<Node score="0.16715716076301407">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
 									</Node>
 								</Node>
@@ -528,14 +521,14 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7827149409043324">
+								<Node score="-0.7827149409043325">
 									<True/>
-									<Node score="-0.7808826384592991">
+									<Node score="-0.7808826384593005">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.2972220364529099">
+									<Node score="-0.29722203645290995">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="0.9502722582420858">
+										<Node score="0.9502722582420857">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
@@ -552,18 +545,18 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7677691272316546">
+								<Node score="-0.767769127231655">
 									<True/>
-									<Node score="-0.7654828041872668">
+									<Node score="-0.7654828041872663">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 									</Node>
-									<Node score="-0.8610765141807232">
+									<Node score="-0.8610765141807231">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="0.8186627140513824">
+										<Node score="0.8186627140513825">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
 										</Node>
 									</Node>
-									<Node score="0.1671977916159105">
+									<Node score="0.16719779161591047">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
 									</Node>
 								</Node>
@@ -578,16 +571,16 @@
 								</MiningSchema>
 								<Node score="-0.5618393780884495">
 									<True/>
-									<Node score="-0.7522788144147149">
+									<Node score="-0.752278814414715">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
-									<Node score="-0.2630599537039136">
+									<Node score="-0.26305995370391366">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="0.8700591308574738">
+										<Node score="0.8700591308574737">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
 										</Node>
 									</Node>
-									<Node score="-1.0063686968808845">
+									<Node score="-1.006368696880885">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.65"/>
 									</Node>
 								</Node>
@@ -600,9 +593,9 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="-0.7443875422449486">
+								<Node score="-0.744387542244949">
 									<True/>
-									<Node score="-0.740930721420251">
+									<Node score="-0.7409307214202504">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 									</Node>
 									<Node score="-0.8290865382411563">
@@ -611,7 +604,7 @@
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.35"/>
 										</Node>
 									</Node>
-									<Node score="0.23728094521021206">
+									<Node score="0.23728094521021204">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
 									</Node>
 								</Node>
@@ -644,13 +637,13 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="2.000000000000001">
+								<Node score="2.0000000000000018">
 									<True/>
 									<Node score="1.1102230246251564E-16">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
 										<Node score="2.0000000000000004">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.9999999999999999">
+											<Node score="-1.0000000000000004">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
 											</Node>
 										</Node>
@@ -675,17 +668,17 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="1.6544242942422909">
+								<Node score="1.6544242942422929">
 									<True/>
 									<Node score="-0.032249101538204504">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
 										<Node score="1.8230584742034086">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.9508657876055812">
+											<Node score="-0.9508657876055818">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
 											</Node>
 										</Node>
-										<Node score="1.7063659825064663">
+										<Node score="1.706365982506466">
 											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.55"/>
 										</Node>
 									</Node>
@@ -707,13 +700,13 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="1.4278569062402076">
+								<Node score="1.427856906240208">
 									<True/>
-									<Node score="-0.058777878542846176">
+									<Node score="-0.05877787854284618">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
 										<Node score="1.6905793549713883">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.9097780716913534">
+											<Node score="-0.909778071691354">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
 											</Node>
 										</Node>
@@ -741,17 +734,17 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="1.2691433396145646">
+								<Node score="1.2691433396145644">
 									<True/>
 									<Node score="-1.0436748857192535">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.586682597449597">
+										<Node score="1.5866825974495973">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.8752213383923925">
+											<Node score="-0.875221338392392">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
 											</Node>
 										</Node>
-										<Node score="0.9948998024543874">
+										<Node score="0.9948998024543872">
 											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
 										</Node>
 									</Node>
@@ -761,7 +754,7 @@
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.1"/>
 										</Node>
 									</Node>
-									<Node score="1.2692631316075937">
+									<Node score="1.269263131607593">
 										<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.95"/>
 									</Node>
 								</Node>
@@ -776,13 +769,13 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="1.1528744930147958">
+								<Node score="1.1528744930147956">
 									<True/>
 									<Node score="1.3951415496874529">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.8479597377391187">
+										<Node score="-0.8479597377391189">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.84480623758361">
+											<Node score="-0.8448062375836098">
 												<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 											</Node>
 										</Node>
@@ -792,11 +785,11 @@
 									</Node>
 									<Node score="-0.9946087431711985">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.75"/>
-										<Node score="1.499577055365054">
+										<Node score="1.4995770553650543">
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="2.75"/>
 										</Node>
 									</Node>
-									<Node score="0.6156207643379427">
+									<Node score="0.6156207643379425">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
 									</Node>
 								</Node>
@@ -810,17 +803,17 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="1.0647846686176332">
+								<Node score="1.0647846686176337">
 									<True/>
 									<Node score="1.2725058617256486">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.8237947085998416">
+										<Node score="-0.823794708599841">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.8199674183912022">
+											<Node score="-0.8199674183912024">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 											</Node>
 										</Node>
-										<Node score="0.17727759675693544">
+										<Node score="0.17727759675693552">
 											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.0499997"/>
 										</Node>
 									</Node>
@@ -844,17 +837,17 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="0.9976337424348314">
+								<Node score="0.9976337424348312">
 									<True/>
 									<Node score="1.173603473257233">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.8021163391356639">
+										<Node score="-0.8021163391356636">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.798855275790209">
+											<Node score="-0.7988552757902092">
 												<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 											</Node>
 										</Node>
-										<Node score="0.12955540219860082">
+										<Node score="0.1295554021986009">
 											<SimplePredicate field="Sepal.Length" operator="lessOrEqual" value="6.0499997"/>
 										</Node>
 									</Node>
@@ -877,17 +870,17 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="0.9443487138522749">
+								<Node score="0.9443487138522747">
 									<True/>
 									<Node score="0.06280363208318251">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.7836418239588165">
+										<Node score="-0.7836418239588168">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.780853100332832">
+											<Node score="-0.7808531003328321">
 												<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 											</Node>
 										</Node>
-										<Node score="1.1116911539944705">
+										<Node score="1.1116911539944703">
 											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.55"/>
 										</Node>
 									</Node>
@@ -897,7 +890,7 @@
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.75"/>
 										</Node>
 									</Node>
-									<Node score="0.38215619694238595">
+									<Node score="0.3821561969423859">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.85"/>
 									</Node>
 								</Node>
@@ -911,13 +904,13 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="0.9011576231084493">
+								<Node score="0.9011576231084496">
 									<True/>
 									<Node score="1.0534077641602837">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.7678502093605842">
+										<Node score="-0.7678502093605845">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.765458087617645">
+											<Node score="-0.7654580876176452">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 											</Node>
 										</Node>
@@ -944,13 +937,13 @@
 									<MiningField name="Petal.Length"/>
 									<MiningField name="Petal.Width"/>
 								</MiningSchema>
-								<Node score="0.8177788000789896">
+								<Node score="0.8177788000789893">
 									<True/>
-									<Node score="-0.024219409985652588">
+									<Node score="-0.02421940998565251">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.7549754334947822">
+										<Node score="-0.754975433494782">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.7522580085126321">
+											<Node score="-0.7522580085126319">
 												<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="0.8"/>
 											</Node>
 										</Node>
@@ -979,23 +972,23 @@
 									<True/>
 									<Node score="-0.05115095894286604">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.65"/>
-										<Node score="-0.7432534426239334">
+										<Node score="-0.7432534426239337">
 											<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="4.95"/>
-											<Node score="-0.7409131172585711">
+											<Node score="-0.7409131172585718">
 												<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="2.4499998"/>
 											</Node>
 										</Node>
-										<Node score="0.9896470132698986">
+										<Node score="0.9896470132698985">
 											<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.55"/>
 										</Node>
 									</Node>
 									<Node score="-1.1638818669974311">
 										<SimplePredicate field="Petal.Length" operator="lessOrEqual" value="5.0499997"/>
-										<Node score="0.7257606563741402">
+										<Node score="0.7257606563741406">
 											<SimplePredicate field="Sepal.Width" operator="lessOrEqual" value="3.1"/>
 										</Node>
 									</Node>
-									<Node score="0.8370851303277381">
+									<Node score="0.8370851303277382">
 										<SimplePredicate field="Petal.Width" operator="lessOrEqual" value="1.8499999"/>
 									</Node>
 								</Node>
@@ -1048,7 +1041,7 @@
 					<data:Petal.Width>1.3</data:Petal.Width>
 					<data:probability_setosa>0.09114865605160963</data:probability_setosa>
 					<data:probability_versicolor>0.8174831551126884</data:probability_versicolor>
-					<data:probability_virginica>0.0913681888357019</data:probability_virginica>
+					<data:probability_virginica>0.09136818883570186</data:probability_virginica>
 				</row>
 				<row>
 					<data:Sepal.Length>5.6</data:Sepal.Length>
@@ -1057,16 +1050,16 @@
 					<data:Petal.Width>1.3</data:Petal.Width>
 					<data:probability_setosa>0.09113558955875237</data:probability_setosa>
 					<data:probability_versicolor>0.8174949080114198</data:probability_versicolor>
-					<data:probability_virginica>0.09136950242982789</data:probability_virginica>
+					<data:probability_virginica>0.09136950242982785</data:probability_virginica>
 				</row>
 				<row>
 					<data:Sepal.Length>5.1</data:Sepal.Length>
 					<data:Sepal.Width>3.7</data:Sepal.Width>
 					<data:Petal.Length>1.5</data:Petal.Length>
 					<data:Petal.Width>0.4</data:Petal.Width>
-					<data:probability_setosa>0.8236125260956297</data:probability_setosa>
-					<data:probability_versicolor>0.08820306591336757</data:probability_versicolor>
-					<data:probability_virginica>0.08818440799100256</data:probability_virginica>
+					<data:probability_setosa>0.8236125260956298</data:probability_setosa>
+					<data:probability_versicolor>0.08820306591336759</data:probability_versicolor>
+					<data:probability_virginica>0.08818440799100254</data:probability_virginica>
 				</row>
 			</InlineTable>
 		</ModelVerification>

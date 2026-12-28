@@ -104,8 +104,18 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateDecisionTreeAuditCat() throws Exception {
+		evaluate(DECISION_TREE, AUDIT + "Cat");
+	}
+
+	@Test
 	public void evaluateDecisionTreeAuditNA() throws Exception {
 		evaluate(DECISION_TREE, AUDIT_NA);
+	}
+
+	@Test
+	public void evaluateDecisionTreeAuditCatNA() throws Exception {
+		evaluate(DECISION_TREE, AUDIT + "CatNA");
 	}
 
 	@Test
@@ -184,6 +194,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	}
 
 	@Test
+	public void evaluateRandomForestAuditCat() throws Exception {
+		evaluate(RANDOM_FOREST, AUDIT + "Cat");
+	}
+
+	@Test
 	public void evaluateProbabilisticRandomForestAudit() throws Exception {
 		evaluate("ProbabilisticRandomForest", AUDIT);
 	}
@@ -191,6 +206,11 @@ public class ClassificationTest extends TranspilerBatchTest implements Algorithm
 	@Test
 	public void evaluateRandomForestAuditNA() throws Exception {
 		evaluate(RANDOM_FOREST, AUDIT_NA);
+	}
+
+	@Test
+	public void evaluateRandomForestAuditCatNA() throws Exception {
+		evaluate(RANDOM_FOREST, AUDIT + "CatNA");
 	}
 
 	@Test

@@ -18,6 +18,10 @@
  */
 package org.jpmml.transpiler.testing;
 
+import java.util.function.Predicate;
+
+import com.google.common.base.Equivalence;
+import org.jpmml.evaluator.ResultField;
 import org.jpmml.evaluator.testing.FloatEquivalence;
 import org.jpmml.evaluator.testing.PMMLEquivalence;
 import org.junit.jupiter.api.Test;
@@ -26,6 +30,28 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 
 	public RegressionTest(){
 		super(new PMMLEquivalence(1e-13, 1e-13));
+	}
+
+	@Override
+	public TranspilerBatch createBatch(String algorithm, String dataset, Predicate<ResultField> columnFilter, Equivalence<Object> equivalence){
+		TranspilerBatch result = new TranspilerBatch(algorithm, dataset, columnFilter, equivalence){
+
+			@Override
+			public RegressionTest getArchiveBatchTest(){
+				return RegressionTest.this;
+			}
+
+			@Override
+			public String getInputCsvPath(){
+				String path = super.getInputCsvPath();
+
+				path = path.replace("Cat", "");
+
+				return path;
+			}
+		};
+
+		return result;
 	}
 
 	@Test
@@ -39,8 +65,18 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateDecisionTreeAutoCat() throws Exception {
+		evaluate(DECISION_TREE, AUTO + "Cat");
+	}
+
+	@Test
 	public void evaluateDecisionTreeAutoNA() throws Exception {
 		evaluate(DECISION_TREE, AUTO_NA);
+	}
+
+	@Test
+	public void evaluateDecisionTreeAutoCatNA() throws Exception {
+		evaluate(DECISION_TREE, AUTO + "CatNA");
 	}
 
 	@Test
@@ -129,8 +165,18 @@ public class RegressionTest extends TranspilerBatchTest implements Algorithms, D
 	}
 
 	@Test
+	public void evaluateRandomForestAutoCat() throws Exception {
+		evaluate(RANDOM_FOREST, AUTO + "Cat");
+	}
+
+	@Test
 	public void evaluateRandomForestAutoNA() throws Exception {
 		evaluate(RANDOM_FOREST, AUTO_NA);
+	}
+
+	@Test
+	public void evaluateRandomForestAutoCatNA() throws Exception {
+		evaluate(RANDOM_FOREST, AUTO + "CatNA");
 	}
 
 	@Test

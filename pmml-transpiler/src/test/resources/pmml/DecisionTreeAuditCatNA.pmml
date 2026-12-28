@@ -1,0 +1,971 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
+	<Header>
+		<Application name="SkLearn2PMML package" version="0.135.0"/>
+		<Timestamp>2026-12-28T17:50:54Z</Timestamp>
+	</Header>
+	<DataDictionary>
+		<DataField name="Adjusted" optype="categorical" dataType="integer">
+			<Value value="0"/>
+			<Value value="1"/>
+		</DataField>
+		<DataField name="Employment" optype="categorical" dataType="string">
+			<Value value="Consultant"/>
+			<Value value="PSFederal"/>
+			<Value value="PSLocal"/>
+			<Value value="PSState"/>
+			<Value value="Private"/>
+			<Value value="SelfEmp"/>
+			<Value value="Volunteer"/>
+		</DataField>
+		<DataField name="Education" optype="categorical" dataType="string">
+			<Value value="Associate"/>
+			<Value value="Bachelor"/>
+			<Value value="College"/>
+			<Value value="Doctorate"/>
+			<Value value="HSgrad"/>
+			<Value value="Master"/>
+			<Value value="Preschool"/>
+			<Value value="Professional"/>
+			<Value value="Vocational"/>
+			<Value value="Yr10"/>
+			<Value value="Yr11"/>
+			<Value value="Yr12"/>
+			<Value value="Yr1t4"/>
+			<Value value="Yr5t6"/>
+			<Value value="Yr7t8"/>
+			<Value value="Yr9"/>
+		</DataField>
+		<DataField name="Marital" optype="categorical" dataType="string">
+			<Value value="Absent"/>
+			<Value value="Divorced"/>
+			<Value value="Married"/>
+			<Value value="Married-spouse-absent"/>
+			<Value value="Unmarried"/>
+			<Value value="Widowed"/>
+		</DataField>
+		<DataField name="Occupation" optype="categorical" dataType="string">
+			<Value value="Cleaner"/>
+			<Value value="Clerical"/>
+			<Value value="Executive"/>
+			<Value value="Farming"/>
+			<Value value="Home"/>
+			<Value value="Machinist"/>
+			<Value value="Military"/>
+			<Value value="Professional"/>
+			<Value value="Protective"/>
+			<Value value="Repair"/>
+			<Value value="Sales"/>
+			<Value value="Service"/>
+			<Value value="Support"/>
+			<Value value="Transport"/>
+		</DataField>
+		<DataField name="Gender" optype="categorical" dataType="string">
+			<Value value="Female"/>
+			<Value value="Male"/>
+		</DataField>
+		<DataField name="Age" optype="continuous" dataType="float"/>
+		<DataField name="Income" optype="continuous" dataType="float"/>
+		<DataField name="Hours" optype="continuous" dataType="float"/>
+	</DataDictionary>
+	<TreeModel functionName="classification" algorithmName="sklearn.tree._classes.DecisionTreeClassifier" noTrueChildStrategy="returnLastPrediction">
+		<MiningSchema>
+			<MiningField name="Adjusted" usageType="target"/>
+			<MiningField name="Employment" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Education" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Marital" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Occupation" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Gender" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Age" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Income" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+			<MiningField name="Hours" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
+		</MiningSchema>
+		<Output>
+			<OutputField name="probability(0)" optype="continuous" dataType="double" feature="probability" value="0"/>
+			<OutputField name="probability(1)" optype="continuous" dataType="double" feature="probability" value="1"/>
+		</Output>
+		<Node score="0" recordCount="8">
+			<True/>
+			<ScoreDistribution value="0" recordCount="8"/>
+			<ScoreDistribution value="1" recordCount="0"/>
+			<Node score="0" recordCount="49">
+				<SimpleSetPredicate field="Marital" booleanOperator="isIn">
+					<Array type="string">Absent Unmarried Widowed</Array>
+				</SimpleSetPredicate>
+				<ScoreDistribution value="0" recordCount="49"/>
+				<ScoreDistribution value="1" recordCount="0"/>
+				<Node score="0" recordCount="116">
+					<SimplePredicate field="Income" operator="greaterThan" value="146178.61"/>
+					<ScoreDistribution value="0" recordCount="116"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+				</Node>
+				<Node score="0" recordCount="8">
+					<SimplePredicate field="Hours" operator="greaterThan" value="35.27411"/>
+					<ScoreDistribution value="0" recordCount="7"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="33">
+						<SimpleSetPredicate field="Education" booleanOperator="isIn">
+							<Array type="string">Bachelor HSgrad Master Preschool Vocational Yr11 Yr12 Yr9</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="33"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+						<Node score="0" recordCount="8">
+							<SimplePredicate field="Hours" operator="greaterThan" value="42.65588"/>
+							<ScoreDistribution value="0" recordCount="6"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+							<Node score="0" recordCount="15">
+								<SimplePredicate field="Age" operator="greaterThan" value="28.510786"/>
+								<ScoreDistribution value="0" recordCount="10"/>
+								<ScoreDistribution value="1" recordCount="5"/>
+							</Node>
+							<Node score="0" recordCount="9">
+								<SimplePredicate field="Gender" operator="equal" value="Male"/>
+								<ScoreDistribution value="0" recordCount="8"/>
+								<ScoreDistribution value="1" recordCount="1"/>
+							</Node>
+						</Node>
+						<Node score="0" recordCount="14">
+							<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+								<Array type="string">Consultant PSFederal Private SelfEmp</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="12"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+							<Node score="0" recordCount="12">
+								<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+									<Array type="string">Clerical Executive Home Repair Sales Support</Array>
+								</SimpleSetPredicate>
+								<ScoreDistribution value="0" recordCount="10"/>
+								<ScoreDistribution value="1" recordCount="2"/>
+								<Node score="0" recordCount="7">
+									<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+										<Array type="string">Home Repair Sales</Array>
+									</SimpleSetPredicate>
+									<ScoreDistribution value="0" recordCount="4"/>
+									<ScoreDistribution value="1" recordCount="3"/>
+								</Node>
+							</Node>
+							<Node score="0" recordCount="9">
+								<SimplePredicate field="Age" operator="lessOrEqual" value="53.921288"/>
+								<ScoreDistribution value="0" recordCount="9"/>
+								<ScoreDistribution value="1" recordCount="0"/>
+								<Node score="0" recordCount="8">
+									<SimpleSetPredicate field="Education" booleanOperator="isIn">
+										<Array type="string">Bachelor Master Vocational Yr11 Yr9</Array>
+									</SimpleSetPredicate>
+									<ScoreDistribution value="0" recordCount="7"/>
+									<ScoreDistribution value="1" recordCount="1"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="32">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Cleaner Clerical Executive Machinist Military Professional Repair Sales Transport</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="32"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+						<Node score="0" recordCount="24">
+							<SimpleSetPredicate field="Education" booleanOperator="isIn">
+								<Array type="string">College Doctorate Yr10 Yr1t4 Yr5t6</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="24"/>
+							<ScoreDistribution value="1" recordCount="0"/>
+							<Node score="0" recordCount="9">
+								<SimplePredicate field="Hours" operator="greaterThan" value="43.00634"/>
+								<ScoreDistribution value="0" recordCount="8"/>
+								<ScoreDistribution value="1" recordCount="1"/>
+							</Node>
+						</Node>
+						<Node score="0" recordCount="7">
+							<SimpleSetPredicate field="Marital" booleanOperator="isIn">
+								<Array type="string">Unmarried Widowed</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="5"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+						</Node>
+						<Node score="0" recordCount="9">
+							<SimplePredicate field="Education" operator="isNotMissing"/>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="31">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSState Private SelfEmp Volunteer</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="31"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+					<Node score="0" recordCount="7">
+						<SimplePredicate field="Gender" operator="equal" value="Female"/>
+						<ScoreDistribution value="0" recordCount="7"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="99">
+					<SimplePredicate field="Hours" operator="greaterThan" value="5.5858517"/>
+					<ScoreDistribution value="0" recordCount="99"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+				</Node>
+				<Node score="0" recordCount="8">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Associate Bachelor Preschool Professional Vocational Yr10 Yr11 Yr12 Yr5t6 Yr7t8</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="7"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="7">
+						<SimplePredicate field="Gender" operator="equal" value="Male"/>
+						<ScoreDistribution value="0" recordCount="4"/>
+						<ScoreDistribution value="1" recordCount="3"/>
+						<Node score="0" recordCount="8">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="119182.8"/>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="1"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="8">
+						<SimplePredicate field="Gender" operator="isNotMissing"/>
+						<ScoreDistribution value="0" recordCount="8"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="13">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Doctorate HSgrad Master Yr9</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="13"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+					<Node score="0" recordCount="7">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSFederal PSState Private</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="7"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+						<Node score="0" recordCount="11">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="51.97963"/>
+							<ScoreDistribution value="0" recordCount="8"/>
+							<ScoreDistribution value="1" recordCount="3"/>
+						</Node>
+					</Node>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="13">
+				<SimpleSetPredicate field="Marital" booleanOperator="isIn">
+					<Array type="string">Divorced Married-spouse-absent</Array>
+				</SimpleSetPredicate>
+				<ScoreDistribution value="0" recordCount="11"/>
+				<ScoreDistribution value="1" recordCount="2"/>
+				<Node score="0" recordCount="9">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Cleaner Home Machinist Repair Sales Service Support Transport</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="8"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="54">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSFederal Private SelfEmp Volunteer</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="54"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+					<Node score="0" recordCount="12">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="164340.4"/>
+						<ScoreDistribution value="0" recordCount="12"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+						<Node score="0" recordCount="8">
+							<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+								<Array type="string">Home Machinist Repair Sales</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="1"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="9">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Executive Farming Military Professional Protective</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="3"/>
+					<Node score="0" recordCount="9">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Executive Farming Military</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="7"/>
+						<ScoreDistribution value="1" recordCount="2"/>
+						<Node score="0" recordCount="10">
+							<SimplePredicate field="Gender" operator="equal" value="Female"/>
+							<ScoreDistribution value="0" recordCount="10"/>
+							<ScoreDistribution value="1" recordCount="0"/>
+						</Node>
+						<Node score="0" recordCount="7">
+							<SimplePredicate field="Hours" operator="greaterThan" value="41.204166"/>
+							<ScoreDistribution value="0" recordCount="5"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="8">
+						<SimplePredicate field="Hours" operator="greaterThan" value="35.137207"/>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="3"/>
+						<Node score="0" recordCount="9">
+							<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+								<Array type="string">PSFederal PSState Private SelfEmp Volunteer</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="8"/>
+							<ScoreDistribution value="1" recordCount="1"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="36">
+					<SimplePredicate field="Occupation" operator="isNotMissing"/>
+					<ScoreDistribution value="0" recordCount="36"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+				</Node>
+				<Node score="0" recordCount="25">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="49.11215"/>
+					<ScoreDistribution value="0" recordCount="25"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+				</Node>
+				<Node score="0" recordCount="10">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="91.75037"/>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="4"/>
+				</Node>
+			</Node>
+			<Node score="1" recordCount="8">
+				<SimplePredicate field="Marital" operator="isNotMissing"/>
+				<ScoreDistribution value="0" recordCount="2"/>
+				<ScoreDistribution value="1" recordCount="6"/>
+				<Node score="1" recordCount="12">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Bachelor College Professional Vocational</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="5"/>
+					<ScoreDistribution value="1" recordCount="7"/>
+					<Node score="1" recordCount="10">
+						<SimplePredicate field="Education" operator="equal" value="College"/>
+						<ScoreDistribution value="0" recordCount="3"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+						<Node score="0" recordCount="7">
+							<SimplePredicate field="Gender" operator="equal" value="Male"/>
+							<ScoreDistribution value="0" recordCount="6"/>
+							<ScoreDistribution value="1" recordCount="1"/>
+							<Node score="0" recordCount="10">
+								<SimplePredicate field="Age" operator="lessOrEqual" value="72.80871"/>
+								<ScoreDistribution value="0" recordCount="7"/>
+								<ScoreDistribution value="1" recordCount="3"/>
+								<Node score="1" recordCount="8">
+									<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+										<Array type="string">Machinist Protective Sales Support</Array>
+									</SimpleSetPredicate>
+									<ScoreDistribution value="0" recordCount="2"/>
+									<ScoreDistribution value="1" recordCount="6"/>
+								</Node>
+								<Node score="1" recordCount="12">
+									<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+										<Array type="string">Clerical Home Military Professional Repair</Array>
+									</SimpleSetPredicate>
+									<ScoreDistribution value="0" recordCount="4"/>
+									<ScoreDistribution value="1" recordCount="8"/>
+								</Node>
+								<Node score="0" recordCount="7">
+									<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+										<Array type="string">Executive Farming</Array>
+									</SimpleSetPredicate>
+									<ScoreDistribution value="0" recordCount="4"/>
+									<ScoreDistribution value="1" recordCount="3"/>
+								</Node>
+								<Node score="0" recordCount="7">
+									<SimplePredicate field="Age" operator="greaterThan" value="43.371"/>
+									<ScoreDistribution value="0" recordCount="5"/>
+									<ScoreDistribution value="1" recordCount="2"/>
+								</Node>
+							</Node>
+							<Node score="0" recordCount="11">
+								<SimplePredicate field="Hours" operator="lessOrEqual" value="43.81639"/>
+								<ScoreDistribution value="0" recordCount="8"/>
+								<ScoreDistribution value="1" recordCount="3"/>
+							</Node>
+						</Node>
+						<Node score="0" recordCount="10">
+							<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+								<Array type="string">Cleaner Clerical Executive Machinist Military Professional Sales Service Support Transport</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="8"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+							<Node score="1" recordCount="11">
+								<SimplePredicate field="Hours" operator="greaterThan" value="38.117973"/>
+								<ScoreDistribution value="0" recordCount="5"/>
+								<ScoreDistribution value="1" recordCount="6"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="17">
+						<SimplePredicate field="Education" operator="equal" value="Vocational"/>
+						<ScoreDistribution value="0" recordCount="10"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+					</Node>
+					<Node score="1" recordCount="9">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">Consultant PSFederal PSLocal PSState SelfEmp</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="4"/>
+						<ScoreDistribution value="1" recordCount="5"/>
+						<Node score="0" recordCount="10">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="105852.164"/>
+							<ScoreDistribution value="0" recordCount="6"/>
+							<ScoreDistribution value="1" recordCount="4"/>
+							<Node score="0" recordCount="8">
+								<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+									<Array type="string">PSFederal PSLocal</Array>
+								</SimpleSetPredicate>
+								<ScoreDistribution value="0" recordCount="5"/>
+								<ScoreDistribution value="1" recordCount="3"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="8">
+						<SimplePredicate field="Hours" operator="greaterThan" value="44.371216"/>
+						<ScoreDistribution value="0" recordCount="1"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+						<Node score="1" recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="17750.492"/>
+							<ScoreDistribution value="0" recordCount="1"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+							<Node score="1" recordCount="12">
+								<SimplePredicate field="Employment" operator="isNotMissing"/>
+								<ScoreDistribution value="0" recordCount="4"/>
+								<ScoreDistribution value="1" recordCount="8"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="11">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="83088.5"/>
+						<ScoreDistribution value="0" recordCount="3"/>
+						<ScoreDistribution value="1" recordCount="8"/>
+						<Node score="0" recordCount="10">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="34.29028"/>
+							<ScoreDistribution value="0" recordCount="5"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+						</Node>
+						<Node score="1" recordCount="10">
+							<SimplePredicate field="Employment" operator="isNotMissing"/>
+							<ScoreDistribution value="0" recordCount="2"/>
+							<ScoreDistribution value="1" recordCount="8"/>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="12">
+						<SimplePredicate field="Hours" operator="greaterThan" value="35.100468"/>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+					</Node>
+				</Node>
+				<Node score="1" recordCount="11">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Clerical Executive Protective Sales Service Support</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="5"/>
+					<ScoreDistribution value="1" recordCount="6"/>
+					<Node score="1" recordCount="9">
+						<SimpleSetPredicate field="Education" booleanOperator="isIn">
+							<Array type="string">Associate Doctorate HSgrad Yr12</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="2"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+						<Node score="0" recordCount="10">
+							<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+								<Array type="string">Consultant PSFederal PSLocal Private</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="5"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+							<Node score="0" recordCount="14">
+								<SimplePredicate field="Hours" operator="lessOrEqual" value="46.961357"/>
+								<ScoreDistribution value="0" recordCount="13"/>
+								<ScoreDistribution value="1" recordCount="1"/>
+								<Node score="0" recordCount="13">
+									<SimplePredicate field="Gender" operator="equal" value="Male"/>
+									<ScoreDistribution value="0" recordCount="12"/>
+									<ScoreDistribution value="1" recordCount="1"/>
+								</Node>
+							</Node>
+							<Node score="0" recordCount="7">
+								<SimplePredicate field="Hours" operator="greaterThan" value="48.16044"/>
+								<ScoreDistribution value="0" recordCount="4"/>
+								<ScoreDistribution value="1" recordCount="3"/>
+							</Node>
+						</Node>
+						<Node score="1" recordCount="9">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="57212.383"/>
+							<ScoreDistribution value="0" recordCount="4"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="37.31418"/>
+						<ScoreDistribution value="0" recordCount="6"/>
+						<ScoreDistribution value="1" recordCount="1"/>
+						<Node score="1" recordCount="11">
+							<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+								<Array type="string">Private SelfEmp Volunteer</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="5"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="7">
+						<SimpleSetPredicate field="Education" booleanOperator="isIn">
+							<Array type="string">Master Yr11 Yr1t4 Yr5t6 Yr7t8 Yr9</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="1"/>
+						<ScoreDistribution value="1" recordCount="6"/>
+						<Node score="1" recordCount="9">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="46.317783"/>
+							<ScoreDistribution value="0" recordCount="3"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="8">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Clerical Sales Service</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="4"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+						<Node score="1" recordCount="11">
+							<SimplePredicate field="Age" operator="greaterThan" value="42.69494"/>
+							<ScoreDistribution value="0" recordCount="4"/>
+							<ScoreDistribution value="1" recordCount="7"/>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="9">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSFederal PSLocal Private SelfEmp</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="1"/>
+						<ScoreDistribution value="1" recordCount="8"/>
+						<Node score="1" recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="18372.328"/>
+							<ScoreDistribution value="0" recordCount="2"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="7">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Associate Doctorate HSgrad Yr10 Yr11 Yr12 Yr1t4 Yr7t8 Yr9</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="19">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Farming Home Military Professional Repair</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="12"/>
+						<ScoreDistribution value="1" recordCount="7"/>
+						<Node score="0" recordCount="13">
+							<SimplePredicate field="Age" operator="greaterThan" value="38.375317"/>
+							<ScoreDistribution value="0" recordCount="8"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+							<Node score="0" recordCount="12">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="37132.62"/>
+								<ScoreDistribution value="0" recordCount="10"/>
+								<ScoreDistribution value="1" recordCount="2"/>
+							</Node>
+						</Node>
+						<Node score="1" recordCount="8">
+							<SimpleSetPredicate field="Education" booleanOperator="isIn">
+								<Array type="string">Associate Doctorate Yr11 Yr1t4 Yr9</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="3"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="21">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="41.85112"/>
+						<ScoreDistribution value="0" recordCount="21"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+						<Node score="0" recordCount="13">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="46956.11"/>
+							<ScoreDistribution value="0" recordCount="11"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+							<Node score="0" recordCount="7">
+								<SimpleSetPredicate field="Education" booleanOperator="isIn">
+									<Array type="string">Associate Doctorate Yr10 Yr1t4 Yr7t8</Array>
+								</SimpleSetPredicate>
+								<ScoreDistribution value="0" recordCount="6"/>
+								<ScoreDistribution value="1" recordCount="1"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="13">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="39209.293"/>
+						<ScoreDistribution value="0" recordCount="9"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+						<Node score="0" recordCount="7">
+							<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+								<Array type="string">Machinist Transport</Array>
+							</SimpleSetPredicate>
+							<ScoreDistribution value="0" recordCount="6"/>
+							<ScoreDistribution value="1" recordCount="1"/>
+						</Node>
+						<Node score="0" recordCount="12">
+							<SimplePredicate field="Age" operator="greaterThan" value="36.006218"/>
+							<ScoreDistribution value="0" recordCount="6"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="18">
+						<SimplePredicate field="Gender" operator="isNotMissing"/>
+						<ScoreDistribution value="0" recordCount="14"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="10">
+					<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+						<Array type="string">Consultant PSFederal PSLocal PSState SelfEmp</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="4"/>
+					<Node score="1" recordCount="14">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Professional Repair</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="3"/>
+						<ScoreDistribution value="1" recordCount="11"/>
+						<Node score="1" recordCount="7">
+							<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+							<ScoreDistribution value="0" recordCount="2"/>
+							<ScoreDistribution value="1" recordCount="5"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="9">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSLocal PSState SelfEmp</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="9">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Farming Home Professional Repair</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="5"/>
+					<ScoreDistribution value="1" recordCount="4"/>
+					<Node score="0" recordCount="12">
+						<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+						<ScoreDistribution value="0" recordCount="8"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+						<Node score="0" recordCount="9">
+							<SimplePredicate field="Hours" operator="greaterThan" value="43.790253"/>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="2"/>
+						</Node>
+					</Node>
+					<Node score="1" recordCount="19">
+						<SimplePredicate field="Employment" operator="isNotMissing"/>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="14"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="13">
+					<SimplePredicate field="Age" operator="lessOrEqual" value="36.072647"/>
+					<ScoreDistribution value="0" recordCount="13"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+					<Node score="0" recordCount="12">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="32.000607"/>
+						<ScoreDistribution value="0" recordCount="9"/>
+						<ScoreDistribution value="1" recordCount="3"/>
+					</Node>
+				</Node>
+				<Node score="1" recordCount="7">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Master Preschool</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="0"/>
+					<ScoreDistribution value="1" recordCount="7"/>
+				</Node>
+				<Node score="0" recordCount="9">
+					<SimplePredicate field="Employment" operator="equal" value="Private"/>
+					<ScoreDistribution value="0" recordCount="7"/>
+					<ScoreDistribution value="1" recordCount="2"/>
+					<Node score="0" recordCount="13">
+						<SimplePredicate field="Gender" operator="equal" value="Male"/>
+						<ScoreDistribution value="0" recordCount="8"/>
+						<ScoreDistribution value="1" recordCount="5"/>
+						<Node score="0" recordCount="11">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="57.254074"/>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="4"/>
+						</Node>
+					</Node>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="56">
+				<SimplePredicate field="Age" operator="lessOrEqual" value="24.091871"/>
+				<ScoreDistribution value="0" recordCount="56"/>
+				<ScoreDistribution value="1" recordCount="0"/>
+			</Node>
+			<Node score="0" recordCount="11">
+				<SimplePredicate field="Age" operator="greaterThan" value="34.551907"/>
+				<ScoreDistribution value="0" recordCount="6"/>
+				<ScoreDistribution value="1" recordCount="5"/>
+				<Node score="0" recordCount="7">
+					<SimplePredicate field="Age" operator="greaterThan" value="60.819748"/>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="7">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">PSLocal Private SelfEmp Volunteer</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="7"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node score="1" recordCount="9">
+					<SimplePredicate field="Age" operator="greaterThan" value="49.16519"/>
+					<ScoreDistribution value="0" recordCount="3"/>
+					<ScoreDistribution value="1" recordCount="6"/>
+					<Node score="1" recordCount="14">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Clerical Executive Farming Sales Support</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="9"/>
+					</Node>
+					<Node score="0" recordCount="13">
+						<SimpleSetPredicate field="Education" booleanOperator="isIn">
+							<Array type="string">Associate Doctorate HSgrad Preschool Vocational Yr11 Yr1t4 Yr5t6 Yr7t8 Yr9</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="11"/>
+						<ScoreDistribution value="1" recordCount="2"/>
+					</Node>
+					<Node score="0" recordCount="12">
+						<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+							<Array type="string">Consultant Private SelfEmp Volunteer</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="8"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="14">
+					<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+						<Array type="string">Consultant PSLocal PSState</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="7"/>
+					<ScoreDistribution value="1" recordCount="7"/>
+				</Node>
+				<Node score="0" recordCount="10">
+					<SimpleSetPredicate field="Employment" booleanOperator="isIn">
+						<Array type="string">PSFederal SelfEmp</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="9"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+				</Node>
+				<Node score="0" recordCount="11">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Cleaner Clerical Farming Machinist Military Professional Protective Repair Service Support Transport</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="9"/>
+					<ScoreDistribution value="1" recordCount="2"/>
+					<Node score="0" recordCount="8">
+						<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+							<Array type="string">Clerical Farming Military Professional Repair</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="4"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+						<Node score="0" recordCount="13">
+							<SimplePredicate field="Employment" operator="equal" value="Private"/>
+							<ScoreDistribution value="0" recordCount="10"/>
+							<ScoreDistribution value="1" recordCount="3"/>
+						</Node>
+					</Node>
+					<Node score="0" recordCount="12">
+						<SimplePredicate field="Employment" operator="equal" value="Private"/>
+						<ScoreDistribution value="0" recordCount="12"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+				</Node>
+				<Node score="1" recordCount="9">
+					<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+						<Array type="string">Executive Home</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="4"/>
+					<ScoreDistribution value="1" recordCount="5"/>
+					<Node score="1" recordCount="7">
+						<SimplePredicate field="Age" operator="greaterThan" value="42.17063"/>
+						<ScoreDistribution value="0" recordCount="3"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="12">
+					<SimplePredicate field="Employment" operator="equal" value="Private"/>
+					<ScoreDistribution value="0" recordCount="11"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="39.558838"/>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="2"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="11">
+				<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+					<Array type="string">Clerical Farming Home Military Protective Sales Service Support</Array>
+				</SimpleSetPredicate>
+				<ScoreDistribution value="0" recordCount="10"/>
+				<ScoreDistribution value="1" recordCount="1"/>
+				<Node score="0" recordCount="11">
+					<SimplePredicate field="Income" operator="lessOrEqual" value="44300.76"/>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="5"/>
+					<Node score="0" recordCount="8">
+						<SimplePredicate field="Hours" operator="lessOrEqual" value="50.731155"/>
+						<ScoreDistribution value="0" recordCount="6"/>
+						<ScoreDistribution value="1" recordCount="2"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="9">
+					<SimplePredicate field="Gender" operator="equal" value="Male"/>
+					<ScoreDistribution value="0" recordCount="9"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+					<Node score="0" recordCount="8">
+						<SimplePredicate field="Hours" operator="greaterThan" value="41.66001"/>
+						<ScoreDistribution value="0" recordCount="7"/>
+						<ScoreDistribution value="1" recordCount="1"/>
+					</Node>
+					<Node score="0" recordCount="7">
+						<SimplePredicate field="Age" operator="lessOrEqual" value="29.633781"/>
+						<ScoreDistribution value="0" recordCount="4"/>
+						<ScoreDistribution value="1" recordCount="3"/>
+					</Node>
+				</Node>
+				<Node score="0" recordCount="28">
+					<SimplePredicate field="Hours" operator="greaterThan" value="30.29354"/>
+					<ScoreDistribution value="0" recordCount="28"/>
+					<ScoreDistribution value="1" recordCount="0"/>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="8">
+				<SimpleSetPredicate field="Occupation" booleanOperator="isIn">
+					<Array type="string">Executive Professional</Array>
+				</SimpleSetPredicate>
+				<ScoreDistribution value="0" recordCount="7"/>
+				<ScoreDistribution value="1" recordCount="1"/>
+				<Node score="0" recordCount="11">
+					<SimplePredicate field="Employment" operator="isNotMissing"/>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="5"/>
+					<Node score="0" recordCount="9">
+						<SimpleSetPredicate field="Education" booleanOperator="isIn">
+							<Array type="string">Bachelor Doctorate HSgrad Preschool Yr12 Yr1t4 Yr5t6 Yr7t8 Yr9</Array>
+						</SimpleSetPredicate>
+						<ScoreDistribution value="0" recordCount="5"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+						<Node score="1" recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="85658.76"/>
+							<ScoreDistribution value="0" recordCount="1"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+						</Node>
+					</Node>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="13">
+				<SimplePredicate field="Age" operator="lessOrEqual" value="33.142193"/>
+				<ScoreDistribution value="0" recordCount="13"/>
+				<ScoreDistribution value="1" recordCount="0"/>
+				<Node score="0" recordCount="10">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">College Doctorate Professional Yr11 Yr1t4 Yr5t6 Yr9</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="8"/>
+					<ScoreDistribution value="1" recordCount="2"/>
+				</Node>
+				<Node score="0" recordCount="7">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Bachelor HSgrad Preschool Vocational Yr10</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="6"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+					<Node score="0" recordCount="9">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="79940.086"/>
+						<ScoreDistribution value="0" recordCount="9"/>
+						<ScoreDistribution value="1" recordCount="0"/>
+					</Node>
+				</Node>
+			</Node>
+			<Node score="1" recordCount="10">
+				<SimplePredicate field="Gender" operator="equal" value="Male"/>
+				<ScoreDistribution value="0" recordCount="4"/>
+				<ScoreDistribution value="1" recordCount="6"/>
+				<Node score="0" recordCount="8">
+					<SimpleSetPredicate field="Education" booleanOperator="isIn">
+						<Array type="string">Associate College Doctorate Master Yr10 Yr11 Yr1t4 Yr7t8</Array>
+					</SimpleSetPredicate>
+					<ScoreDistribution value="0" recordCount="7"/>
+					<ScoreDistribution value="1" recordCount="1"/>
+				</Node>
+				<Node score="0" recordCount="11">
+					<SimplePredicate field="Hours" operator="lessOrEqual" value="49.364925"/>
+					<ScoreDistribution value="0" recordCount="9"/>
+					<ScoreDistribution value="1" recordCount="2"/>
+				</Node>
+			</Node>
+			<Node score="0" recordCount="14">
+				<SimplePredicate field="Income" operator="lessOrEqual" value="232905.39"/>
+				<ScoreDistribution value="0" recordCount="12"/>
+				<ScoreDistribution value="1" recordCount="2"/>
+			</Node>
+		</Node>
+		<ModelVerification recordCount="3">
+			<VerificationFields>
+				<VerificationField field="Age" column="data:Age"/>
+				<VerificationField field="Employment" column="data:Employment"/>
+				<VerificationField field="Education" column="data:Education"/>
+				<VerificationField field="Marital" column="data:Marital"/>
+				<VerificationField field="Occupation" column="data:Occupation"/>
+				<VerificationField field="Income" column="data:Income"/>
+				<VerificationField field="Gender" column="data:Gender"/>
+				<VerificationField field="Hours" column="data:Hours"/>
+				<VerificationField field="probability(0)" column="data:probability_0" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+				<VerificationField field="probability(1)" column="data:probability_1" precision="1.0E-13" zeroThreshold="1.0E-13"/>
+			</VerificationFields>
+			<InlineTable>
+				<row>
+					<data:Age>60</data:Age>
+					<data:Employment>PSState</data:Employment>
+					<data:Education>Master</data:Education>
+					<data:Marital>Married</data:Marital>
+					<data:Occupation>Professional</data:Occupation>
+					<data:Income>25719.5</data:Income>
+					<data:Gender>Male</data:Gender>
+					<data:probability_0>0.21428571428571427</data:probability_0>
+					<data:probability_1>0.7857142857142857</data:probability_1>
+				</row>
+				<row>
+					<data:Age>65</data:Age>
+					<data:Employment>PSState</data:Employment>
+					<data:Education>HSgrad</data:Education>
+					<data:Marital>Married</data:Marital>
+					<data:Occupation>Clerical</data:Occupation>
+					<data:Income>49027.46</data:Income>
+					<data:Gender>Male</data:Gender>
+					<data:Hours>40.0</data:Hours>
+					<data:probability_0>0.4444444444444444</data:probability_0>
+					<data:probability_1>0.5555555555555556</data:probability_1>
+				</row>
+				<row>
+					<data:Age>40</data:Age>
+					<data:Employment>Private</data:Employment>
+					<data:Education>College</data:Education>
+					<data:Marital>Married</data:Marital>
+					<data:Income>58086.76</data:Income>
+					<data:Gender>Male</data:Gender>
+					<data:Hours>55.0</data:Hours>
+					<data:probability_0>0.7</data:probability_0>
+					<data:probability_1>0.3</data:probability_1>
+				</row>
+			</InlineTable>
+		</ModelVerification>
+	</TreeModel>
+</PMML>

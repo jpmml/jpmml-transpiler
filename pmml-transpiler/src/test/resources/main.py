@@ -143,6 +143,28 @@ if "Audit" in datasets:
 	build_audit(SelectFirstClassifier([("private", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['Consultant', 'Private', 'SelfEmp']"), ("public", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['PSFederal', 'PSLocal', 'PSState', 'Volunteer']")]), "SelectFirstAudit")
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAudit", compact = True, input_float = True)
 
+def build_audit_cat(classifier, name, **pmml_options):
+	cat_columns = ["Employment", "Education", "Marital", "Occupation", "Gender"]
+	cont_columns = ["Age", "Income", "Hours"]
+	cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	cont_mappings = [([cont_column], cont_domain(name)) for cont_column in cont_columns]
+	mapper = DataFrameMapper(cat_mappings + cont_mappings, input_df = True, df_out = True)
+	pipeline = PMMLPipeline([
+		("mapper", mapper),
+		("classifier", classifier)
+	])
+	pipeline.fit(audit_X, audit_y)
+	pipeline.verify(audit_X.sample(n = 3, random_state = 13))
+	pipeline.configure(**pmml_options)
+	store_pmml(pipeline, name)
+	adjusted = DataFrame(pipeline.predict(audit_X), columns = ["Adjusted"])
+	adjusted_proba = DataFrame(pipeline.predict_proba(audit_X), columns = ["probability(0)", "probability(1)"])
+	store_csv(pandas.concat((adjusted, adjusted_proba), axis = 1), name)
+
+if "Audit" in datasets:
+	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCat")
+	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCat")
+
 def build_multi_audit(classifier, name, **pmml_options):
 	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
 	cont_columns = ["Age", "Income", "Hours"]
@@ -214,6 +236,10 @@ if "Audit" in datasets:
 	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAuditNA", allow_missing = True)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuditNA", compact = True, input_float = True)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuditNA", compact = True, input_float = True)
+
+if "Audit" in datasets:
+	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCatNA", allow_missing = True)
+	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCatNA", allow_missing = True)
 
 def load_sentiment(name):
 	df = load_csv(name)
@@ -443,6 +469,27 @@ if "Auto" in datasets:
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuto", compact = True, input_float = True)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuto", compact = True, input_float = True)
 
+def build_auto_cat(regressor, name, **pmml_options):
+	cat_columns = ["cylinders", "model_year", "origin"]
+	cont_columns = ["displacement", "horsepower", "weight", "acceleration"]
+	cat_mappings = [([cat_column], cat_domain(name, dtype = "category")) for cat_column in cat_columns]
+	cont_mappings = [([cont_column], [cont_domain(name)]) for cont_column in cont_columns]
+	mapper = DataFrameMapper(cat_mappings + cont_mappings, input_df = True, df_out = True)
+	pipeline = PMMLPipeline([
+		("mapper", mapper),
+		("regressor", regressor)
+	])
+	pipeline.fit(auto_X, auto_y)
+	pipeline.verify(auto_X.sample(n = 3, random_state = 13))
+	pipeline.configure(**pmml_options)
+	store_pmml(pipeline, name)
+	mpg = DataFrame(pipeline.predict(auto_X), columns = ["mpg"])
+	store_csv(mpg, name)
+
+if "Auto" in datasets:
+	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCat")
+	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCat")
+
 sparsify("Auto")
 
 auto_X, auto_y = load_auto("AutoNA")
@@ -463,3 +510,7 @@ if "Auto" in datasets:
 	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAutoNA", allow_missing = True)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAutoNA", compact = True, input_float = True)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAutoNA", compact = True, input_float = True)
+
+if "Auto" in datasets:
+	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCatNA", allow_missing = True)
+	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCatNA", allow_missing = True)
