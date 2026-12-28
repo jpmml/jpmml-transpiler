@@ -35,7 +35,7 @@ public class InMemoryTranspiler extends Transpiler {
 	public PMML transpile(PMML pmml) throws IOException {
 		JCodeModel codeModel = compile(translate(pmml));
 
-		ClassLoader clazzLoader = new JCodeModelClassLoader(codeModel);
+		ClassLoader clazzLoader = new JCodeModelClassLoader(getClassLoader(), codeModel);
 
 		return PMMLUtil.load(clazzLoader);
 	}

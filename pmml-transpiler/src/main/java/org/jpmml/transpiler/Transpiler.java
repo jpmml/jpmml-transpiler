@@ -53,6 +53,12 @@ public class Transpiler {
 		return codeModel;
 	}
 
+	protected ClassLoader getClassLoader(){
+		Class<?> clazz = getClass();
+
+		return clazz.getClassLoader();
+	}
+
 	public String getClassName(){
 		return this.className;
 	}

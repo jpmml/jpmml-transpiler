@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.util.Objects;
 
 import com.sun.codemodel.JCodeModel;
@@ -49,7 +51,11 @@ public class FileTranspiler extends Transpiler {
 			TranspilerUtil.archive(codeModel, os);
 		}
 
-		return PMMLUtil.load((file.toURI()).toURL());
+		URL url = (file.toURI()).toURL();
+
+		try(URLClassLoader clazzLoader = URLClassLoader.newInstance(new URL[]{url}, getClassLoader())){
+			return PMMLUtil.load(clazzLoader);
+		}
 	}
 
 	public File getFile(){
