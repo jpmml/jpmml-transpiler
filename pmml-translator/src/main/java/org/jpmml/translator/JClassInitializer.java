@@ -50,9 +50,6 @@ public class JClassInitializer {
 	public JFieldVar initNumberArray(String name, Class<? extends Number> clazz, Number[] values);
 
 	abstract
-	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements);
-
-	abstract
 	public JFieldVar initNumberMatrix(String name, Class<? extends Number> clazz, Number[][] values, int length);
 
 	abstract

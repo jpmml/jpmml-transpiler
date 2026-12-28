@@ -148,7 +148,6 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
-	@Override
 	public JFieldVar initNumberArrayList(String name, Class<? extends Number> clazz, List<Number[]> elements){
 		TranslationContext context = getContext();
 
