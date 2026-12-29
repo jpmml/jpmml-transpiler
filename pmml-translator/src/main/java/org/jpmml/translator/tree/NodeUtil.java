@@ -23,11 +23,34 @@ import java.util.Objects;
 
 import org.dmg.pmml.Extension;
 import org.dmg.pmml.tree.Node;
+import org.dmg.pmml.tree.PMMLAttributes;
+import org.jpmml.model.InvalidAttributeException;
 
 public class NodeUtil {
 
 	private NodeUtil(){
 	}
+
+	static
+	public Node resolveDefaultChild(Node node){
+		Object defaultChild = node.requireDefaultChild();
+
+		if(defaultChild instanceof Node){
+			return (Node)defaultChild;
+		}
+
+		List<Node> children = node.getNodes();
+		for(Node child : children){
+			Object id = child.getId();
+
+			if(id != null && Objects.equals(id, defaultChild)){
+				return child;
+			}
+		}
+
+		throw new InvalidAttributeException(node, PMMLAttributes.COMPLEXNODE_DEFAULTCHILD, defaultChild);
+	}
+
 
 	static
 	public String getExtension(Node node, String name){

@@ -69,7 +69,6 @@ import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.codemodel.JIfStatement;
 import org.jpmml.evaluator.TokenizedString;
-import org.jpmml.model.InvalidAttributeException;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
@@ -91,6 +90,7 @@ import org.jpmml.translator.ModelTranslator;
 import org.jpmml.translator.OperableRef;
 import org.jpmml.translator.OrdinalEncoder;
 import org.jpmml.translator.OrdinalRef;
+import org.jpmml.translator.PredicateUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
 import org.jpmml.translator.TranslationContext;
@@ -504,7 +504,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					{
 						Predicate predicate = node.requirePredicate();
 
-						if(!isMissingInvariant(predicate)){
+						if(!PredicateUtil.isMissingInvariant(predicate)){
 							throw new UnsupportedElementException(parent);
 						}
 					}
@@ -645,7 +645,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		Node firstNode = nodes.get(0);
 		Node secondNode = nodes.get(1);
 
-		if(!isComplementary(firstNode.requirePredicate(), secondNode.requirePredicate())){
+		if(!PredicateUtil.isComplementary(firstNode.requirePredicate(), secondNode.requirePredicate())){
 			return 0;
 		}
 
@@ -654,7 +654,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		switch(missingValueStrategy){
 			case DEFAULT_CHILD:
 				{
-					Node defaultChild = resolveDefaultChild(parent);
+					Node defaultChild = NodeUtil.resolveDefaultChild(parent);
 
 					// The default child takes the else branch
 					if(defaultChild == firstNode){
@@ -726,11 +726,11 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		Node firstNode = nodes.get(0);
 		Node secondNode = nodes.get(1);
 
-		if(!isDisjoint(firstNode.requirePredicate(), secondNode.requirePredicate())){
+		if(!PredicateUtil.isDisjoint(firstNode.requirePredicate(), secondNode.requirePredicate())){
 			return 0;
 		}
 
-		Node defaultChild = resolveDefaultChild(parent);
+		Node defaultChild = NodeUtil.resolveDefaultChild(parent);
 
 		// The default child takes the first branch
 		if(defaultChild == secondNode){
@@ -1202,173 +1202,6 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private Node resolveDefaultChild(Node node){
-		Object defaultChild = node.requireDefaultChild();
-
-		if(defaultChild instanceof Node){
-			return (Node)defaultChild;
-		}
-
-		List<Node> children = node.getNodes();
-		for(Node child : children){
-			Object id = child.getId();
-
-			if(id != null && Objects.equals(id, defaultChild)){
-				return child;
-			}
-		}
-
-		throw new InvalidAttributeException(node, PMMLAttributes.COMPLEXNODE_DEFAULTCHILD, defaultChild);
-	}
-
-	static
-	private boolean isMissingInvariant(Predicate predicate){
-
-		if(predicate instanceof SimplePredicate){
-			SimplePredicate simplePredicate = (SimplePredicate)predicate;
-
-			SimplePredicate.Operator operator = simplePredicate.requireOperator();
-			switch(operator){
-				case IS_MISSING:
-				case IS_NOT_MISSING:
-					return true;
-				default:
-					return false;
-			}
-		} else
-
-		if((predicate instanceof True) || (predicate instanceof False)){
-			return true;
-		} else
-
-		{
-			return false;
-		}
-	}
-
-	static
-	private boolean isComplementary(Predicate left, Predicate right){
-
-		if((left instanceof SimplePredicate) && (right instanceof SimplePredicate)){
-			SimplePredicate leftPredicate = (SimplePredicate)left;
-			SimplePredicate rightPredicate = (SimplePredicate)right;
-
-			if(!Objects.equals(leftPredicate.requireField(), rightPredicate.requireField())){
-				return false;
-			}
-
-			SimplePredicate.Operator leftOperator = leftPredicate.requireOperator();
-			SimplePredicate.Operator rightOperator = rightPredicate.requireOperator();
-
-			switch(leftOperator){
-				case EQUAL:
-				case NOT_EQUAL:
-				case LESS_THAN:
-				case LESS_OR_EQUAL:
-				case GREATER_THAN:
-				case GREATER_OR_EQUAL:
-					{
-						if(negate(leftOperator) != rightOperator){
-							return false;
-						}
-					}
-					break;
-				default:
-					return false;
-			}
-
-			return Objects.equals(leftPredicate.requireValue(), rightPredicate.requireValue());
-		} else
-
-		{
-			return false;
-		}
-	}
-
-	static
-	private SimplePredicate.Operator negate(SimplePredicate.Operator operator){
-
-		switch(operator){
-			case EQUAL:
-				return SimplePredicate.Operator.NOT_EQUAL;
-			case NOT_EQUAL:
-				return SimplePredicate.Operator.EQUAL;
-			case LESS_THAN:
-				return SimplePredicate.Operator.GREATER_OR_EQUAL;
-			case LESS_OR_EQUAL:
-				return SimplePredicate.Operator.GREATER_THAN;
-			case GREATER_THAN:
-				return SimplePredicate.Operator.LESS_OR_EQUAL;
-			case GREATER_OR_EQUAL:
-				return SimplePredicate.Operator.LESS_THAN;
-			default:
-				throw new IllegalArgumentException();
-		}
-	}
-
-	static
-	private boolean isDisjoint(Predicate left, Predicate right){
-
-		if((left instanceof HasFieldReference) && (right instanceof HasFieldReference)){
-			HasFieldReference<?> leftHasFieldReference = (HasFieldReference<?>)left;
-			HasFieldReference<?> rightHasFieldReference = (HasFieldReference<?>)right;
-
-			if(!Objects.equals(leftHasFieldReference.requireField(), rightHasFieldReference.requireField())){
-				return false;
-			}
-
-			Set<?> leftValues = getValues(left);
-			Set<?> rightValues = getValues(right);
-
-			if(leftValues == null || rightValues == null){
-				return false;
-			}
-
-			return Collections.disjoint(leftValues, rightValues);
-		} else
-
-		{
-			return false;
-		}
-	}
-
-	static
-	private Set<?> getValues(Predicate predicate){
-
-		if(predicate instanceof SimplePredicate){
-			SimplePredicate simplePredicate = (SimplePredicate)predicate;
-
-			SimplePredicate.Operator operator = simplePredicate.requireOperator();
-			switch(operator){
-				case EQUAL:
-					return Collections.singleton(simplePredicate.requireValue());
-				default:
-					return null;
-			}
-		} else
-
-		if(predicate instanceof SimpleSetPredicate){
-			SimpleSetPredicate simpleSetPredicate = (SimpleSetPredicate)predicate;
-
-			SimpleSetPredicate.BooleanOperator booleanOperator = simpleSetPredicate.requireBooleanOperator();
-			switch(booleanOperator){
-				case IS_IN:
-					{
-						ComplexArray complexArray = (ComplexArray)simpleSetPredicate.requireArray();
-
-						return new HashSet<>(complexArray.getValue());
-					}
-				default:
-					return null;
-			}
-		} else
-
-		{
-			return null;
-		}
-	}
-
-	static
 	private List<Node> collectCaseNodes(List<Node> nodes){
 		List<Node> result = new ArrayList<>();
 
@@ -1443,12 +1276,8 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	private boolean usesField(Node node, String fieldName){
 		Predicate predicate = node.requirePredicate();
 
-		if(predicate instanceof HasFieldReference){
-			HasFieldReference<?> hasFieldReference = (HasFieldReference<?>)predicate;
-
-			if(Objects.equals(hasFieldReference.requireField(), fieldName)){
-				return true;
-			}
+		if(PredicateUtil.hasFieldReference(predicate, fieldName)){
+			return true;
 		} // End if
 
 		if(node.hasNodes()){
