@@ -485,6 +485,10 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				case DEFAULT_CHILD:
 					{
 						offset = translateComplementaryPair(treeModel, parent, nodes, noTrueChildScore, declarableNames, scorer, fieldInfos, context);
+
+						if(offset == 0){
+							offset = translateDisjointPair(treeModel, parent, nodes, declarableNames, scorer, fieldInfos, context);
+						}
 					}
 					break;
 				default:
@@ -713,6 +717,51 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
+	private <S> int translateDisjointPair(TreeModel treeModel, Node parent, List<Node> nodes, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+
+		if(nodes.size() != 2){
+			return 0;
+		}
+
+		Node firstNode = nodes.get(0);
+		Node secondNode = nodes.get(1);
+
+		if(!isDisjoint(firstNode.requirePredicate(), secondNode.requirePredicate())){
+			return 0;
+		}
+
+		Node defaultChild = resolveDefaultChild(parent);
+
+		// The default child takes the first branch
+		if(defaultChild == secondNode){
+			firstNode = nodes.get(1);
+			secondNode = nodes.get(0);
+		}
+
+		List<Node> dependentNodes = collectDependentNodes(firstNode, Collections.singletonList(secondNode));
+
+		Predicate firstPredicate = firstNode.requirePredicate();
+
+		OperableRef operableRef = ensureOperable(treeModel, (HasFieldReference<?>)firstPredicate, dependentNodes, fieldInfos, context);
+
+		JExpression valueExpr = translateValuePredicate(firstPredicate, operableRef, context);
+
+		if(!context.isNonMissing(operableRef)){
+			valueExpr = (operableRef.isMissing()).cor(valueExpr);
+		}
+
+		S score = scorer.prepare(firstNode);
+
+		NodeScope nodeScope = createBranch(valueExpr, context);
+
+		translateNode(treeModel, firstNode, score, nodeScope, declarableNames, scorer, fieldInfos, context);
+
+		translateNode(treeModel, secondNode, Collections.emptyList(), declarableNames, scorer, fieldInfos, context);
+
+		return nodes.size();
+	}
+
+	static
 	private OrdinalRef ensureOrdinal(TreeModel treeModel, Node caseNode, List<Node> siblings, FieldInfoMap fieldInfos, TranslationContext context){
 		SimplePredicate simplePredicate = caseNode.requirePredicate(SimplePredicate.class);
 
@@ -863,30 +912,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 					break;
 			}
 
-			Object value = simplePredicate.requireValue();
-
-			switch(operator){
-				case EQUAL:
-					valueExpr = operableRef.equalTo(value, context);
-					break;
-				case NOT_EQUAL:
-					valueExpr = operableRef.notEqualTo(value, context);
-					break;
-				case LESS_THAN:
-					valueExpr = operableRef.lessThan(value, context);
-					break;
-				case LESS_OR_EQUAL:
-					valueExpr = operableRef.lessOrEqual(value, context);
-					break;
-				case GREATER_OR_EQUAL:
-					valueExpr = operableRef.greaterOrEqual(value, context);
-					break;
-				case GREATER_THAN:
-					valueExpr = operableRef.greaterThan(value, context);
-					break;
-				default:
-					throw new UnsupportedAttributeException(predicate, operator);
-			}
+			valueExpr = translateValuePredicate(simplePredicate, operableRef, context);
 		} else
 
 		if(predicate instanceof SimpleSetPredicate){
@@ -894,21 +920,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 
 			operableRef = ensureOperable(treeModel, simpleSetPredicate, dependentNodes, fieldInfos, context);
 
-			ComplexArray complexArray = (ComplexArray)simpleSetPredicate.requireArray();
-
-			Collection<?> values = complexArray.getValue();
-
-			SimpleSetPredicate.BooleanOperator booleanOperator = simpleSetPredicate.requireBooleanOperator();
-			switch(booleanOperator){
-				case IS_IN:
-					valueExpr = operableRef.isIn(values, context);
-					break;
-				case IS_NOT_IN:
-					valueExpr = operableRef.isNotIn(values, context);
-					break;
-				default:
-					throw new UnsupportedAttributeException(predicate, booleanOperator);
-			}
+			valueExpr = translateValuePredicate(simpleSetPredicate, operableRef, context);
 		} else
 
 		if(predicate instanceof True){
@@ -959,6 +971,56 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				}
 			default:
 				throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
+		}
+	}
+
+	static
+	private JExpression translateValuePredicate(Predicate predicate, OperableRef operableRef, TranslationContext context){
+
+		if(predicate instanceof SimplePredicate){
+			SimplePredicate simplePredicate = (SimplePredicate)predicate;
+
+			SimplePredicate.Operator operator = simplePredicate.requireOperator();
+			Object value = simplePredicate.requireValue();
+
+			switch(operator){
+				case EQUAL:
+					return operableRef.equalTo(value, context);
+				case NOT_EQUAL:
+					return operableRef.notEqualTo(value, context);
+				case LESS_THAN:
+					return operableRef.lessThan(value, context);
+				case LESS_OR_EQUAL:
+					return operableRef.lessOrEqual(value, context);
+				case GREATER_OR_EQUAL:
+					return operableRef.greaterOrEqual(value, context);
+				case GREATER_THAN:
+					return operableRef.greaterThan(value, context);
+				default:
+					throw new UnsupportedAttributeException(predicate, operator);
+			}
+		} else
+
+		if(predicate instanceof SimpleSetPredicate){
+			SimpleSetPredicate simpleSetPredicate = (SimpleSetPredicate)predicate;
+
+			ComplexArray complexArray = (ComplexArray)simpleSetPredicate.requireArray();
+
+			Collection<?> values = complexArray.getValue();
+
+			SimpleSetPredicate.BooleanOperator booleanOperator = simpleSetPredicate.requireBooleanOperator();
+			switch(booleanOperator){
+				case IS_IN:
+					return operableRef.isIn(values, context);
+				case IS_NOT_IN:
+					return operableRef.isNotIn(values, context);
+				default:
+					throw new UnsupportedAttributeException(predicate, booleanOperator);
+			}
+		} else
+
+		{
+			throw new UnsupportedElementException(predicate);
 		}
 	}
 
@@ -1241,6 +1303,68 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				return SimplePredicate.Operator.LESS_THAN;
 			default:
 				throw new IllegalArgumentException();
+		}
+	}
+
+	static
+	private boolean isDisjoint(Predicate left, Predicate right){
+
+		if((left instanceof HasFieldReference) && (right instanceof HasFieldReference)){
+			HasFieldReference<?> leftHasFieldReference = (HasFieldReference<?>)left;
+			HasFieldReference<?> rightHasFieldReference = (HasFieldReference<?>)right;
+
+			if(!Objects.equals(leftHasFieldReference.requireField(), rightHasFieldReference.requireField())){
+				return false;
+			}
+
+			Set<?> leftValues = getValues(left);
+			Set<?> rightValues = getValues(right);
+
+			if(leftValues == null || rightValues == null){
+				return false;
+			}
+
+			return Collections.disjoint(leftValues, rightValues);
+		} else
+
+		{
+			return false;
+		}
+	}
+
+	static
+	private Set<?> getValues(Predicate predicate){
+
+		if(predicate instanceof SimplePredicate){
+			SimplePredicate simplePredicate = (SimplePredicate)predicate;
+
+			SimplePredicate.Operator operator = simplePredicate.requireOperator();
+			switch(operator){
+				case EQUAL:
+					return Collections.singleton(simplePredicate.requireValue());
+				default:
+					return null;
+			}
+		} else
+
+		if(predicate instanceof SimpleSetPredicate){
+			SimpleSetPredicate simpleSetPredicate = (SimpleSetPredicate)predicate;
+
+			SimpleSetPredicate.BooleanOperator booleanOperator = simpleSetPredicate.requireBooleanOperator();
+			switch(booleanOperator){
+				case IS_IN:
+					{
+						ComplexArray complexArray = (ComplexArray)simpleSetPredicate.requireArray();
+
+						return new HashSet<>(complexArray.getValue());
+					}
+				default:
+					return null;
+			}
+		} else
+
+		{
+			return null;
 		}
 	}
 

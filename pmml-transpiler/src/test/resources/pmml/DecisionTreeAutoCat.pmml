@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.135.0"/>
-		<Timestamp>2026-12-28T17:51:22Z</Timestamp>
+		<Timestamp>2026-12-29T10:28:27Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="mpg" optype="continuous" dataType="double"/>
@@ -46,7 +46,7 @@
 			<Interval closure="closedClosed" leftMargin="8.0" rightMargin="24.8"/>
 		</DataField>
 	</DataDictionary>
-	<TreeModel functionName="regression" algorithmName="sklearn.tree._classes.DecisionTreeRegressor" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+	<TreeModel functionName="regression" algorithmName="sklearn.tree._classes.DecisionTreeRegressor" missingValueStrategy="defaultChild" splitCharacteristic="binarySplit">
 		<MiningSchema>
 			<MiningField name="mpg" usageType="target"/>
 			<MiningField name="cylinders" missingValueTreatment="asIs"/>
@@ -96,1177 +96,2353 @@
 				<NumericInfo minimum="8.0" maximum="24.8" mean="15.541326530612244" standardDeviation="2.7553429127509967" median="15.5" interQuartileRange="3.2499999999999982"/>
 			</UnivariateStats>
 		</ModelStats>
-		<Node score="17.7">
+		<Node id="0" score="23.44591836734694" defaultChild="1">
 			<True/>
-			<Node score="20.2">
+			<Node id="1" score="28.195999999999998" defaultChild="2">
 				<SimplePredicate field="horsepower" operator="lessOrEqual" value="98.177185"/>
-				<Node score="19.0">
+				<Node id="2" score="29.48756476683937" defaultChild="3">
 					<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
 						<Array type="int">3 4 5 8</Array>
 					</SimpleSetPredicate>
-					<Node score="36.4">
+					<Node id="3" score="30.920634920634924" defaultChild="4">
 						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
 							<Array type="int">72 74 77 78 80 81 82</Array>
 						</SimpleSetPredicate>
-						<Node score="27.2">
+						<Node id="4" score="32.88999999999999" defaultChild="5">
 							<SimplePredicate field="weight" operator="lessOrEqual" value="2368.5183"/>
-							<Node score="26.0">
+							<Node id="5" score="33.753623188405804" defaultChild="11">
 								<SimplePredicate field="horsepower" operator="lessOrEqual" value="81.95756"/>
-								<Node score="43.4">
+								<Node id="6" score="43.6" defaultChild="8">
 									<SimplePredicate field="horsepower" operator="lessOrEqual" value="49.709213"/>
-									<Node score="43.1">
+									<Node id="7" score="43.1">
 										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
 											<Array type="int">72 78 81 82</Array>
 										</SimpleSetPredicate>
 									</Node>
-									<Node score="44.3">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="21.920822"/>
+									<Node id="8" score="43.849999999999994" defaultChild="10">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">74 77 80</Array>
+										</SimpleSetPredicate>
+										<Node id="9" score="44.3">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="21.920822"/>
+										</Node>
+										<Node id="10" score="43.4">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="21.920822"/>
+										</Node>
 									</Node>
 								</Node>
-								<Node score="29.5">
-									<SimplePredicate field="origin" operator="equal" value="3"/>
-									<Node score="34.0">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">72 77 80 81 82</Array>
-										</SimpleSetPredicate>
-										<Node score="32.4">
+								<Node id="11" score="33.30606060606061" defaultChild="12">
+									<SimplePredicate field="horsepower" operator="greaterThan" value="49.709213"/>
+									<Node id="12" score="34.79714285714286" defaultChild="13">
+										<SimplePredicate field="origin" operator="equal" value="3"/>
+										<Node id="13" score="35.337037037037035" defaultChild="14">
 											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-												<Array type="int">72 80 81</Array>
+												<Array type="int">72 77 80 81 82</Array>
 											</SimpleSetPredicate>
-											<Node score="46.6">
-												<SimplePredicate field="displacement" operator="lessOrEqual" value="92.81685"/>
-												<Node score="34.1">
-													<SimplePredicate field="model_year" operator="equal" value="81"/>
-													<Node score="37.7">
-														<SimplePredicate field="horsepower" operator="lessOrEqual" value="64.0873"/>
-														<Node score="39.1">
-															<SimplePredicate field="horsepower" operator="lessOrEqual" value="59.459946"/>
+											<Node id="14" score="36.693749999999994" defaultChild="15">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">72 80 81</Array>
+												</SimpleSetPredicate>
+												<Node id="15" score="39.03" defaultChild="25">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="92.81685"/>
+													<Node id="16" score="36.6" defaultChild="17">
+														<SimplePredicate field="model_year" operator="equal" value="81"/>
+														<Node id="17" score="37.300000000000004" defaultChild="19">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="64.0873"/>
+															<Node id="18" score="39.1">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="59.459946"/>
+															</Node>
+															<Node id="19" score="36.400000000000006" defaultChild="21">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="59.459946"/>
+																<Node id="20" score="35.1">
+																	<SimplePredicate field="horsepower" operator="lessOrEqual" value="60.14865"/>
+																</Node>
+																<Node id="21" score="37.7">
+																	<SimplePredicate field="horsepower" operator="greaterThan" value="60.14865"/>
+																</Node>
+															</Node>
 														</Node>
-														<Node score="35.1">
-															<SimplePredicate field="horsepower" operator="lessOrEqual" value="60.14865"/>
+														<Node id="22" score="35.55" defaultChild="24">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="64.0873"/>
+															<Node id="23" score="37.0">
+																<SimplePredicate field="displacement" operator="lessOrEqual" value="88.79235"/>
+															</Node>
+															<Node id="24" score="34.1">
+																<SimplePredicate field="displacement" operator="greaterThan" value="88.79235"/>
+															</Node>
 														</Node>
 													</Node>
-													<Node score="37.0">
-														<SimplePredicate field="displacement" operator="lessOrEqual" value="88.79235"/>
+													<Node id="25" score="41.46" defaultChild="27">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">72 80</Array>
+														</SimpleSetPredicate>
+														<Node id="26" score="38.1">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="61.338223"/>
+														</Node>
+														<Node id="27" score="42.300000000000004" defaultChild="31">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="61.338223"/>
+															<Node id="28" score="40.900000000000006" defaultChild="30">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="2102.7825"/>
+																<Node id="29" score="44.6">
+																	<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.990263"/>
+																</Node>
+																<Node id="30" score="37.2">
+																	<SimplePredicate field="acceleration" operator="greaterThan" value="15.990263"/>
+																</Node>
+															</Node>
+															<Node id="31" score="43.7" defaultChild="33">
+																<SimplePredicate field="weight" operator="greaterThan" value="2102.7825"/>
+																<Node id="32" score="40.8">
+																	<SimplePredicate field="displacement" operator="lessOrEqual" value="85.78231"/>
+																</Node>
+																<Node id="33" score="46.6">
+																	<SimplePredicate field="displacement" operator="greaterThan" value="85.78231"/>
+																</Node>
+															</Node>
+														</Node>
 													</Node>
 												</Node>
-												<Node score="38.1">
-													<SimplePredicate field="horsepower" operator="lessOrEqual" value="61.338223"/>
-												</Node>
-												<Node score="37.2">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2102.7825"/>
-													<Node score="44.6">
-														<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.990263"/>
+												<Node id="34" score="32.800000000000004" defaultChild="40">
+													<SimplePredicate field="displacement" operator="greaterThan" value="92.81685"/>
+													<Node id="35" score="33.266666666666666" defaultChild="36">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2264.4895"/>
+														<Node id="36" score="33.0" defaultChild="38">
+															<SimplePredicate field="model_year" operator="equal" value="81"/>
+															<Node id="37" score="33.7">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.03697"/>
+															</Node>
+															<Node id="38" score="32.3">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="17.03697"/>
+															</Node>
+														</Node>
+														<Node id="39" score="33.8">
+															<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																<Array type="int">72 80</Array>
+															</SimpleSetPredicate>
+														</Node>
 													</Node>
-												</Node>
-												<Node score="40.8">
-													<SimplePredicate field="displacement" operator="lessOrEqual" value="85.78231"/>
-												</Node>
-											</Node>
-											<Node score="33.8">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="2264.4895"/>
-												<Node score="32.3">
-													<SimplePredicate field="model_year" operator="equal" value="81"/>
-													<Node score="33.7">
-														<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.03697"/>
-													</Node>
-												</Node>
-											</Node>
-											<Node score="32.2">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.456545"/>
-											</Node>
-											<Node score="32.4">
-												<SimplePredicate field="horsepower" operator="lessOrEqual" value="73.9432"/>
-											</Node>
-										</Node>
-										<Node score="26.0">
-											<SimplePredicate field="model_year" operator="equal" value="77"/>
-											<Node score="33.5">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="2194.859"/>
-												<Node score="31.5">
-													<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.04309"/>
-													<Node score="30.0">
-														<SimplePredicate field="displacement" operator="lessOrEqual" value="97.10645"/>
+													<Node id="40" score="32.333333333333336" defaultChild="42">
+														<SimplePredicate field="weight" operator="greaterThan" value="2264.4895"/>
+														<Node id="41" score="32.2">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.456545"/>
+														</Node>
+														<Node id="42" score="32.4" defaultChild="44">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="16.456545"/>
+															<Node id="43" score="32.4">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="73.9432"/>
+															</Node>
+															<Node id="44" score="32.4">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="73.9432"/>
+															</Node>
+														</Node>
 													</Node>
 												</Node>
 											</Node>
-										</Node>
-										<Node score="36.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.836668"/>
-											<Node score="38.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="2028.6791"/>
-												<Node score="32.0">
-													<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.714784"/>
-													<Node score="38.0">
-														<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.026437"/>
+											<Node id="45" score="33.36363636363637" defaultChild="53">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">77 82</Array>
+												</SimpleSetPredicate>
+												<Node id="46" score="30.25" defaultChild="47">
+													<SimplePredicate field="model_year" operator="equal" value="77"/>
+													<Node id="47" score="31.666666666666668" defaultChild="48">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2194.859"/>
+														<Node id="48" score="30.75" defaultChild="50">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.04309"/>
+															<Node id="49" score="30.0">
+																<SimplePredicate field="displacement" operator="lessOrEqual" value="97.10645"/>
+															</Node>
+															<Node id="50" score="31.5">
+																<SimplePredicate field="displacement" operator="greaterThan" value="97.10645"/>
+															</Node>
+														</Node>
+														<Node id="51" score="33.5">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="68.04309"/>
+														</Node>
+													</Node>
+													<Node id="52" score="26.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="2194.859"/>
+													</Node>
+												</Node>
+												<Node id="53" score="35.142857142857146" defaultChild="54">
+													<SimplePredicate field="model_year" operator="equal" value="82"/>
+													<Node id="54" score="36.0" defaultChild="55">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.836668"/>
+														<Node id="55" score="36.0" defaultChild="56">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2028.6791"/>
+															<Node id="56" score="35.0" defaultChild="58">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.714784"/>
+																<Node id="57" score="38.0">
+																	<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.026437"/>
+																</Node>
+																<Node id="58" score="32.0">
+																	<SimplePredicate field="acceleration" operator="greaterThan" value="15.026437"/>
+																</Node>
+															</Node>
+															<Node id="59" score="38.0">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="15.714784"/>
+															</Node>
+														</Node>
+														<Node id="60" score="36.0">
+															<SimplePredicate field="weight" operator="greaterThan" value="2028.6791"/>
+														</Node>
+													</Node>
+													<Node id="61" score="34.0" defaultChild="62">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="16.836668"/>
+														<Node id="62" score="34.0" defaultChild="64">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.98038"/>
+															<Node id="63" score="31.0">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="1995.3615"/>
+															</Node>
+															<Node id="64" score="37.0">
+																<SimplePredicate field="weight" operator="greaterThan" value="1995.3615"/>
+															</Node>
+														</Node>
+														<Node id="65" score="34.0">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="68.98038"/>
+														</Node>
 													</Node>
 												</Node>
 											</Node>
 										</Node>
-										<Node score="37.0">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.98038"/>
-											<Node score="31.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="1995.3615"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node score="32.0">
-										<SimplePredicate field="model_year" operator="equal" value="74"/>
-										<Node score="31.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.87646"/>
-										</Node>
-										<Node score="32.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.55032"/>
-											<Node score="31.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="1964.1732"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node score="39.4">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2093.043"/>
-										<Node score="36.1">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2052.663"/>
-											<Node score="32.8">
-												<SimplePredicate field="horsepower" operator="lessOrEqual" value="59.351456"/>
-											</Node>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="44.0">
-									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-										<Array type="int">72 81 82</Array>
-									</SimpleSetPredicate>
-									<Node score="25.0">
-										<SimplePredicate field="model_year" operator="equal" value="72"/>
-										<Node score="23.0">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.46406"/>
-										</Node>
-										<Node score="28.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.62244"/>
-										</Node>
-										<Node score="26.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="96.902405"/>
-										</Node>
-									</Node>
-									<Node score="34.4">
-										<SimplePredicate field="model_year" operator="equal" value="81"/>
-										<Node score="39.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="95.20218"/>
-										</Node>
-										<Node score="33.0">
-											<SimplePredicate field="origin" operator="equal" value="2"/>
-										</Node>
-										<Node score="34.7">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.85408"/>
-										</Node>
-									</Node>
-									<Node score="36.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="22.143269"/>
-										<Node score="38.0">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="64.01722"/>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="32.1">
-									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-										<Array type="int">78 80</Array>
-									</SimpleSetPredicate>
-									<Node score="41.5">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.191245"/>
-										<Node score="30.9">
-											<SimplePredicate field="model_year" operator="equal" value="78"/>
-											<Node score="36.1">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.465016"/>
-											</Node>
-											<Node score="31.5">
-												<SimplePredicate field="displacement" operator="lessOrEqual" value="98.89962"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node score="30.0">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.08077"/>
-										<Node score="29.8">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.950856"/>
-										</Node>
-									</Node>
-									<Node score="34.3">
-										<SimplePredicate field="origin" operator="equal" value="2"/>
-									</Node>
-								</Node>
-								<Node score="30.0">
-									<SimplePredicate field="model_year" operator="equal" value="77"/>
-									<Node score="36.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="87.36703"/>
-									</Node>
-									<Node score="29.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="1955.4637"/>
-									</Node>
-									<Node score="30.5">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="100.21386"/>
-									</Node>
-								</Node>
-								<Node score="31.0">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="82.272255"/>
-									<Node score="26.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.644926"/>
-									</Node>
-								</Node>
-								<Node score="28.0">
-									<SimplePredicate field="origin" operator="equal" value="1"/>
-								</Node>
-								<Node score="24.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2118.5547"/>
-								</Node>
-							</Node>
-							<Node score="28.0">
-								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-									<Array type="int">72 77 81</Array>
-								</SimpleSetPredicate>
-								<Node score="33.5">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2164.3367"/>
-									<Node score="27.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="97.729294"/>
-									</Node>
-								</Node>
-								<Node score="19.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.600372"/>
-								</Node>
-								<Node score="21.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2265.051"/>
-								</Node>
-								<Node score="25.5">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.740192"/>
-									<Node score="24.0">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="95.35096"/>
-									</Node>
-								</Node>
-							</Node>
-							<Node score="32.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.535924"/>
-								<Node score="36.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2232.2778"/>
-								</Node>
-							</Node>
-							<Node score="29.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2261.9026"/>
-							</Node>
-						</Node>
-						<Node score="23.8">
-							<SimplePredicate field="cylinders" operator="equal" value="4"/>
-							<Node score="20.0">
-								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-									<Array type="int">72 80 82</Array>
-								</SimpleSetPredicate>
-								<Node score="24.3">
-									<SimplePredicate field="model_year" operator="equal" value="80"/>
-									<Node score="35.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="133.68704"/>
-										<Node score="31.3">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="80.29092"/>
-										</Node>
-										<Node score="37.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.005045"/>
-										</Node>
-									</Node>
-									<Node score="30.0">
-										<SimpleSetPredicate field="origin" booleanOperator="isIn">
-											<Array type="int">2 3</Array>
-										</SimpleSetPredicate>
-										<Node score="29.8">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="3087.9895"/>
-										</Node>
-									</Node>
-									<Node score="28.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.976543"/>
-										<Node score="26.4">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="142.44748"/>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="32.0">
-									<SimplePredicate field="model_year" operator="equal" value="82"/>
-									<Node score="27.0">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="92.92913"/>
-										<Node score="26.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2595.6868"/>
-											<Node score="31.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="2577.5842"/>
-												<Node score="34.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2450.6497"/>
-													<Node score="36.0">
-														<SimplePredicate field="horsepower" operator="lessOrEqual" value="85.41905"/>
+										<Node id="66" score="32.975" defaultChild="74">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">74 78</Array>
+											</SimpleSetPredicate>
+											<Node id="67" score="31.5" defaultChild="69">
+												<SimplePredicate field="model_year" operator="equal" value="74"/>
+												<Node id="68" score="31.0">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.87646"/>
+												</Node>
+												<Node id="69" score="31.666666666666668" defaultChild="70">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="18.87646"/>
+													<Node id="70" score="31.5" defaultChild="72">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.55032"/>
+														<Node id="71" score="31.0">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="1964.1732"/>
+														</Node>
+														<Node id="72" score="32.0">
+															<SimplePredicate field="weight" operator="greaterThan" value="1964.1732"/>
+														</Node>
+													</Node>
+													<Node id="73" score="32.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="20.55032"/>
 													</Node>
 												</Node>
-												<Node score="29.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2563.1978"/>
-												</Node>
 											</Node>
-										</Node>
-										<Node score="31.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="132.95241"/>
-											<Node score="27.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="2719.9065"/>
-												<Node score="28.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2636.6636"/>
-												</Node>
-											</Node>
-										</Node>
-										<Node score="24.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="140.25412"/>
-											<Node score="27.0">
-												<SimplePredicate field="horsepower" operator="lessOrEqual" value="86.61843"/>
-											</Node>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="21.0">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="137.66507"/>
-									<Node score="22.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2908.2974"/>
-										<Node score="23.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="120.82909"/>
-										</Node>
-									</Node>
-								</Node>
-							</Node>
-							<Node score="24.5">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.09328"/>
-								<Node score="26.6">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="85.92041"/>
-									<Node score="30.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2418.7366"/>
-									</Node>
-									<Node score="25.0">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">74 77</Array>
-										</SimpleSetPredicate>
-										<Node score="26.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.543114"/>
-										</Node>
-									</Node>
-									<Node score="27.2">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.789352"/>
-									</Node>
-								</Node>
-								<Node score="27.5">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.28187"/>
-								</Node>
-								<Node score="21.1">
-									<SimpleSetPredicate field="origin" booleanOperator="isIn">
-										<Array type="int">2 3</Array>
-									</SimpleSetPredicate>
-									<Node score="26.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="129.54367"/>
-										<Node score="24.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.040639"/>
-											<Node score="23.9">
+											<Node id="74" score="34.45" defaultChild="75">
 												<SimplePredicate field="model_year" operator="equal" value="78"/>
+												<Node id="75" score="36.1" defaultChild="76">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2093.043"/>
+													<Node id="76" score="34.45" defaultChild="78">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2052.663"/>
+														<Node id="77" score="32.8">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="59.351456"/>
+														</Node>
+														<Node id="78" score="36.1">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="59.351456"/>
+														</Node>
+													</Node>
+													<Node id="79" score="39.4">
+														<SimplePredicate field="weight" operator="greaterThan" value="2052.663"/>
+													</Node>
+												</Node>
+												<Node id="80" score="29.5">
+													<SimplePredicate field="weight" operator="greaterThan" value="2093.043"/>
+												</Node>
 											</Node>
 										</Node>
 									</Node>
-								</Node>
-								<Node score="25.8">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2706.1086"/>
-								</Node>
-								<Node score="25.5">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="147.4844"/>
-									<Node score="25.1">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="88.686226"/>
-									</Node>
-								</Node>
-							</Node>
-							<Node score="28.1">
-								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-									<Array type="int">77 81</Array>
-								</SimpleSetPredicate>
-								<Node score="31.6">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="77.52162"/>
-									<Node score="29.9">
+									<Node id="81" score="31.62258064516129" defaultChild="103">
 										<SimpleSetPredicate field="origin" booleanOperator="isIn">
 											<Array type="int">1 2</Array>
 										</SimpleSetPredicate>
-									</Node>
-								</Node>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="29.5">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="1855.2992"/>
-						<Node score="33.0">
-							<SimplePredicate field="origin" operator="equal" value="3"/>
-							<Node score="35.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="1760.3167"/>
-							</Node>
-							<Node score="31.0">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="71.19204"/>
-							</Node>
-						</Node>
-						<Node score="27.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">70 71</Array>
-							</SimpleSetPredicate>
-							<Node score="26.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="48.22521"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="27.2">
-						<SimplePredicate field="horsepower" operator="lessOrEqual" value="74.30298"/>
-						<Node score="22.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">70 71 73 76</Array>
-							</SimpleSetPredicate>
-							<Node score="24.5">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2174.9473"/>
-								<Node score="26.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2039.6251"/>
-									<Node score="32.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.239342"/>
-										<Node score="29.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="1964.045"/>
+										<Node id="82" score="33.09166666666666" defaultChild="90">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">72 81 82</Array>
+											</SimpleSetPredicate>
+											<Node id="83" score="25.5" defaultChild="85">
+												<SimplePredicate field="model_year" operator="equal" value="72"/>
+												<Node id="84" score="23.0">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.46406"/>
+												</Node>
+												<Node id="85" score="26.333333333333332" defaultChild="87">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="67.46406"/>
+													<Node id="86" score="28.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.62244"/>
+													</Node>
+													<Node id="87" score="25.5" defaultChild="89">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="16.62244"/>
+														<Node id="88" score="26.0">
+															<SimplePredicate field="displacement" operator="lessOrEqual" value="96.902405"/>
+														</Node>
+														<Node id="89" score="25.0">
+															<SimplePredicate field="displacement" operator="greaterThan" value="96.902405"/>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="90" score="36.8875" defaultChild="98">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">81 82</Array>
+												</SimpleSetPredicate>
+												<Node id="91" score="35.275" defaultChild="93">
+													<SimplePredicate field="model_year" operator="equal" value="81"/>
+													<Node id="92" score="39.0">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="95.20218"/>
+													</Node>
+													<Node id="93" score="34.03333333333333" defaultChild="95">
+														<SimplePredicate field="displacement" operator="greaterThan" value="95.20218"/>
+														<Node id="94" score="33.0">
+															<SimplePredicate field="origin" operator="equal" value="2"/>
+														</Node>
+														<Node id="95" score="34.55" defaultChild="97">
+															<SimplePredicate field="origin" operator="equal" value="1"/>
+															<Node id="96" score="34.7">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.85408"/>
+															</Node>
+															<Node id="97" score="34.4">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="15.85408"/>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="98" score="38.5" defaultChild="99">
+													<SimplePredicate field="model_year" operator="equal" value="82"/>
+													<Node id="99" score="36.666666666666664" defaultChild="101">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="22.143269"/>
+														<Node id="100" score="38.0">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="64.01722"/>
+														</Node>
+														<Node id="101" score="36.0">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="64.01722"/>
+														</Node>
+													</Node>
+													<Node id="102" score="44.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="22.143269"/>
+													</Node>
+												</Node>
+											</Node>
 										</Node>
-									</Node>
-									<Node score="29.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="1944.7196"/>
-									</Node>
-									<Node score="29.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="88.47191"/>
-									</Node>
-								</Node>
-								<Node score="30.0">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="95.63847"/>
-								</Node>
-							</Node>
-							<Node score="26.5">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.787528"/>
-							</Node>
-							<Node score="21.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2402.8816"/>
-							</Node>
-						</Node>
-						<Node score="25.0">
-							<SimplePredicate field="model_year" operator="equal" value="75"/>
-							<Node score="29.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2091.4229"/>
-							</Node>
-						</Node>
-						<Node score="31.9">
-							<SimplePredicate field="acceleration" operator="lessOrEqual" value="21.40249"/>
-							<Node score="34.1">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.760445"/>
-								<Node score="31.8">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="85.46203"/>
-								</Node>
-							</Node>
-							<Node score="37.3">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.40834"/>
-							</Node>
-							<Node score="34.2">
-								<SimpleSetPredicate field="origin" booleanOperator="isIn">
-									<Array type="int">1 3</Array>
-								</SimpleSetPredicate>
-								<Node score="34.5">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2174.758"/>
-								</Node>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="23.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="2250.0405"/>
-						<Node score="35.7">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="2034.5066"/>
-						</Node>
-						<Node score="18.0">
-							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
-								<Array type="int">3 8</Array>
-							</SimpleSetPredicate>
-						</Node>
-						<Node score="29.0">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="2208.7073"/>
-							<Node score="30.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2067.186"/>
-							</Node>
-							<Node score="28.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.927159"/>
-								<Node score="24.0">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="79.10549"/>
-								</Node>
-								<Node score="27.0">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="102.54903"/>
-								</Node>
-							</Node>
-							<Node score="28.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2163.1196"/>
-							</Node>
-						</Node>
-						<Node score="25.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="116.26836"/>
-						</Node>
-					</Node>
-					<Node score="19.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.737932"/>
-						<Node score="28.4">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">71 76 79</Array>
-							</SimpleSetPredicate>
-							<Node score="22.3">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="148.86447"/>
-								<Node score="25.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2723.4438"/>
-									<Node score="26.0">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.65208"/>
-										<Node score="28.0">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.449265"/>
-											<Node score="27.4">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.224409"/>
+										<Node id="103" score="30.694736842105264" defaultChild="119">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">74 77 78 80</Array>
+											</SimpleSetPredicate>
+											<Node id="104" score="33.275" defaultChild="112">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">78 80</Array>
+												</SimpleSetPredicate>
+												<Node id="105" score="35.0" defaultChild="106">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.191245"/>
+													<Node id="106" score="32.833333333333336" defaultChild="108">
+														<SimplePredicate field="model_year" operator="equal" value="78"/>
+														<Node id="107" score="36.1">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.465016"/>
+														</Node>
+														<Node id="108" score="31.2" defaultChild="110">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="14.465016"/>
+															<Node id="109" score="31.5">
+																<SimplePredicate field="displacement" operator="lessOrEqual" value="98.89962"/>
+															</Node>
+															<Node id="110" score="30.9">
+																<SimplePredicate field="displacement" operator="greaterThan" value="98.89962"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="111" score="41.5">
+														<SimplePredicate field="model_year" operator="equal" value="80"/>
+													</Node>
+												</Node>
+												<Node id="112" score="31.55" defaultChild="116">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="15.191245"/>
+													<Node id="113" score="29.9" defaultChild="115">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.08077"/>
+														<Node id="114" score="29.8">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.950856"/>
+														</Node>
+														<Node id="115" score="30.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="15.950856"/>
+														</Node>
+													</Node>
+													<Node id="116" score="33.2" defaultChild="118">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="69.08077"/>
+														<Node id="117" score="34.3">
+															<SimplePredicate field="origin" operator="equal" value="2"/>
+														</Node>
+														<Node id="118" score="32.1">
+															<SimplePredicate field="origin" operator="equal" value="1"/>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="119" score="28.818181818181817" defaultChild="127">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">74 77</Array>
+												</SimpleSetPredicate>
+												<Node id="120" score="31.2" defaultChild="122">
+													<SimplePredicate field="model_year" operator="equal" value="77"/>
+													<Node id="121" score="36.0">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="87.36703"/>
+													</Node>
+													<Node id="122" score="30.0" defaultChild="124">
+														<SimplePredicate field="displacement" operator="greaterThan" value="87.36703"/>
+														<Node id="123" score="29.0">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="1955.4637"/>
+														</Node>
+														<Node id="124" score="30.333333333333332" defaultChild="125">
+															<SimplePredicate field="weight" operator="greaterThan" value="1955.4637"/>
+															<Node id="125" score="30.5">
+																<SimplePredicate field="displacement" operator="lessOrEqual" value="100.21386"/>
+															</Node>
+															<Node id="126" score="30.0">
+																<SimplePredicate field="displacement" operator="greaterThan" value="100.21386"/>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="127" score="26.833333333333332" defaultChild="131">
+													<SimplePredicate field="model_year" operator="equal" value="74"/>
+													<Node id="128" score="28.5" defaultChild="130">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="82.272255"/>
+														<Node id="129" score="26.0">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.644926"/>
+														</Node>
+														<Node id="130" score="31.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="15.644926"/>
+														</Node>
+													</Node>
+													<Node id="131" score="26.0" defaultChild="133">
+														<SimplePredicate field="displacement" operator="greaterThan" value="82.272255"/>
+														<Node id="132" score="28.0">
+															<SimplePredicate field="origin" operator="equal" value="1"/>
+														</Node>
+														<Node id="133" score="25.333333333333332" defaultChild="135">
+															<SimplePredicate field="origin" operator="equal" value="2"/>
+															<Node id="134" score="24.0">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="2118.5547"/>
+															</Node>
+															<Node id="135" score="26.0">
+																<SimplePredicate field="weight" operator="greaterThan" value="2118.5547"/>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
 											</Node>
 										</Node>
 									</Node>
 								</Node>
 							</Node>
-							<Node score="33.5">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.511024"/>
+							<Node id="136" score="27.472727272727273" defaultChild="137">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="81.95756"/>
+								<Node id="137" score="25.428571428571427" defaultChild="141">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">72 77 81</Array>
+									</SimpleSetPredicate>
+									<Node id="138" score="30.25" defaultChild="140">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="2164.3367"/>
+										<Node id="139" score="27.0">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="97.729294"/>
+										</Node>
+										<Node id="140" score="33.5">
+											<SimplePredicate field="displacement" operator="greaterThan" value="97.729294"/>
+										</Node>
+									</Node>
+									<Node id="141" score="23.5" defaultChild="143">
+										<SimplePredicate field="weight" operator="greaterThan" value="2164.3367"/>
+										<Node id="142" score="19.0">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.600372"/>
+										</Node>
+										<Node id="143" score="24.625" defaultChild="145">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="14.600372"/>
+											<Node id="144" score="21.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2265.051"/>
+											</Node>
+											<Node id="145" score="25.833333333333332" defaultChild="146">
+												<SimplePredicate field="weight" operator="greaterThan" value="2265.051"/>
+												<Node id="146" score="24.75" defaultChild="148">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.740192"/>
+													<Node id="147" score="24.0">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="95.35096"/>
+													</Node>
+													<Node id="148" score="25.5">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="95.35096"/>
+													</Node>
+												</Node>
+												<Node id="149" score="28.0">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="16.740192"/>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="150" score="31.05" defaultChild="154">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">74 78 80 82</Array>
+									</SimpleSetPredicate>
+									<Node id="151" score="34.0" defaultChild="153">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.535924"/>
+										<Node id="152" score="36.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="2232.2778"/>
+										</Node>
+										<Node id="153" score="32.0">
+											<SimplePredicate field="weight" operator="greaterThan" value="2232.2778"/>
+										</Node>
+									</Node>
+									<Node id="154" score="28.1" defaultChild="156">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="14.535924"/>
+										<Node id="155" score="29.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="2261.9026"/>
+										</Node>
+										<Node id="156" score="27.2">
+											<SimplePredicate field="weight" operator="greaterThan" value="2261.9026"/>
+										</Node>
+									</Node>
+								</Node>
 							</Node>
 						</Node>
-						<Node score="24.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="113.52449"/>
-							<Node score="25.0">
+						<Node id="157" score="27.495652173913044" defaultChild="158">
+							<SimplePredicate field="weight" operator="greaterThan" value="2368.5183"/>
+							<Node id="158" score="27.297777777777775" defaultChild="159">
+								<SimplePredicate field="cylinders" operator="equal" value="4"/>
+								<Node id="159" score="28.02962962962963" defaultChild="175">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">72 80 82</Array>
+									</SimpleSetPredicate>
+									<Node id="160" score="30.225000000000005" defaultChild="166">
+										<SimplePredicate field="model_year" operator="equal" value="80"/>
+										<Node id="161" score="34.43333333333333" defaultChild="163">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="133.68704"/>
+											<Node id="162" score="31.3">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="80.29092"/>
+											</Node>
+											<Node id="163" score="36.0" defaultChild="165">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="80.29092"/>
+												<Node id="164" score="37.0">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.005045"/>
+												</Node>
+												<Node id="165" score="35.0">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="15.005045"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="166" score="27.7" defaultChild="170">
+											<SimplePredicate field="displacement" operator="greaterThan" value="133.68704"/>
+											<Node id="167" score="29.9" defaultChild="169">
+												<SimpleSetPredicate field="origin" booleanOperator="isIn">
+													<Array type="int">2 3</Array>
+												</SimpleSetPredicate>
+												<Node id="168" score="29.8">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3087.9895"/>
+												</Node>
+												<Node id="169" score="30.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="3087.9895"/>
+												</Node>
+											</Node>
+											<Node id="170" score="26.233333333333334" defaultChild="171">
+												<SimplePredicate field="origin" operator="equal" value="1"/>
+												<Node id="171" score="27.2" defaultChild="173">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.976543"/>
+													<Node id="172" score="26.4">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="142.44748"/>
+													</Node>
+													<Node id="173" score="28.0">
+														<SimplePredicate field="displacement" operator="greaterThan" value="142.44748"/>
+													</Node>
+												</Node>
+												<Node id="174" score="24.3">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="19.976543"/>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="175" score="27.105263157894736" defaultChild="176">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">72 82</Array>
+										</SimpleSetPredicate>
+										<Node id="176" score="29.071428571428573" defaultChild="177">
+											<SimplePredicate field="model_year" operator="equal" value="82"/>
+											<Node id="177" score="28.846153846153847" defaultChild="187">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="92.92913"/>
+												<Node id="178" score="31.2" defaultChild="179">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2595.6868"/>
+													<Node id="179" score="32.5" defaultChild="183">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2577.5842"/>
+														<Node id="180" score="35.0" defaultChild="182">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2450.6497"/>
+															<Node id="181" score="36.0">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="85.41905"/>
+															</Node>
+															<Node id="182" score="34.0">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="85.41905"/>
+															</Node>
+														</Node>
+														<Node id="183" score="30.0" defaultChild="185">
+															<SimplePredicate field="weight" operator="greaterThan" value="2450.6497"/>
+															<Node id="184" score="29.0">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="2563.1978"/>
+															</Node>
+															<Node id="185" score="31.0">
+																<SimplePredicate field="weight" operator="greaterThan" value="2563.1978"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="186" score="26.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="2577.5842"/>
+													</Node>
+												</Node>
+												<Node id="187" score="27.375" defaultChild="193">
+													<SimplePredicate field="weight" operator="greaterThan" value="2595.6868"/>
+													<Node id="188" score="28.5" defaultChild="189">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="132.95241"/>
+														<Node id="189" score="27.666666666666668" defaultChild="190">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2719.9065"/>
+															<Node id="190" score="28.0">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="2636.6636"/>
+															</Node>
+															<Node id="191" score="27.0">
+																<SimplePredicate field="weight" operator="greaterThan" value="2636.6636"/>
+															</Node>
+														</Node>
+														<Node id="192" score="31.0">
+															<SimplePredicate field="weight" operator="greaterThan" value="2719.9065"/>
+														</Node>
+													</Node>
+													<Node id="193" score="26.25" defaultChild="197">
+														<SimplePredicate field="displacement" operator="greaterThan" value="132.95241"/>
+														<Node id="194" score="25.5" defaultChild="196">
+															<SimplePredicate field="displacement" operator="lessOrEqual" value="140.25412"/>
+															<Node id="195" score="27.0">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="86.61843"/>
+															</Node>
+															<Node id="196" score="24.0">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="86.61843"/>
+															</Node>
+														</Node>
+														<Node id="197" score="27.0">
+															<SimplePredicate field="displacement" operator="greaterThan" value="140.25412"/>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="198" score="32.0">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="92.92913"/>
+											</Node>
+										</Node>
+										<Node id="199" score="21.6" defaultChild="200">
+											<SimplePredicate field="model_year" operator="equal" value="72"/>
+											<Node id="200" score="22.0" defaultChild="201">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="137.66507"/>
+												<Node id="201" score="22.333333333333332" defaultChild="203">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2908.2974"/>
+													<Node id="202" score="23.0">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="120.82909"/>
+													</Node>
+													<Node id="203" score="22.0">
+														<SimplePredicate field="displacement" operator="greaterThan" value="120.82909"/>
+													</Node>
+												</Node>
+												<Node id="204" score="21.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="2908.2974"/>
+												</Node>
+											</Node>
+											<Node id="205" score="20.0">
+												<SimplePredicate field="displacement" operator="greaterThan" value="137.66507"/>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="206" score="26.200000000000003" defaultChild="207">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">74 77 78 81</Array>
+									</SimpleSetPredicate>
+									<Node id="207" score="25.585714285714285" defaultChild="217">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.09328"/>
+										<Node id="208" score="26.96" defaultChild="210">
+											<SimplePredicate field="horsepower" operator="lessOrEqual" value="85.92041"/>
+											<Node id="209" score="30.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2418.7366"/>
+											</Node>
+											<Node id="210" score="26.2" defaultChild="214">
+												<SimplePredicate field="weight" operator="greaterThan" value="2418.7366"/>
+												<Node id="211" score="25.5" defaultChild="213">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">74 77</Array>
+													</SimpleSetPredicate>
+													<Node id="212" score="26.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.543114"/>
+													</Node>
+													<Node id="213" score="25.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="16.543114"/>
+													</Node>
+												</Node>
+												<Node id="214" score="26.9" defaultChild="216">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">78 81</Array>
+													</SimpleSetPredicate>
+													<Node id="215" score="27.2">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.789352"/>
+													</Node>
+													<Node id="216" score="26.6">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="15.789352"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="217" score="24.822222222222223" defaultChild="219">
+											<SimplePredicate field="horsepower" operator="greaterThan" value="85.92041"/>
+											<Node id="218" score="27.5">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.28187"/>
+											</Node>
+											<Node id="219" score="24.4875" defaultChild="227">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="14.28187"/>
+												<Node id="220" score="23.75" defaultChild="221">
+													<SimpleSetPredicate field="origin" booleanOperator="isIn">
+														<Array type="int">2 3</Array>
+													</SimpleSetPredicate>
+													<Node id="221" score="24.633333333333336" defaultChild="222">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="129.54367"/>
+														<Node id="222" score="23.95" defaultChild="224">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.040639"/>
+															<Node id="223" score="23.9">
+																<SimplePredicate field="model_year" operator="equal" value="78"/>
+															</Node>
+															<Node id="224" score="24.0">
+																<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																	<Array type="int">74 77 81</Array>
+																</SimpleSetPredicate>
+															</Node>
+														</Node>
+														<Node id="225" score="26.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="15.040639"/>
+														</Node>
+													</Node>
+													<Node id="226" score="21.1">
+														<SimplePredicate field="displacement" operator="greaterThan" value="129.54367"/>
+													</Node>
+												</Node>
+												<Node id="227" score="25.225" defaultChild="229">
+													<SimplePredicate field="origin" operator="equal" value="1"/>
+													<Node id="228" score="25.8">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2706.1086"/>
+													</Node>
+													<Node id="229" score="25.03333333333333" defaultChild="230">
+														<SimplePredicate field="weight" operator="greaterThan" value="2706.1086"/>
+														<Node id="230" score="25.3" defaultChild="232">
+															<SimplePredicate field="displacement" operator="lessOrEqual" value="147.4844"/>
+															<Node id="231" score="25.1">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="88.686226"/>
+															</Node>
+															<Node id="232" score="25.5">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="88.686226"/>
+															</Node>
+														</Node>
+														<Node id="233" score="24.5">
+															<SimplePredicate field="displacement" operator="greaterThan" value="147.4844"/>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="234" score="28.35" defaultChild="235">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="17.09328"/>
+										<Node id="235" score="29.866666666666664" defaultChild="236">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">77 81</Array>
+											</SimpleSetPredicate>
+											<Node id="236" score="30.75" defaultChild="238">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="77.52162"/>
+												<Node id="237" score="29.9">
+													<SimpleSetPredicate field="origin" booleanOperator="isIn">
+														<Array type="int">1 2</Array>
+													</SimpleSetPredicate>
+												</Node>
+												<Node id="238" score="31.6">
+													<SimplePredicate field="origin" operator="equal" value="3"/>
+												</Node>
+											</Node>
+											<Node id="239" score="28.1">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="77.52162"/>
+											</Node>
+										</Node>
+										<Node id="240" score="23.8">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">74 78</Array>
+											</SimpleSetPredicate>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="241" score="36.4">
+								<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+									<Array type="int">3 5 8</Array>
+								</SimpleSetPredicate>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="242" score="26.792537313432835" defaultChild="254">
+						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+							<Array type="int">70 71 73 75 76 79</Array>
+						</SimpleSetPredicate>
+						<Node id="243" score="30.642857142857142" defaultChild="244">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="1855.2992"/>
+							<Node id="244" score="33.0" defaultChild="246">
+								<SimplePredicate field="origin" operator="equal" value="3"/>
+								<Node id="245" score="35.0">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="1760.3167"/>
+								</Node>
+								<Node id="246" score="32.333333333333336" defaultChild="248">
+									<SimplePredicate field="weight" operator="greaterThan" value="1760.3167"/>
+									<Node id="247" score="31.0">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="71.19204"/>
+									</Node>
+									<Node id="248" score="33.0">
+										<SimplePredicate field="displacement" operator="greaterThan" value="71.19204"/>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="249" score="27.5" defaultChild="250">
 								<SimpleSetPredicate field="origin" booleanOperator="isIn">
 									<Array type="int">1 2</Array>
 								</SimpleSetPredicate>
-								<Node score="26.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2373.0"/>
-								</Node>
-								<Node score="24.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.632502"/>
-								</Node>
-							</Node>
-							<Node score="22.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="94.29321"/>
-							</Node>
-						</Node>
-						<Node score="22.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">70 75</Array>
-							</SimpleSetPredicate>
-							<Node score="23.0">
-								<SimpleSetPredicate field="origin" booleanOperator="isIn">
-									<Array type="int">1 3</Array>
-								</SimpleSetPredicate>
-								<Node score="24.0">
-									<SimplePredicate field="origin" operator="equal" value="3"/>
-								</Node>
-							</Node>
-							<Node score="23.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.16131"/>
-							</Node>
-							<Node score="23.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="96.78089"/>
-							</Node>
-						</Node>
-						<Node score="20.0">
-							<SimpleSetPredicate field="origin" booleanOperator="isIn">
-								<Array type="int">2 3</Array>
-							</SimpleSetPredicate>
-						</Node>
-					</Node>
-					<Node score="23.9">
-						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-							<Array type="int">70 79</Array>
-						</SimpleSetPredicate>
-						<Node score="25.4">
-							<SimplePredicate field="origin" operator="equal" value="2"/>
-						</Node>
-					</Node>
-					<Node score="20.0">
-						<SimplePredicate field="model_year" operator="equal" value="73"/>
-					</Node>
-				</Node>
-				<Node score="30.7">
-					<SimplePredicate field="origin" operator="equal" value="2"/>
-				</Node>
-				<Node score="18.0">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">70 74 76 77 80 82</Array>
-					</SimpleSetPredicate>
-					<Node score="17.5">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.263472"/>
-						<Node score="38.0">
-							<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.42425"/>
-							<Node score="24.0">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="212.94894"/>
-								<Node score="21.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.55471"/>
-								</Node>
-							</Node>
-						</Node>
-						<Node score="22.5">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="249.5954"/>
-							<Node score="18.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2778.8047"/>
-								<Node score="21.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.15987"/>
-								</Node>
-							</Node>
-							<Node score="20.0">
-								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-									<Array type="int">70 74 80</Array>
-								</SimpleSetPredicate>
-								<Node score="22.0">
-									<SimplePredicate field="model_year" operator="equal" value="70"/>
-								</Node>
-							</Node>
-							<Node score="22.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2940.2456"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="19.1">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="226.33356"/>
-					</Node>
-					<Node score="18.5">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.819927"/>
-					</Node>
-				</Node>
-				<Node score="15.0">
-					<SimplePredicate field="horsepower" operator="lessOrEqual" value="76.57421"/>
-				</Node>
-				<Node score="19.4">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">73 78 81</Array>
-					</SimpleSetPredicate>
-					<Node score="23.0">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="199.67693"/>
-					</Node>
-					<Node score="20.2">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="209.02292"/>
-						<Node score="20.5">
-							<SimplePredicate field="model_year" operator="equal" value="78"/>
-							<Node score="20.2">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="2974.5747"/>
-							</Node>
-							<Node score="20.8">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.051262"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="18.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.697779"/>
-						<Node score="17.6">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="239.71686"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="18.0">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">71 72 75</Array>
-					</SimpleSetPredicate>
-					<Node score="18.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="3180.3994"/>
-					</Node>
-					<Node score="19.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="3663.093"/>
-					</Node>
-				</Node>
-				<Node score="19.8">
-					<SimplePredicate field="weight" operator="lessOrEqual" value="3128.2546"/>
-				</Node>
-			</Node>
-			<Node score="11.0">
-				<SimplePredicate field="horsepower" operator="lessOrEqual" value="151.9252"/>
-				<Node score="16.0">
-					<SimplePredicate field="horsepower" operator="lessOrEqual" value="141.94518"/>
-					<Node score="17.5">
-						<SimplePredicate field="cylinders" operator="equal" value="8"/>
-						<Node score="26.6">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="3916.741"/>
-							<Node score="23.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.802084"/>
-								<Node score="13.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.621576"/>
-									<Node score="18.2">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">78 79</Array>
-										</SimpleSetPredicate>
-										<Node score="19.4">
-											<SimplePredicate field="model_year" operator="equal" value="78"/>
-											<Node score="18.1">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="3229.0803"/>
-											</Node>
-											<Node score="20.2">
-												<SimplePredicate field="displacement" operator="lessOrEqual" value="312.14453"/>
-												<Node score="19.9">
-													<SimplePredicate field="displacement" operator="lessOrEqual" value="268.75278"/>
-												</Node>
-											</Node>
-										</Node>
-										<Node score="19.2">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="298.07013"/>
-										</Node>
-										<Node score="17.0">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="133.77191"/>
-											<Node score="17.6">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.981147"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node score="20.0">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="267.4558"/>
-									</Node>
-									<Node score="18.0">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">70 72 77</Array>
-										</SimpleSetPredicate>
-										<Node score="17.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="3501.423"/>
-										</Node>
-									</Node>
-								</Node>
-							</Node>
-						</Node>
-						<Node score="17.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">71 72 73 74 77 78 79</Array>
-							</SimpleSetPredicate>
-							<Node score="13.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.264433"/>
-								<Node score="16.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.105918"/>
-									<Node score="15.0">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="137.11818"/>
-										<Node score="13.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="4243.8813"/>
-											<Node score="14.0">
-												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-													<Array type="int">71 73 74</Array>
-												</SimpleSetPredicate>
-											</Node>
-										</Node>
-									</Node>
-									<Node score="17.5">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="4118.0"/>
-										<Node score="16.5">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.241993"/>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="14.0">
+								<Node id="250" score="26.5" defaultChild="252">
 									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-										<Array type="int">71 74 77</Array>
+										<Array type="int">70 71</Array>
+									</SimpleSetPredicate>
+									<Node id="251" score="26.0">
+										<SimplePredicate field="horsepower" operator="lessOrEqual" value="48.22521"/>
+									</Node>
+									<Node id="252" score="27.0">
+										<SimplePredicate field="horsepower" operator="greaterThan" value="48.22521"/>
+									</Node>
+								</Node>
+								<Node id="253" score="29.5">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">73 75 76 79</Array>
 									</SimpleSetPredicate>
 								</Node>
 							</Node>
 						</Node>
-						<Node score="15.5">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="4097.558"/>
-						</Node>
-					</Node>
-					<Node score="16.5">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="203.21169"/>
-						<Node score="32.9">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="3814.7754"/>
-							<Node score="32.7">
-								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-									<Array type="int">70 72 73 74 75 76 77 78 79 80</Array>
-								</SimpleSetPredicate>
-								<Node score="16.2">
+						<Node id="254" score="26.34333333333333" defaultChild="292">
+							<SimplePredicate field="weight" operator="greaterThan" value="1855.2992"/>
+							<Node id="255" score="29.0" defaultChild="256">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="74.30298"/>
+								<Node id="256" score="26.818181818181817" defaultChild="257">
 									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-										<Array type="int">73 74 78</Array>
+										<Array type="int">70 71 73 76</Array>
 									</SimpleSetPredicate>
-									<Node score="19.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2892.8354"/>
-										<Node score="21.6">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2841.9717"/>
-											<Node score="20.3">
-												<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
-													<Array type="int">3 5 6</Array>
-												</SimpleSetPredicate>
-												<Node score="21.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2695.3271"/>
+									<Node id="257" score="28.1875" defaultChild="258">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="2174.9473"/>
+										<Node id="258" score="28.5" defaultChild="262">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="2039.6251"/>
+											<Node id="259" score="30.5" defaultChild="261">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.239342"/>
+												<Node id="260" score="29.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="1964.045"/>
 												</Node>
-												<Node score="20.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2816.4592"/>
+												<Node id="261" score="32.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="1964.045"/>
 												</Node>
 											</Node>
-											<Node score="23.2">
-												<SimplePredicate field="horsepower" operator="lessOrEqual" value="110.34996"/>
-												<Node score="24.0">
-													<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.158423"/>
+											<Node id="262" score="27.5" defaultChild="264">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="17.239342"/>
+												<Node id="263" score="29.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="1944.7196"/>
+												</Node>
+												<Node id="264" score="27.0" defaultChild="266">
+													<SimplePredicate field="weight" operator="greaterThan" value="1944.7196"/>
+													<Node id="265" score="29.0">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="88.47191"/>
+													</Node>
+													<Node id="266" score="26.0">
+														<SimplePredicate field="displacement" operator="greaterThan" value="88.47191"/>
+													</Node>
 												</Node>
 											</Node>
 										</Node>
+										<Node id="267" score="27.25" defaultChild="269">
+											<SimplePredicate field="weight" operator="greaterThan" value="2039.6251"/>
+											<Node id="268" score="30.0">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="95.63847"/>
+											</Node>
+											<Node id="269" score="24.5">
+												<SimplePredicate field="displacement" operator="greaterThan" value="95.63847"/>
+											</Node>
+										</Node>
 									</Node>
-									<Node score="17.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="3221.0007"/>
+									<Node id="270" score="23.166666666666668" defaultChild="272">
+										<SimplePredicate field="weight" operator="greaterThan" value="2174.9473"/>
+										<Node id="271" score="26.5">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.787528"/>
+										</Node>
+										<Node id="272" score="21.5" defaultChild="274">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="15.787528"/>
+											<Node id="273" score="21.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2402.8816"/>
+											</Node>
+											<Node id="274" score="22.0">
+												<SimplePredicate field="weight" operator="greaterThan" value="2402.8816"/>
+											</Node>
+										</Node>
 									</Node>
 								</Node>
-								<Node score="19.0">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="115.216385"/>
-									<Node score="26.8">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">75 77 79 80</Array>
-										</SimpleSetPredicate>
-										<Node score="27.9">
+								<Node id="275" score="31.666666666666668" defaultChild="279">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">75 79</Array>
+									</SimpleSetPredicate>
+									<Node id="276" score="27.0" defaultChild="278">
+										<SimplePredicate field="model_year" operator="equal" value="75"/>
+										<Node id="277" score="29.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="2091.4229"/>
+										</Node>
+										<Node id="278" score="25.0">
+											<SimplePredicate field="weight" operator="greaterThan" value="2091.4229"/>
+										</Node>
+									</Node>
+									<Node id="279" score="33.0" defaultChild="280">
+										<SimplePredicate field="model_year" operator="equal" value="79"/>
+										<Node id="280" score="33.96666666666667" defaultChild="284">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="21.40249"/>
+											<Node id="281" score="32.95" defaultChild="283">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.760445"/>
+												<Node id="282" score="31.8">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="85.46203"/>
+												</Node>
+												<Node id="283" score="34.1">
+													<SimplePredicate field="displacement" operator="greaterThan" value="85.46203"/>
+												</Node>
+											</Node>
+											<Node id="284" score="34.474999999999994" defaultChild="286">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="67.760445"/>
+												<Node id="285" score="37.3">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.40834"/>
+												</Node>
+												<Node id="286" score="33.53333333333333" defaultChild="287">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="69.40834"/>
+													<Node id="287" score="34.35" defaultChild="289">
+														<SimpleSetPredicate field="origin" booleanOperator="isIn">
+															<Array type="int">1 3</Array>
+														</SimpleSetPredicate>
+														<Node id="288" score="34.5">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2174.758"/>
+														</Node>
+														<Node id="289" score="34.2">
+															<SimplePredicate field="weight" operator="greaterThan" value="2174.758"/>
+														</Node>
+													</Node>
+													<Node id="290" score="31.9">
+														<SimplePredicate field="origin" operator="equal" value="2"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="291" score="27.2">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="21.40249"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="292" score="25.014999999999997" defaultChild="312">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="74.30298"/>
+								<Node id="293" score="26.66923076923077" defaultChild="295">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="2250.0405"/>
+									<Node id="294" score="35.7">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="2034.5066"/>
+									</Node>
+									<Node id="295" score="25.916666666666668" defaultChild="297">
+										<SimplePredicate field="weight" operator="greaterThan" value="2034.5066"/>
+										<Node id="296" score="18.0">
 											<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
-												<Array type="int">3 4</Array>
+												<Array type="int">3 8</Array>
 											</SimpleSetPredicate>
-											<Node score="23.7">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.331169"/>
-												<Node score="21.5">
+										</Node>
+										<Node id="297" score="26.636363636363637" defaultChild="298">
+											<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+												<Array type="int">4 5</Array>
+											</SimpleSetPredicate>
+											<Node id="298" score="27.5" defaultChild="300">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2208.7073"/>
+												<Node id="299" score="30.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2067.186"/>
+												</Node>
+												<Node id="300" score="27.142857142857142" defaultChild="301">
+													<SimplePredicate field="weight" operator="greaterThan" value="2067.186"/>
+													<Node id="301" score="26.6" defaultChild="303">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.927159"/>
+														<Node id="302" score="24.0">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="79.10549"/>
+														</Node>
+														<Node id="303" score="27.25" defaultChild="304">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="79.10549"/>
+															<Node id="304" score="27.0">
+																<SimplePredicate field="displacement" operator="lessOrEqual" value="102.54903"/>
+															</Node>
+															<Node id="305" score="28.0">
+																<SimplePredicate field="displacement" operator="greaterThan" value="102.54903"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="306" score="28.5" defaultChild="308">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="15.927159"/>
+														<Node id="307" score="28.0">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2163.1196"/>
+														</Node>
+														<Node id="308" score="29.0">
+															<SimplePredicate field="weight" operator="greaterThan" value="2163.1196"/>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="309" score="24.333333333333332" defaultChild="310">
+												<SimplePredicate field="weight" operator="greaterThan" value="2208.7073"/>
+												<Node id="310" score="25.0">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="116.26836"/>
+												</Node>
+												<Node id="311" score="23.0">
+													<SimplePredicate field="displacement" operator="greaterThan" value="116.26836"/>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="312" score="24.21851851851852" defaultChild="313">
+									<SimplePredicate field="weight" operator="greaterThan" value="2250.0405"/>
+									<Node id="313" score="24.59130434782609" defaultChild="327">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.737932"/>
+										<Node id="314" score="27.325000000000003" defaultChild="315">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">71 76 79</Array>
+											</SimpleSetPredicate>
+											<Node id="315" score="26.11666666666667" defaultChild="316">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="148.86447"/>
+												<Node id="316" score="26.880000000000003" defaultChild="317">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2723.4438"/>
+													<Node id="317" score="27.35" defaultChild="318">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.65208"/>
+														<Node id="318" score="27.8" defaultChild="320">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.449265"/>
+															<Node id="319" score="27.4">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.224409"/>
+															</Node>
+															<Node id="320" score="28.0">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="15.224409"/>
+															</Node>
+														</Node>
+														<Node id="321" score="26.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="17.449265"/>
+														</Node>
+													</Node>
+													<Node id="322" score="25.0">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="90.65208"/>
+													</Node>
+												</Node>
+												<Node id="323" score="22.3">
+													<SimplePredicate field="weight" operator="greaterThan" value="2723.4438"/>
+												</Node>
+											</Node>
+											<Node id="324" score="30.95" defaultChild="326">
+												<SimplePredicate field="displacement" operator="greaterThan" value="148.86447"/>
+												<Node id="325" score="33.5">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.511024"/>
+												</Node>
+												<Node id="326" score="28.4">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="13.511024"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="327" score="23.133333333333333" defaultChild="337">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">70 73 75</Array>
+											</SimpleSetPredicate>
+											<Node id="328" score="24.333333333333332" defaultChild="329">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="113.52449"/>
+												<Node id="329" score="25.0" defaultChild="331">
+													<SimpleSetPredicate field="origin" booleanOperator="isIn">
+														<Array type="int">1 2</Array>
+													</SimpleSetPredicate>
+													<Node id="330" score="26.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2373.0"/>
+													</Node>
+													<Node id="331" score="24.666666666666668" defaultChild="333">
+														<SimplePredicate field="weight" operator="greaterThan" value="2373.0"/>
+														<Node id="332" score="24.0">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.632502"/>
+														</Node>
+														<Node id="333" score="25.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="16.632502"/>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="334" score="23.0" defaultChild="336">
+													<SimplePredicate field="origin" operator="equal" value="3"/>
+													<Node id="335" score="22.0">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="94.29321"/>
+													</Node>
+													<Node id="336" score="24.0">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="94.29321"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="337" score="22.333333333333332" defaultChild="338">
+												<SimplePredicate field="displacement" operator="greaterThan" value="113.52449"/>
+												<Node id="338" score="23.142857142857142" defaultChild="339">
 													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-														<Array type="int">77 79</Array>
+														<Array type="int">70 75</Array>
+													</SimpleSetPredicate>
+													<Node id="339" score="23.5" defaultChild="341">
+														<SimpleSetPredicate field="origin" booleanOperator="isIn">
+															<Array type="int">1 3</Array>
+														</SimpleSetPredicate>
+														<Node id="340" score="24.0">
+															<SimplePredicate field="origin" operator="equal" value="3"/>
+														</Node>
+														<Node id="341" score="23.0">
+															<SimplePredicate field="origin" operator="equal" value="1"/>
+														</Node>
+													</Node>
+													<Node id="342" score="22.666666666666668" defaultChild="344">
+														<SimplePredicate field="origin" operator="equal" value="2"/>
+														<Node id="343" score="23.0">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.16131"/>
+														</Node>
+														<Node id="344" score="22.5" defaultChild="346">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="89.16131"/>
+															<Node id="345" score="23.0">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="96.78089"/>
+															</Node>
+															<Node id="346" score="22.0">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="96.78089"/>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="347" score="19.5" defaultChild="349">
+													<SimplePredicate field="model_year" operator="equal" value="73"/>
+													<Node id="348" score="20.0">
+														<SimpleSetPredicate field="origin" booleanOperator="isIn">
+															<Array type="int">2 3</Array>
+														</SimpleSetPredicate>
+													</Node>
+													<Node id="349" score="19.0">
+														<SimplePredicate field="origin" operator="equal" value="1"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="350" score="22.075000000000003" defaultChild="354">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="18.737932"/>
+										<Node id="351" score="24.65" defaultChild="353">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">70 79</Array>
+											</SimpleSetPredicate>
+											<Node id="352" score="25.4">
+												<SimplePredicate field="origin" operator="equal" value="2"/>
+											</Node>
+											<Node id="353" score="23.9">
+												<SimpleSetPredicate field="origin" booleanOperator="isIn">
+													<Array type="int">1 3</Array>
+												</SimpleSetPredicate>
+											</Node>
+										</Node>
+										<Node id="354" score="19.5" defaultChild="356">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">71 73 75 76</Array>
+											</SimpleSetPredicate>
+											<Node id="355" score="20.0">
+												<SimplePredicate field="model_year" operator="equal" value="73"/>
+											</Node>
+											<Node id="356" score="19.0">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">71 75 76</Array>
+												</SimpleSetPredicate>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</Node>
+				<Node id="357" score="20.40625" defaultChild="359">
+					<SimplePredicate field="cylinders" operator="equal" value="6"/>
+					<Node id="358" score="30.7">
+						<SimplePredicate field="origin" operator="equal" value="2"/>
+					</Node>
+					<Node id="359" score="20.074193548387104" defaultChild="385">
+						<SimpleSetPredicate field="origin" booleanOperator="isIn">
+							<Array type="int">1 3</Array>
+						</SimpleSetPredicate>
+						<Node id="360" score="21.661538461538463" defaultChild="361">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">70 74 76 77 80 82</Array>
+							</SimpleSetPredicate>
+							<Node id="361" score="22.6" defaultChild="367">
+								<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.263472"/>
+								<Node id="362" score="27.666666666666668" defaultChild="363">
+									<SimplePredicate field="horsepower" operator="lessOrEqual" value="89.42425"/>
+									<Node id="363" score="22.5" defaultChild="365">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="212.94894"/>
+										<Node id="364" score="21.0">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.55471"/>
+										</Node>
+										<Node id="365" score="24.0">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="17.55471"/>
+										</Node>
+									</Node>
+									<Node id="366" score="38.0">
+										<SimplePredicate field="displacement" operator="greaterThan" value="212.94894"/>
+									</Node>
+								</Node>
+								<Node id="367" score="20.428571428571427" defaultChild="368">
+									<SimplePredicate field="horsepower" operator="greaterThan" value="89.42425"/>
+									<Node id="368" score="20.916666666666668" defaultChild="372">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="249.5954"/>
+										<Node id="369" score="19.5" defaultChild="371">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="2778.8047"/>
+											<Node id="370" score="21.0">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.15987"/>
+											</Node>
+											<Node id="371" score="18.0">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="15.15987"/>
+											</Node>
+										</Node>
+										<Node id="372" score="21.625" defaultChild="376">
+											<SimplePredicate field="weight" operator="greaterThan" value="2778.8047"/>
+											<Node id="373" score="21.0" defaultChild="375">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">70 74 80</Array>
+												</SimpleSetPredicate>
+												<Node id="374" score="22.0">
+													<SimplePredicate field="model_year" operator="equal" value="70"/>
+												</Node>
+												<Node id="375" score="20.0">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">74 80</Array>
 													</SimpleSetPredicate>
 												</Node>
-												<Node score="25.0">
-													<SimplePredicate field="model_year" operator="equal" value="75"/>
+											</Node>
+											<Node id="376" score="22.25" defaultChild="378">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">76 77 82</Array>
+												</SimpleSetPredicate>
+												<Node id="377" score="22.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2940.2456"/>
+												</Node>
+												<Node id="378" score="22.5">
+													<SimplePredicate field="weight" operator="greaterThan" value="2940.2456"/>
 												</Node>
 											</Node>
 										</Node>
-										<Node score="28.8">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2649.7183"/>
-										</Node>
 									</Node>
-									<Node score="26.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2458.136"/>
-									</Node>
-									<Node score="18.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.4475"/>
-									</Node>
-									<Node score="20.0">
-										<SimplePredicate field="origin" operator="equal" value="2"/>
+									<Node id="379" score="17.5">
+										<SimplePredicate field="displacement" operator="greaterThan" value="249.5954"/>
 									</Node>
 								</Node>
 							</Node>
-							<Node score="25.4">
-								<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
-									<Array type="int">3 5 6</Array>
-								</SimpleSetPredicate>
-								<Node score="23.5">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="2886.1213"/>
+							<Node id="380" score="18.533333333333335" defaultChild="382">
+								<SimplePredicate field="acceleration" operator="greaterThan" value="18.263472"/>
+								<Node id="381" score="19.1">
+									<SimplePredicate field="displacement" operator="lessOrEqual" value="226.33356"/>
 								</Node>
-								<Node score="24.2">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="162.44164"/>
+								<Node id="382" score="18.25" defaultChild="384">
+									<SimplePredicate field="displacement" operator="greaterThan" value="226.33356"/>
+									<Node id="383" score="18.5">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.819927"/>
+									</Node>
+									<Node id="384" score="18.0">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="20.819927"/>
+									</Node>
 								</Node>
-								<Node score="25.0">
+							</Node>
+						</Node>
+						<Node id="385" score="18.927777777777777" defaultChild="387">
+							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+								<Array type="int">71 72 73 75 78 79 81</Array>
+							</SimpleSetPredicate>
+							<Node id="386" score="15.0">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="76.57421"/>
+							</Node>
+							<Node id="387" score="19.418750000000003" defaultChild="403">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="76.57421"/>
+								<Node id="388" score="19.962500000000002" defaultChild="390">
 									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-										<Array type="int">71 82</Array>
+										<Array type="int">73 78 81</Array>
+									</SimpleSetPredicate>
+									<Node id="389" score="23.0">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="199.67693"/>
+									</Node>
+									<Node id="390" score="19.528571428571432" defaultChild="391">
+										<SimplePredicate field="displacement" operator="greaterThan" value="199.67693"/>
+										<Node id="391" score="20.425" defaultChild="392">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="209.02292"/>
+											<Node id="392" score="20.5" defaultChild="394">
+												<SimplePredicate field="model_year" operator="equal" value="78"/>
+												<Node id="393" score="20.2">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2974.5747"/>
+												</Node>
+												<Node id="394" score="20.65" defaultChild="396">
+													<SimplePredicate field="weight" operator="greaterThan" value="2974.5747"/>
+													<Node id="395" score="20.8">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.051262"/>
+													</Node>
+													<Node id="396" score="20.5">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="17.051262"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="397" score="20.2">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">73 81</Array>
+												</SimpleSetPredicate>
+											</Node>
+										</Node>
+										<Node id="398" score="18.333333333333332" defaultChild="399">
+											<SimplePredicate field="displacement" operator="greaterThan" value="209.02292"/>
+											<Node id="399" score="17.8" defaultChild="401">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.697779"/>
+												<Node id="400" score="17.6">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="239.71686"/>
+												</Node>
+												<Node id="401" score="18.0">
+													<SimplePredicate field="displacement" operator="greaterThan" value="239.71686"/>
+												</Node>
+											</Node>
+											<Node id="402" score="19.4">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="16.697779"/>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="403" score="18.875" defaultChild="404">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">71 72 75 79</Array>
+									</SimpleSetPredicate>
+									<Node id="404" score="18.5" defaultChild="406">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">71 72 75</Array>
+										</SimpleSetPredicate>
+										<Node id="405" score="18.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3180.3994"/>
+										</Node>
+										<Node id="406" score="18.75" defaultChild="407">
+											<SimplePredicate field="weight" operator="greaterThan" value="3180.3994"/>
+											<Node id="407" score="19.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="3663.093"/>
+											</Node>
+											<Node id="408" score="18.0">
+												<SimplePredicate field="weight" operator="greaterThan" value="3663.093"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="409" score="20.0" defaultChild="411">
+										<SimplePredicate field="model_year" operator="equal" value="79"/>
+										<Node id="410" score="19.8">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3128.2546"/>
+										</Node>
+										<Node id="411" score="20.2">
+											<SimplePredicate field="weight" operator="greaterThan" value="3128.2546"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</Node>
+			</Node>
+			<Node id="412" score="17.046107784431143" defaultChild="413">
+				<SimplePredicate field="horsepower" operator="greaterThan" value="98.177185"/>
+				<Node id="413" score="18.34508196721312" defaultChild="414">
+					<SimplePredicate field="horsepower" operator="lessOrEqual" value="151.9252"/>
+					<Node id="414" score="19.565555555555555" defaultChild="464">
+						<SimplePredicate field="horsepower" operator="lessOrEqual" value="141.94518"/>
+						<Node id="415" score="17.276923076923076" defaultChild="416">
+							<SimplePredicate field="cylinders" operator="equal" value="8"/>
+							<Node id="416" score="18.68" defaultChild="417">
+								<SimplePredicate field="weight" operator="lessOrEqual" value="3916.741"/>
+								<Node id="417" score="18.11428571428571" defaultChild="418">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.802084"/>
+									<Node id="418" score="17.73846153846154" defaultChild="419">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.621576"/>
+										<Node id="419" score="18.7" defaultChild="427">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">78 79</Array>
+											</SimpleSetPredicate>
+											<Node id="420" score="19.4" defaultChild="422">
+												<SimplePredicate field="model_year" operator="equal" value="78"/>
+												<Node id="421" score="18.1">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3229.0803"/>
+												</Node>
+												<Node id="422" score="19.833333333333332" defaultChild="423">
+													<SimplePredicate field="weight" operator="greaterThan" value="3229.0803"/>
+													<Node id="423" score="20.049999999999997" defaultChild="425">
+														<SimplePredicate field="displacement" operator="lessOrEqual" value="312.14453"/>
+														<Node id="424" score="19.9">
+															<SimplePredicate field="displacement" operator="lessOrEqual" value="268.75278"/>
+														</Node>
+														<Node id="425" score="20.2">
+															<SimplePredicate field="displacement" operator="greaterThan" value="268.75278"/>
+														</Node>
+													</Node>
+													<Node id="426" score="19.4">
+														<SimplePredicate field="displacement" operator="greaterThan" value="312.14453"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="427" score="18.0" defaultChild="429">
+												<SimplePredicate field="model_year" operator="equal" value="79"/>
+												<Node id="428" score="19.2">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="298.07013"/>
+												</Node>
+												<Node id="429" score="17.6" defaultChild="430">
+													<SimplePredicate field="displacement" operator="greaterThan" value="298.07013"/>
+													<Node id="430" score="17.3" defaultChild="432">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="133.77191"/>
+														<Node id="431" score="17.6">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.981147"/>
+														</Node>
+														<Node id="432" score="17.0">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="13.981147"/>
+														</Node>
+													</Node>
+													<Node id="433" score="18.2">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="133.77191"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="434" score="16.2" defaultChild="436">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">70 71 72 73 74 75 76 77 80 81 82</Array>
+											</SimpleSetPredicate>
+											<Node id="435" score="20.0">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="267.4558"/>
+											</Node>
+											<Node id="436" score="15.25" defaultChild="440">
+												<SimplePredicate field="displacement" operator="greaterThan" value="267.4558"/>
+												<Node id="437" score="17.5" defaultChild="439">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">70 72 77</Array>
+													</SimpleSetPredicate>
+													<Node id="438" score="17.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3501.423"/>
+													</Node>
+													<Node id="439" score="18.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="3501.423"/>
+													</Node>
+												</Node>
+												<Node id="440" score="13.0">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">71 73 74 75 76 80 81 82</Array>
+													</SimpleSetPredicate>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="441" score="23.0">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="16.621576"/>
+									</Node>
+								</Node>
+								<Node id="442" score="26.6">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="18.802084"/>
+								</Node>
+							</Node>
+							<Node id="443" score="15.363636363636363" defaultChild="444">
+								<SimplePredicate field="weight" operator="greaterThan" value="3916.741"/>
+								<Node id="444" score="15.11111111111111" defaultChild="445">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">71 72 73 74 77 78 79</Array>
+									</SimpleSetPredicate>
+									<Node id="445" score="14.875" defaultChild="446">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.264433"/>
+										<Node id="446" score="15.333333333333334" defaultChild="452">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.105918"/>
+											<Node id="447" score="14.0" defaultChild="448">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="137.11818"/>
+												<Node id="448" score="13.5" defaultChild="450">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4243.8813"/>
+													<Node id="449" score="14.0">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">71 73 74</Array>
+														</SimpleSetPredicate>
+													</Node>
+													<Node id="450" score="13.0">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">72 77 78 79</Array>
+														</SimpleSetPredicate>
+													</Node>
+												</Node>
+												<Node id="451" score="15.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="4243.8813"/>
+												</Node>
+											</Node>
+											<Node id="452" score="16.666666666666668" defaultChild="453">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="137.11818"/>
+												<Node id="453" score="17.0" defaultChild="455">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4118.0"/>
+													<Node id="454" score="16.5">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.241993"/>
+													</Node>
+													<Node id="455" score="17.5">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="13.241993"/>
+													</Node>
+												</Node>
+												<Node id="456" score="16.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="4118.0"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="457" score="13.5" defaultChild="459">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="15.105918"/>
+											<Node id="458" score="14.0">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">71 74 77</Array>
+												</SimpleSetPredicate>
+											</Node>
+											<Node id="459" score="13.0">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">72 73 78 79</Array>
+												</SimpleSetPredicate>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="460" score="17.0">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="17.264433"/>
+									</Node>
+								</Node>
+								<Node id="461" score="16.5" defaultChild="463">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">70 75 76 80 81 82</Array>
+									</SimpleSetPredicate>
+									<Node id="462" score="15.5">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="4097.558"/>
+									</Node>
+									<Node id="463" score="17.5">
+										<SimplePredicate field="weight" operator="greaterThan" value="4097.558"/>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="464" score="20.495312500000004" defaultChild="516">
+							<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+								<Array type="int">3 4 5 6</Array>
+							</SimpleSetPredicate>
+							<Node id="465" score="22.988888888888887" defaultChild="466">
+								<SimplePredicate field="displacement" operator="lessOrEqual" value="203.21169"/>
+								<Node id="466" score="23.23846153846154" defaultChild="467">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3814.7754"/>
+									<Node id="467" score="22.53333333333333" defaultChild="485">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">70 72 73 74 75 76 77 78 79 80</Array>
+										</SimpleSetPredicate>
+										<Node id="468" score="20.255555555555553" defaultChild="469">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">73 74 78</Array>
+											</SimpleSetPredicate>
+											<Node id="469" score="21.300000000000004" defaultChild="470">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2892.8354"/>
+												<Node id="470" score="21.683333333333334" defaultChild="476">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="2841.9717"/>
+													<Node id="471" score="20.433333333333334" defaultChild="473">
+														<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+															<Array type="int">3 5 6</Array>
+														</SimpleSetPredicate>
+														<Node id="472" score="21.0">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2695.3271"/>
+														</Node>
+														<Node id="473" score="20.15" defaultChild="475">
+															<SimplePredicate field="weight" operator="greaterThan" value="2695.3271"/>
+															<Node id="474" score="20.0">
+																<SimplePredicate field="weight" operator="lessOrEqual" value="2816.4592"/>
+															</Node>
+															<Node id="475" score="20.3">
+																<SimplePredicate field="weight" operator="greaterThan" value="2816.4592"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="476" score="22.933333333333334" defaultChild="477">
+														<SimplePredicate field="cylinders" operator="equal" value="4"/>
+														<Node id="477" score="23.6" defaultChild="479">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="110.34996"/>
+															<Node id="478" score="24.0">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.158423"/>
+															</Node>
+															<Node id="479" score="23.2">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="14.158423"/>
+															</Node>
+														</Node>
+														<Node id="480" score="21.6">
+															<SimplePredicate field="horsepower" operator="greaterThan" value="110.34996"/>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="481" score="19.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="2841.9717"/>
+												</Node>
+											</Node>
+											<Node id="482" score="16.6" defaultChild="484">
+												<SimplePredicate field="weight" operator="greaterThan" value="2892.8354"/>
+												<Node id="483" score="17.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3221.0007"/>
+												</Node>
+												<Node id="484" score="16.2">
+													<SimplePredicate field="weight" operator="greaterThan" value="3221.0007"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="485" score="24.241666666666664" defaultChild="486">
+											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+												<Array type="int">70 72 75 76 77 79 80</Array>
+											</SimpleSetPredicate>
+											<Node id="486" score="23.472727272727273" defaultChild="487">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="115.216385"/>
+												<Node id="487" score="25.02857142857143" defaultChild="488">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">75 77 79 80</Array>
+													</SimpleSetPredicate>
+													<Node id="488" score="23.919999999999998" defaultChild="489">
+														<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+															<Array type="int">3 4</Array>
+														</SimpleSetPredicate>
+														<Node id="489" score="22.925" defaultChild="491">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.331169"/>
+															<Node id="490" score="21.5">
+																<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																	<Array type="int">77 79</Array>
+																</SimpleSetPredicate>
+															</Node>
+															<Node id="491" score="24.35" defaultChild="493">
+																<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																	<Array type="int">75 80</Array>
+																</SimpleSetPredicate>
+																<Node id="492" score="25.0">
+																	<SimplePredicate field="model_year" operator="equal" value="75"/>
+																</Node>
+																<Node id="493" score="23.7">
+																	<SimplePredicate field="model_year" operator="equal" value="80"/>
+																</Node>
+															</Node>
+														</Node>
+														<Node id="494" score="27.9">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="14.331169"/>
+														</Node>
+													</Node>
+													<Node id="495" score="27.8" defaultChild="497">
+														<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+															<Array type="int">5 6</Array>
+														</SimpleSetPredicate>
+														<Node id="496" score="28.8">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="2649.7183"/>
+														</Node>
+														<Node id="497" score="26.8">
+															<SimplePredicate field="weight" operator="greaterThan" value="2649.7183"/>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="498" score="20.75" defaultChild="500">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">70 72 76</Array>
+													</SimpleSetPredicate>
+													<Node id="499" score="26.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2458.136"/>
+													</Node>
+													<Node id="500" score="19.0" defaultChild="502">
+														<SimplePredicate field="weight" operator="greaterThan" value="2458.136"/>
+														<Node id="501" score="18.0">
+															<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.4475"/>
+														</Node>
+														<Node id="502" score="19.5" defaultChild="504">
+															<SimplePredicate field="acceleration" operator="greaterThan" value="15.4475"/>
+															<Node id="503" score="20.0">
+																<SimplePredicate field="origin" operator="equal" value="2"/>
+															</Node>
+															<Node id="504" score="19.0">
+																<SimpleSetPredicate field="origin" booleanOperator="isIn">
+																	<Array type="int">1 3</Array>
+																</SimpleSetPredicate>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="505" score="32.7">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="115.216385"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="506" score="26.2" defaultChild="507">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">71 81 82</Array>
+										</SimpleSetPredicate>
+										<Node id="507" score="24.525" defaultChild="509">
+											<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+												<Array type="int">3 5 6</Array>
+											</SimpleSetPredicate>
+											<Node id="508" score="23.5">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2886.1213"/>
+											</Node>
+											<Node id="509" score="24.866666666666664" defaultChild="511">
+												<SimplePredicate field="weight" operator="greaterThan" value="2886.1213"/>
+												<Node id="510" score="24.2">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="162.44164"/>
+												</Node>
+												<Node id="511" score="25.2" defaultChild="513">
+													<SimplePredicate field="displacement" operator="greaterThan" value="162.44164"/>
+													<Node id="512" score="25.0">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">71 82</Array>
+														</SimpleSetPredicate>
+													</Node>
+													<Node id="513" score="25.4">
+														<SimplePredicate field="model_year" operator="equal" value="81"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="514" score="32.9">
+											<SimplePredicate field="cylinders" operator="equal" value="4"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="515" score="16.5">
+									<SimplePredicate field="weight" operator="greaterThan" value="3814.7754"/>
+								</Node>
+							</Node>
+							<Node id="516" score="18.675675675675677" defaultChild="517">
+								<SimplePredicate field="displacement" operator="greaterThan" value="203.21169"/>
+								<Node id="517" score="19.07857142857143" defaultChild="518">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.21664"/>
+									<Node id="518" score="19.727777777777778" defaultChild="528">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="238.24951"/>
+										<Node id="519" score="19.183333333333334" defaultChild="520">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="229.49245"/>
+											<Node id="520" score="18.9" defaultChild="524">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="109.131256"/>
+												<Node id="521" score="21.25" defaultChild="523">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.967545"/>
+													<Node id="522" score="22.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3407.6172"/>
+													</Node>
+													<Node id="523" score="20.5">
+														<SimplePredicate field="weight" operator="greaterThan" value="3407.6172"/>
+													</Node>
+												</Node>
+												<Node id="524" score="17.333333333333332" defaultChild="526">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="103.967545"/>
+													<Node id="525" score="16.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.129417"/>
+													</Node>
+													<Node id="526" score="18.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="16.129417"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="527" score="20.6">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="109.131256"/>
+											</Node>
+										</Node>
+										<Node id="528" score="20.0" defaultChild="538">
+											<SimplePredicate field="displacement" operator="greaterThan" value="229.49245"/>
+											<Node id="529" score="21.2" defaultChild="530">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="231.99107"/>
+												<Node id="530" score="21.375" defaultChild="531">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.527374"/>
+													<Node id="531" score="21.033333333333335" defaultChild="532">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3389.1313"/>
+														<Node id="532" score="20.8" defaultChild="534">
+															<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																<Array type="int">71 73 75 76 78 80 81 82</Array>
+															</SimpleSetPredicate>
+															<Node id="533" score="21.0">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.226673"/>
+															</Node>
+															<Node id="534" score="20.6">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="15.226673"/>
+															</Node>
+														</Node>
+														<Node id="535" score="21.5">
+															<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																<Array type="int">70 72 74 77 79</Array>
+															</SimpleSetPredicate>
+														</Node>
+													</Node>
+													<Node id="536" score="22.4">
+														<SimplePredicate field="weight" operator="greaterThan" value="3389.1313"/>
+													</Node>
+												</Node>
+												<Node id="537" score="20.5">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="16.527374"/>
+												</Node>
+											</Node>
+											<Node id="538" score="19.142857142857142" defaultChild="539">
+												<SimplePredicate field="displacement" operator="greaterThan" value="231.99107"/>
+												<Node id="539" score="18.666666666666668" defaultChild="540">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.045"/>
+													<Node id="540" score="18.8" defaultChild="542">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3094.8328"/>
+														<Node id="541" score="18.0">
+															<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																<Array type="int">73 76 77 79 80</Array>
+															</SimpleSetPredicate>
+														</Node>
+														<Node id="542" score="19.333333333333332" defaultChild="544">
+															<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+																<Array type="int">70 71 72 74 75 78 81 82</Array>
+															</SimpleSetPredicate>
+															<Node id="543" score="19.0">
+																<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.687616"/>
+															</Node>
+															<Node id="544" score="19.5" defaultChild="546">
+																<SimplePredicate field="acceleration" operator="greaterThan" value="13.687616"/>
+																<Node id="545" score="19.0">
+																	<SimplePredicate field="weight" operator="lessOrEqual" value="2913.2021"/>
+																</Node>
+																<Node id="546" score="20.0">
+																	<SimplePredicate field="weight" operator="greaterThan" value="2913.2021"/>
+																</Node>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="547" score="18.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="3094.8328"/>
+													</Node>
+												</Node>
+												<Node id="548" score="22.0">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="103.045"/>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="549" score="17.91" defaultChild="557">
+										<SimplePredicate field="displacement" operator="greaterThan" value="238.24951"/>
+										<Node id="550" score="16.75" defaultChild="554">
+											<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.54866"/>
+											<Node id="551" score="18.0" defaultChild="553">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.523197"/>
+												<Node id="552" score="19.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3304.6973"/>
+												</Node>
+												<Node id="553" score="17.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="3304.6973"/>
+												</Node>
+											</Node>
+											<Node id="554" score="15.5" defaultChild="556">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="15.523197"/>
+												<Node id="555" score="15.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3747.5078"/>
+												</Node>
+												<Node id="556" score="16.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="3747.5078"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="557" score="18.683333333333334" defaultChild="563">
+											<SimplePredicate field="horsepower" operator="greaterThan" value="103.54866"/>
+											<Node id="558" score="19.366666666666667" defaultChild="560">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.415598"/>
+												<Node id="559" score="22.0">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="105.39844"/>
+												</Node>
+												<Node id="560" score="18.05" defaultChild="562">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="105.39844"/>
+													<Node id="561" score="18.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3148.235"/>
+													</Node>
+													<Node id="562" score="18.1">
+														<SimplePredicate field="weight" operator="greaterThan" value="3148.235"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="563" score="18.0" defaultChild="565">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="15.415598"/>
+												<Node id="564" score="17.5">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">70 71 73 77 79 80 82</Array>
+													</SimpleSetPredicate>
+												</Node>
+												<Node id="565" score="18.25" defaultChild="567">
+													<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+														<Array type="int">72 74 75 76 78 81</Array>
+													</SimpleSetPredicate>
+													<Node id="566" score="18.0">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">72 75 81</Array>
+														</SimpleSetPredicate>
+													</Node>
+													<Node id="567" score="18.5">
+														<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+															<Array type="int">74 76 78</Array>
+														</SimpleSetPredicate>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="568" score="17.422222222222224" defaultChild="572">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="17.21664"/>
+									<Node id="569" score="19.5" defaultChild="571">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">70 71 76 77 79 81 82</Array>
+										</SimpleSetPredicate>
+										<Node id="570" score="19.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3647.3325"/>
+										</Node>
+										<Node id="571" score="20.0">
+											<SimplePredicate field="weight" operator="greaterThan" value="3647.3325"/>
+										</Node>
+									</Node>
+									<Node id="572" score="16.82857142857143" defaultChild="578">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">72 73 74 75 78 80</Array>
+										</SimpleSetPredicate>
+										<Node id="573" score="18.26666666666667" defaultChild="574">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="243.66762"/>
+											<Node id="574" score="18.9" defaultChild="576">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="3656.3423"/>
+												<Node id="575" score="19.2">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3560.2366"/>
+												</Node>
+												<Node id="576" score="18.6">
+													<SimplePredicate field="weight" operator="greaterThan" value="3560.2366"/>
+												</Node>
+											</Node>
+											<Node id="577" score="17.0">
+												<SimplePredicate field="weight" operator="greaterThan" value="3656.3423"/>
+											</Node>
+										</Node>
+										<Node id="578" score="15.75" defaultChild="580">
+											<SimplePredicate field="displacement" operator="greaterThan" value="243.66762"/>
+											<Node id="579" score="16.0">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.36429"/>
+											</Node>
+											<Node id="580" score="15.5" defaultChild="582">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="18.36429"/>
+												<Node id="581" score="15.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3736.249"/>
+												</Node>
+												<Node id="582" score="16.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="3736.249"/>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="583" score="14.9125" defaultChild="591">
+						<SimplePredicate field="horsepower" operator="greaterThan" value="141.94518"/>
+						<Node id="584" score="17.05" defaultChild="586">
+							<SimplePredicate field="weight" operator="lessOrEqual" value="3608.8418"/>
+							<Node id="585" score="19.2">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.94524"/>
+							</Node>
+							<Node id="586" score="16.333333333333332" defaultChild="588">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="146.94524"/>
+								<Node id="587" score="15.0">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="3417.4583"/>
+								</Node>
+								<Node id="588" score="17.0" defaultChild="590">
+									<SimplePredicate field="weight" operator="greaterThan" value="3417.4583"/>
+									<Node id="589" score="16.0">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="314.0475"/>
+									</Node>
+									<Node id="590" score="18.0">
+										<SimplePredicate field="displacement" operator="greaterThan" value="314.0475"/>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="591" score="14.607142857142858" defaultChild="613">
+							<SimplePredicate field="weight" operator="greaterThan" value="3608.8418"/>
+							<Node id="592" score="15.333333333333334" defaultChild="598">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 72 75 77 78 80 82</Array>
+								</SimpleSetPredicate>
+								<Node id="593" score="16.5" defaultChild="594">
+									<SimplePredicate field="displacement" operator="lessOrEqual" value="313.71866"/>
+									<Node id="594" score="16.0" defaultChild="596">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="304.84186"/>
+										<Node id="595" score="17.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3808.972"/>
+										</Node>
+										<Node id="596" score="15.0">
+											<SimplePredicate field="weight" operator="greaterThan" value="3808.972"/>
+										</Node>
+									</Node>
+									<Node id="597" score="17.5">
+										<SimplePredicate field="displacement" operator="greaterThan" value="304.84186"/>
+									</Node>
+								</Node>
+								<Node id="598" score="14.944444444444445" defaultChild="606">
+									<SimplePredicate field="displacement" operator="greaterThan" value="313.71866"/>
+									<Node id="599" score="14.5" defaultChild="600">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.539444"/>
+										<Node id="600" score="14.333333333333334" defaultChild="601">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="360.14575"/>
+											<Node id="601" score="14.5" defaultChild="603">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="340.27686"/>
+												<Node id="602" score="14.0">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.369295"/>
+												</Node>
+												<Node id="603" score="15.0">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="13.369295"/>
+												</Node>
+											</Node>
+											<Node id="604" score="14.0">
+												<SimplePredicate field="displacement" operator="greaterThan" value="340.27686"/>
+											</Node>
+										</Node>
+										<Node id="605" score="15.0">
+											<SimplePredicate field="displacement" operator="greaterThan" value="360.14575"/>
+										</Node>
+									</Node>
+									<Node id="606" score="15.3" defaultChild="608">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="13.539444"/>
+										<Node id="607" score="14.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="4129.935"/>
+										</Node>
+										<Node id="608" score="15.625" defaultChild="612">
+											<SimplePredicate field="weight" operator="greaterThan" value="4129.935"/>
+											<Node id="609" score="15.25" defaultChild="611">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="145.16283"/>
+												<Node id="610" score="15.5">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="330.7433"/>
+												</Node>
+												<Node id="611" score="15.0">
+													<SimplePredicate field="displacement" operator="greaterThan" value="330.7433"/>
+												</Node>
+											</Node>
+											<Node id="612" score="16.0">
+												<SimplePredicate field="horsepower" operator="greaterThan" value="145.16283"/>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="613" score="14.0625" defaultChild="614">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">73 74 76 79 81</Array>
+								</SimpleSetPredicate>
+								<Node id="614" score="14.444444444444445" defaultChild="615">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">74 76 79</Array>
+									</SimpleSetPredicate>
+									<Node id="615" score="15.0" defaultChild="616">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">74 79</Array>
+										</SimpleSetPredicate>
+										<Node id="616" score="14.125" defaultChild="617">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="359.1566"/>
+											<Node id="617" score="13.666666666666666" defaultChild="618">
+												<SimplePredicate field="model_year" operator="equal" value="74"/>
+												<Node id="618" score="14.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4525.964"/>
+												</Node>
+												<Node id="619" score="13.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="4525.964"/>
+												</Node>
+											</Node>
+											<Node id="620" score="15.5">
+												<SimplePredicate field="model_year" operator="equal" value="79"/>
+											</Node>
+										</Node>
+										<Node id="621" score="18.5">
+											<SimplePredicate field="displacement" operator="greaterThan" value="359.1566"/>
+										</Node>
+									</Node>
+									<Node id="622" score="13.75" defaultChild="624">
+										<SimplePredicate field="model_year" operator="equal" value="76"/>
+										<Node id="623" score="13.0">
+											<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.57866"/>
+										</Node>
+										<Node id="624" score="14.0" defaultChild="625">
+											<SimplePredicate field="horsepower" operator="greaterThan" value="146.57866"/>
+											<Node id="625" score="13.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="4008.1716"/>
+											</Node>
+											<Node id="626" score="16.0">
+												<SimplePredicate field="weight" operator="greaterThan" value="4008.1716"/>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="627" score="13.571428571428571" defaultChild="628">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">73 81</Array>
+									</SimpleSetPredicate>
+									<Node id="628" score="14.0" defaultChild="629">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="4727.6724"/>
+										<Node id="629" score="14.2" defaultChild="630">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="4361.7124"/>
+											<Node id="630" score="14.0" defaultChild="632">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="4077.4678"/>
+												<Node id="631" score="13.0">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.80762"/>
+												</Node>
+												<Node id="632" score="14.5" defaultChild="634">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="146.80762"/>
+													<Node id="633" score="14.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="11.787399"/>
+													</Node>
+													<Node id="634" score="15.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="11.787399"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="635" score="14.5" defaultChild="637">
+												<SimplePredicate field="weight" operator="greaterThan" value="4077.4678"/>
+												<Node id="636" score="14.0">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="323.4444"/>
+												</Node>
+												<Node id="637" score="15.0">
+													<SimplePredicate field="displacement" operator="greaterThan" value="323.4444"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="638" score="13.0">
+											<SimplePredicate field="weight" operator="greaterThan" value="4361.7124"/>
+										</Node>
+									</Node>
+									<Node id="639" score="11.0">
+										<SimplePredicate field="weight" operator="greaterThan" value="4727.6724"/>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</Node>
+				<Node id="640" score="13.524444444444443" defaultChild="641">
+					<SimplePredicate field="horsepower" operator="greaterThan" value="151.9252"/>
+					<Node id="641" score="13.429545454545455" defaultChild="642">
+						<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+							<Array type="int">3 4 8</Array>
+						</SimpleSetPredicate>
+						<Node id="642" score="13.75" defaultChild="643">
+							<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.093326"/>
+							<Node id="643" score="13.538461538461538" defaultChild="644">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">70 71 73 74 75 78 79 80 81</Array>
+								</SimpleSetPredicate>
+								<Node id="644" score="12.875" defaultChild="645">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">71 73 79 80</Array>
+									</SimpleSetPredicate>
+									<Node id="645" score="12.666666666666666" defaultChild="647">
+										<SimplePredicate field="horsepower" operator="lessOrEqual" value="228.24374"/>
+										<Node id="646" score="11.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3798.9272"/>
+										</Node>
+										<Node id="647" score="12.785714285714286" defaultChild="653">
+											<SimplePredicate field="weight" operator="greaterThan" value="3798.9272"/>
+											<Node id="648" score="13.2" defaultChild="650">
+												<SimplePredicate field="model_year" operator="equal" value="71"/>
+												<Node id="649" score="14.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4562.4834"/>
+												</Node>
+												<Node id="650" score="12.666666666666666" defaultChild="652">
+													<SimplePredicate field="weight" operator="greaterThan" value="4562.4834"/>
+													<Node id="651" score="12.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="11.900314"/>
+													</Node>
+													<Node id="652" score="13.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="11.900314"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="653" score="12.555555555555555" defaultChild="654">
+												<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+													<Array type="int">73 79 80</Array>
+												</SimpleSetPredicate>
+												<Node id="654" score="12.666666666666666" defaultChild="655">
+													<SimplePredicate field="horsepower" operator="lessOrEqual" value="180.59529"/>
+													<Node id="655" score="12.8" defaultChild="657">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="4839.074"/>
+														<Node id="656" score="13.0">
+															<SimplePredicate field="weight" operator="lessOrEqual" value="4237.3267"/>
+														</Node>
+														<Node id="657" score="12.666666666666666" defaultChild="658">
+															<SimplePredicate field="weight" operator="greaterThan" value="4237.3267"/>
+															<Node id="658" score="13.0">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="177.7678"/>
+															</Node>
+															<Node id="659" score="12.0">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="177.7678"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="660" score="12.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="4839.074"/>
+													</Node>
+												</Node>
+												<Node id="661" score="12.333333333333334" defaultChild="663">
+													<SimplePredicate field="horsepower" operator="greaterThan" value="180.59529"/>
+													<Node id="662" score="13.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="4873.943"/>
+													</Node>
+													<Node id="663" score="12.0">
+														<SimplePredicate field="weight" operator="greaterThan" value="4873.943"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="664" score="16.0">
+										<SimplePredicate field="horsepower" operator="greaterThan" value="228.24374"/>
+									</Node>
+								</Node>
+								<Node id="665" score="14.6" defaultChild="667">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">70 74 75 78 81</Array>
+									</SimpleSetPredicate>
+									<Node id="666" score="16.0">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">75 78 81</Array>
+										</SimpleSetPredicate>
+									</Node>
+									<Node id="667" score="14.444444444444445" defaultChild="668">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">70 74</Array>
+										</SimpleSetPredicate>
+										<Node id="668" score="14.666666666666666" defaultChild="670">
+											<SimplePredicate field="horsepower" operator="lessOrEqual" value="218.70859"/>
+											<Node id="669" score="14.0">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="340.13626"/>
+											</Node>
+											<Node id="670" score="14.8" defaultChild="671">
+												<SimplePredicate field="displacement" operator="greaterThan" value="340.13626"/>
+												<Node id="671" score="15.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4104.749"/>
+												</Node>
+												<Node id="672" score="14.5" defaultChild="674">
+													<SimplePredicate field="weight" operator="greaterThan" value="4104.749"/>
+													<Node id="673" score="15.0">
+														<SimplePredicate field="horsepower" operator="lessOrEqual" value="205.24202"/>
+													</Node>
+													<Node id="674" score="14.0">
+														<SimplePredicate field="horsepower" operator="greaterThan" value="205.24202"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="675" score="14.0">
+											<SimplePredicate field="horsepower" operator="greaterThan" value="218.70859"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="676" score="14.3" defaultChild="677">
+								<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+									<Array type="int">72 76 77 82</Array>
+								</SimpleSetPredicate>
+								<Node id="677" score="14.666666666666666" defaultChild="685">
+									<SimplePredicate field="weight" operator="lessOrEqual" value="4462.0386"/>
+									<Node id="678" score="13.5" defaultChild="680">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">72 82</Array>
+										</SimpleSetPredicate>
+										<Node id="679" score="14.0">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="4161.613"/>
+										</Node>
+										<Node id="680" score="13.333333333333334" defaultChild="681">
+											<SimplePredicate field="weight" operator="greaterThan" value="4161.613"/>
+											<Node id="681" score="13.5" defaultChild="683">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.386356"/>
+												<Node id="682" score="13.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="4352.3037"/>
+												</Node>
+												<Node id="683" score="14.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="4352.3037"/>
+												</Node>
+											</Node>
+											<Node id="684" score="13.0">
+												<SimplePredicate field="acceleration" operator="greaterThan" value="12.386356"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="685" score="15.6" defaultChild="687">
+										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+											<Array type="int">76 77</Array>
+										</SimpleSetPredicate>
+										<Node id="686" score="14.5">
+											<SimplePredicate field="horsepower" operator="lessOrEqual" value="153.99995"/>
+										</Node>
+										<Node id="687" score="15.875" defaultChild="689">
+											<SimplePredicate field="horsepower" operator="greaterThan" value="153.99995"/>
+											<Node id="688" score="16.5">
+												<SimplePredicate field="model_year" operator="equal" value="76"/>
+											</Node>
+											<Node id="689" score="15.666666666666666" defaultChild="691">
+												<SimplePredicate field="model_year" operator="equal" value="77"/>
+												<Node id="690" score="15.5">
+													<SimplePredicate field="displacement" operator="lessOrEqual" value="355.38315"/>
+												</Node>
+												<Node id="691" score="15.75" defaultChild="693">
+													<SimplePredicate field="displacement" operator="greaterThan" value="355.38315"/>
+													<Node id="692" score="16.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="4279.4478"/>
+													</Node>
+													<Node id="693" score="15.5">
+														<SimplePredicate field="weight" operator="greaterThan" value="4279.4478"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="694" score="11.0">
+									<SimplePredicate field="weight" operator="greaterThan" value="4462.0386"/>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="695" score="11.9875" defaultChild="701">
+							<SimplePredicate field="acceleration" operator="greaterThan" value="13.093326"/>
+							<Node id="696" score="14.633333333333333" defaultChild="697">
+								<SimplePredicate field="horsepower" operator="lessOrEqual" value="156.55411"/>
+								<Node id="697" score="13.5" defaultChild="699">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.505398"/>
+									<Node id="698" score="14.0">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="4186.1313"/>
+									</Node>
+									<Node id="699" score="13.0">
+										<SimplePredicate field="weight" operator="greaterThan" value="4186.1313"/>
+									</Node>
+								</Node>
+								<Node id="700" score="16.9">
+									<SimplePredicate field="acceleration" operator="greaterThan" value="14.505398"/>
+								</Node>
+							</Node>
+							<Node id="701" score="10.4" defaultChild="702">
+								<SimplePredicate field="horsepower" operator="greaterThan" value="156.55411"/>
+								<Node id="702" score="10.0" defaultChild="703">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">70 71 73 74 77 78 80 81</Array>
+									</SimpleSetPredicate>
+									<Node id="703" score="10.333333333333334" defaultChild="705">
+										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.42197"/>
+										<Node id="704" score="11.0">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.8149395"/>
+										</Node>
+										<Node id="705" score="10.0">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="13.8149395"/>
+										</Node>
+									</Node>
+									<Node id="706" score="9.0">
+										<SimplePredicate field="acceleration" operator="greaterThan" value="15.42197"/>
+									</Node>
+								</Node>
+								<Node id="707" score="12.0">
+									<SimpleSetPredicate field="model_year" booleanOperator="isIn">
+										<Array type="int">72 75 76 79 82</Array>
 									</SimpleSetPredicate>
 								</Node>
 							</Node>
 						</Node>
 					</Node>
-					<Node score="18.5">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.21664"/>
-						<Node score="22.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="238.24951"/>
-							<Node score="20.6">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="229.49245"/>
-								<Node score="18.0">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="109.131256"/>
-									<Node score="20.5">
-										<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.967545"/>
-										<Node score="22.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="3407.6172"/>
-										</Node>
-									</Node>
-									<Node score="16.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.129417"/>
-									</Node>
-								</Node>
-							</Node>
-							<Node score="20.5">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="231.99107"/>
-								<Node score="22.4">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.527374"/>
-									<Node score="21.5">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="3389.1313"/>
-										<Node score="20.6">
-											<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-												<Array type="int">71 73 75 76 78 80 81 82</Array>
-											</SimpleSetPredicate>
-											<Node score="21.0">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.226673"/>
-											</Node>
-										</Node>
-									</Node>
-								</Node>
-							</Node>
-							<Node score="18.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.045"/>
-								<Node score="20.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="3094.8328"/>
-									<Node score="18.0">
-										<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-											<Array type="int">73 76 77 79 80</Array>
-										</SimpleSetPredicate>
-									</Node>
-									<Node score="19.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.687616"/>
-									</Node>
-									<Node score="19.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="2913.2021"/>
-									</Node>
-								</Node>
-							</Node>
-						</Node>
-						<Node score="16.0">
-							<SimplePredicate field="horsepower" operator="lessOrEqual" value="103.54866"/>
-							<Node score="17.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.523197"/>
-								<Node score="19.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="3304.6973"/>
-								</Node>
-							</Node>
-							<Node score="15.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="3747.5078"/>
-							</Node>
-						</Node>
-						<Node score="18.1">
-							<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.415598"/>
-							<Node score="22.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="105.39844"/>
-							</Node>
-							<Node score="18.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="3148.235"/>
-							</Node>
-						</Node>
-						<Node score="17.5">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">70 71 73 77 79 80 82</Array>
-							</SimpleSetPredicate>
-						</Node>
-						<Node score="18.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">72 75 81</Array>
-							</SimpleSetPredicate>
-						</Node>
-					</Node>
-					<Node score="20.0">
-						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-							<Array type="int">70 71 76 77 79 81 82</Array>
+					<Node id="708" score="17.7">
+						<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
+							<Array type="int">5 6</Array>
 						</SimpleSetPredicate>
-						<Node score="19.0">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="3647.3325"/>
-						</Node>
-					</Node>
-					<Node score="17.0">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="243.66762"/>
-						<Node score="18.6">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="3656.3423"/>
-							<Node score="19.2">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="3560.2366"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="16.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.36429"/>
-					</Node>
-					<Node score="15.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="3736.249"/>
-					</Node>
-				</Node>
-				<Node score="18.0">
-					<SimplePredicate field="weight" operator="lessOrEqual" value="3608.8418"/>
-					<Node score="19.2">
-						<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.94524"/>
-					</Node>
-					<Node score="15.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="3417.4583"/>
-					</Node>
-					<Node score="16.0">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="314.0475"/>
-					</Node>
-				</Node>
-				<Node score="16.0">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">70 71 72 75 77 78 80 82</Array>
-					</SimpleSetPredicate>
-					<Node score="17.5">
-						<SimplePredicate field="displacement" operator="lessOrEqual" value="313.71866"/>
-						<Node score="15.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="304.84186"/>
-							<Node score="17.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="3808.972"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="15.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.539444"/>
-						<Node score="14.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="360.14575"/>
-							<Node score="15.0">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="340.27686"/>
-								<Node score="14.0">
-									<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.369295"/>
-								</Node>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="14.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="4129.935"/>
-					</Node>
-					<Node score="15.0">
-						<SimplePredicate field="horsepower" operator="lessOrEqual" value="145.16283"/>
-						<Node score="15.5">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="330.7433"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="16.0">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">74 76 79</Array>
-					</SimpleSetPredicate>
-					<Node score="18.5">
-						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-							<Array type="int">74 79</Array>
-						</SimpleSetPredicate>
-						<Node score="15.5">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="359.1566"/>
-							<Node score="13.0">
-								<SimplePredicate field="model_year" operator="equal" value="74"/>
-								<Node score="14.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="4525.964"/>
-								</Node>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="13.0">
-						<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.57866"/>
-					</Node>
-					<Node score="13.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="4008.1716"/>
-					</Node>
-				</Node>
-				<Node score="13.0">
-					<SimplePredicate field="weight" operator="lessOrEqual" value="4727.6724"/>
-					<Node score="15.0">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="4361.7124"/>
-						<Node score="15.0">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="4077.4678"/>
-							<Node score="13.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="146.80762"/>
-							</Node>
-							<Node score="14.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="11.787399"/>
-							</Node>
-						</Node>
-						<Node score="14.0">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="323.4444"/>
-						</Node>
-					</Node>
-				</Node>
-			</Node>
-			<Node score="12.0">
-				<SimpleSetPredicate field="cylinders" booleanOperator="isIn">
-					<Array type="int">3 4 8</Array>
-				</SimpleSetPredicate>
-				<Node score="11.0">
-					<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.093326"/>
-					<Node score="14.0">
-						<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-							<Array type="int">70 71 73 74 75 78 79 80 81</Array>
-						</SimpleSetPredicate>
-						<Node score="16.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">71 73 79 80</Array>
-							</SimpleSetPredicate>
-							<Node score="12.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="228.24374"/>
-								<Node score="11.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="3798.9272"/>
-								</Node>
-								<Node score="13.0">
-									<SimplePredicate field="model_year" operator="equal" value="71"/>
-									<Node score="14.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="4562.4834"/>
-									</Node>
-									<Node score="12.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="11.900314"/>
-									</Node>
-								</Node>
-								<Node score="12.0">
-									<SimplePredicate field="horsepower" operator="lessOrEqual" value="180.59529"/>
-									<Node score="12.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="4839.074"/>
-										<Node score="13.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="4237.3267"/>
-										</Node>
-										<Node score="13.0">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="177.7678"/>
-										</Node>
-									</Node>
-								</Node>
-								<Node score="13.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="4873.943"/>
-								</Node>
-							</Node>
-						</Node>
-						<Node score="16.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">75 78 81</Array>
-							</SimpleSetPredicate>
-						</Node>
-						<Node score="14.0">
-							<SimplePredicate field="horsepower" operator="lessOrEqual" value="218.70859"/>
-							<Node score="14.0">
-								<SimplePredicate field="displacement" operator="lessOrEqual" value="340.13626"/>
-							</Node>
-							<Node score="15.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="4104.749"/>
-							</Node>
-							<Node score="15.0">
-								<SimplePredicate field="horsepower" operator="lessOrEqual" value="205.24202"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="15.5">
-						<SimplePredicate field="weight" operator="lessOrEqual" value="4462.0386"/>
-						<Node score="13.0">
-							<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-								<Array type="int">72 82</Array>
-							</SimpleSetPredicate>
-							<Node score="14.0">
-								<SimplePredicate field="weight" operator="lessOrEqual" value="4161.613"/>
-							</Node>
-							<Node score="14.0">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.386356"/>
-								<Node score="13.0">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="4352.3037"/>
-								</Node>
-							</Node>
-						</Node>
-						<Node score="14.5">
-							<SimplePredicate field="horsepower" operator="lessOrEqual" value="153.99995"/>
-						</Node>
-						<Node score="16.5">
-							<SimplePredicate field="model_year" operator="equal" value="76"/>
-						</Node>
-						<Node score="15.5">
-							<SimplePredicate field="displacement" operator="lessOrEqual" value="355.38315"/>
-						</Node>
-						<Node score="16.0">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="4279.4478"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="16.9">
-					<SimplePredicate field="horsepower" operator="lessOrEqual" value="156.55411"/>
-					<Node score="13.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.505398"/>
-						<Node score="14.0">
-							<SimplePredicate field="weight" operator="lessOrEqual" value="4186.1313"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="9.0">
-					<SimpleSetPredicate field="model_year" booleanOperator="isIn">
-						<Array type="int">70 71 73 74 77 78 80 81</Array>
-					</SimpleSetPredicate>
-					<Node score="10.0">
-						<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.42197"/>
-						<Node score="11.0">
-							<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.8149395"/>
-						</Node>
 					</Node>
 				</Node>
 			</Node>

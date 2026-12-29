@@ -171,7 +171,7 @@ def build_audit_cat(classifier, name, **pmml_options):
 
 if "Audit" in datasets:
 	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCat", **pmml_compact_tree_options)
-	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCat", **pmml_compact_tree_options)
+	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCat", **pmml_native_na_tree_options)
 
 def build_multi_audit(classifier, name, **pmml_options):
 	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
@@ -246,7 +246,7 @@ if "Audit" in datasets:
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuditNA", compact = True, input_float = True)
 
 if "Audit" in datasets:
-	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCatNA", **pmml_compact_na_tree_options)
+	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCatNA", **pmml_native_na_tree_options)
 	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCatNA", **pmml_compact_na_tree_options)
 
 def load_sentiment(name):
@@ -496,7 +496,7 @@ def build_auto_cat(regressor, name, **pmml_options):
 	store_csv(mpg, name)
 
 if "Auto" in datasets:
-	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCat", **pmml_compact_tree_options)
+	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCat", **pmml_native_na_tree_options)
 	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCat", **pmml_compact_tree_options)
 
 sparsify("Auto")
@@ -522,4 +522,4 @@ if "Auto" in datasets:
 
 if "Auto" in datasets:
 	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCatNA", **pmml_compact_na_tree_options)
-	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCatNA", **pmml_compact_na_tree_options)
+	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCatNA", **pmml_native_na_tree_options)
