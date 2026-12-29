@@ -23,8 +23,10 @@ import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -34,8 +36,6 @@ import javax.xml.XMLConstants;
 import javax.xml.namespace.QName;
 
 import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 import com.sun.codemodel.JArray;
@@ -314,7 +314,7 @@ public class PMMLObjectUtil {
 			if(value instanceof ComplexArray.ListValue){
 				List<?> elements = (List<?>)value;
 
-				JInvocation invocation = context.staticInvoke(ImmutableList.class, "of");
+				JInvocation invocation = context.staticInvoke(Arrays.class, "asList");
 
 				initializeArray(Object.class, elements, invocation, context);
 
@@ -324,11 +324,11 @@ public class PMMLObjectUtil {
 			if(value instanceof ComplexArray.SetValue){
 				Set<?> elements = (Set<?>)value;
 
-				JInvocation invocation = context.staticInvoke(ImmutableSet.class, "of");
+				JInvocation invocation = context.staticInvoke(Arrays.class, "asList");
 
 				initializeArray(Object.class, new ArrayList<>(elements), invocation, context);
 
-				return invocation;
+				return context._new(LinkedHashSet.class, invocation);
 			}
 		} else
 
