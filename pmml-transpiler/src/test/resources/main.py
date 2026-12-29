@@ -345,19 +345,20 @@ if "Iris" in datasets:
 
 iris_X, iris_y = load_iris("IrisVec")
 
-def build_iris_vec(classifier, name):
+def build_iris_vec(classifier, name, **pmml_options):
 	pipeline = PMMLPipeline([
 		("classifier", classifier)
 	])
 	pipeline.fit(iris_X, iris_y)
+	pipeline.configure(**pmml_options)
 	store_pmml(pipeline, name)
 	species = DataFrame(pipeline.predict(iris_X), columns = ["Species"])
 	species_proba = DataFrame(pipeline.predict_proba(iris_X), columns = ["probability(setosa)", "probability(versicolor)", "probability(virginica)"])
 	store_csv(pandas.concat((species, species_proba), axis = 1), name)
 
 if "Iris" in datasets:
-	build_iris_vec(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIrisVec")
-	build_iris_vec(RandomForestClassifier(n_estimators = 7, max_depth = 3, random_state = 13), "RandomForestIrisVec")
+	build_iris_vec(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIrisVec", **pmml_compact_tree_options)
+	build_iris_vec(RandomForestClassifier(n_estimators = 7, max_depth = 3, random_state = 13), "RandomForestIrisVec", **pmml_compact_tree_options)
 
 #
 # Regression
@@ -427,7 +428,7 @@ if "Auto" in datasets:
 	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", **pmml_native_na_tree_options)
 	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto", **pmml_compact_na_tree_options)
 	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")
-	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto")
+	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto", **pmml_compact_tree_options)
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAuto")
 	build_auto(IsotonicRegression(out_of_bounds = "clip"), "IsotonicRegressionAuto")
 	build_auto(LinearRegression(), "LinearRegressionAuto")
