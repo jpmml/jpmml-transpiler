@@ -75,6 +75,7 @@ import org.jpmml.evaluator.InputField;
 import org.jpmml.evaluator.ModelManager;
 import org.jpmml.evaluator.PMMLManager;
 import org.jpmml.evaluator.ProbabilityDistribution;
+import org.jpmml.evaluator.Regression;
 import org.jpmml.evaluator.SimpleTypeInfo;
 import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.TargetUtil;
@@ -194,34 +195,48 @@ public class ModelTranslator<M extends Model> extends ModelManager<M> {
 
 			JInvocation missingResultInvocation = context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), JExpr._null());
 
-			ValueBuilder valueBuilder = new ValueBuilder(context);
+			JClass regressionClazz = context.ref(Regression.class);
 
-			JClass valueClazz = context.ref(Value.class);
+			if(Objects.equals(regressionClazz, (evaluateMethod.type()).erasure())){
+				JVar regressionVar = context.declare(evaluateMethod.type(), "regression", methodInvocation);
 
-			if(!Objects.equals(valueClazz, (evaluateMethod.type()).erasure())){
-				JVar scoreVar = context.declare(evaluateMethod.type(), "score", methodInvocation);
+				context._returnIf(regressionVar.eq(JExpr._null()), missingResultInvocation);
 
-				context._returnIf(scoreVar.eq(JExpr._null()), missingResultInvocation);
+				context.add(context.staticInvoke(TargetUtil.class, "computeResult", targetField.getDataType(), regressionVar));
 
-				valueBuilder.declare("value", context.getValueFactoryVariable().newValue(scoreVar));
+				context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), regressionVar));
 			} else
 
 			{
-				valueBuilder.declare("value", methodInvocation);
+				ValueBuilder valueBuilder = new ValueBuilder(context);
 
-				JVar valueVar = valueBuilder.getVariable();
+				JClass valueClazz = context.ref(Value.class);
 
-				context._returnIf(valueVar.eq(JExpr._null()), missingResultInvocation);
+				if(!Objects.equals(valueClazz, (evaluateMethod.type()).erasure())){
+					JVar scoreVar = context.declare(evaluateMethod.type(), "score", methodInvocation);
+
+					context._returnIf(scoreVar.eq(JExpr._null()), missingResultInvocation);
+
+					valueBuilder.declare("value", context.getValueFactoryVariable().newValue(scoreVar));
+				} else
+
+				{
+					valueBuilder.declare("value", methodInvocation);
+
+					JVar valueVar = valueBuilder.getVariable();
+
+					context._returnIf(valueVar.eq(JExpr._null()), missingResultInvocation);
+				}
+
+				Target target = targetField.getTarget();
+				if(target != null){
+					translateRegressorTarget(model, target, valueBuilder);
+				}
+
+				JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
+
+				context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), resultInvocation));
 			}
-
-			Target target = targetField.getTarget();
-			if(target != null){
-				translateRegressorTarget(model, target, valueBuilder);
-			}
-
-			JInvocation resultInvocation = createRegressorResultInvocation(targetField, valueBuilder, context);
-
-			context._return(context.staticInvoke(Collections.class, "singletonMap", targetField.getName(), resultInvocation));
 		} finally {
 			context.popScope();
 		}

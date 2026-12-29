@@ -27,10 +27,14 @@ import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JVar;
 import org.dmg.pmml.PMML;
+import org.dmg.pmml.ResultFeature;
+import org.dmg.pmml.Target;
 import org.dmg.pmml.tree.Node;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.evaluator.Classification;
 import org.jpmml.evaluator.ProbabilityDistribution;
+import org.jpmml.evaluator.Regression;
+import org.jpmml.evaluator.TargetField;
 import org.jpmml.evaluator.ValueFactory;
 import org.jpmml.evaluator.Vote;
 import org.jpmml.model.UnsupportedElementException;
@@ -38,6 +42,8 @@ import org.jpmml.translator.IdentifierUtil;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
 import org.jpmml.translator.TranslationContext;
+import org.jpmml.translator.ValueBuilder;
+import org.jpmml.translator.ValueFactoryRef;
 
 public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
@@ -57,11 +63,39 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 		NodeScoreManager scoreManager = new NodeScoreManager(context.ref(Number.class), IdentifierUtil.create("scores", node));
 
-		JMethod evaluateNodeMethod = createEvaluateNodeMethod(scoreManager, context);
+		NodeIdentifierManager<?, ?> identifierManager = null;
+
+		JMethod evaluateNodeMethod;
+
+		if(hasResultFeature(ResultFeature.ENTITY_ID)){
+			identifierManager = new NodeIdentifierManager<>(context.ref(String.class), IdentifierUtil.create("ids", node), createNodeRegistry(), scoreManager);
+
+			evaluateNodeMethod = createEvaluateNodeMethod(identifierManager, context);
+		} else
+
+		{
+			evaluateNodeMethod = createEvaluateNodeMethod(scoreManager, context);
+		}
+
+		JFieldVar idsVar = null;
+		JFieldVar scoreIndicesVar = null;
+
+		if(identifierManager != null){
+			idsVar = initIdentifiersVar(identifierManager, context);
+			scoreIndicesVar = initScoreIndicesVar(identifierManager, context);
+		}
 
 		JFieldVar scoresVar = initScoresVar(scoreManager, context);
 
-		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Number.class, treeModel, false, context);
+		JMethod evaluateTreeModelMethod;
+
+		if(identifierManager != null){
+			evaluateTreeModelMethod = createEvaluatorMethod(Regression.class, treeModel, true, context);
+		} else
+
+		{
+			evaluateTreeModelMethod = createEvaluatorMethod(Number.class, treeModel, false, context);
+		}
 
 		try {
 			context.pushScope(new MethodScope(evaluateTreeModelMethod));
@@ -70,7 +104,31 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 			context._returnIf(indexVar.eq(NodeScoreManager.RESULT_MISSING), JExpr._null());
 
-			context._return(scoresVar.component(indexVar));
+			if(identifierManager != null){
+				TargetField targetField = getSoleTargetField();
+
+				ValueFactoryRef valueFactoryRef = context.getValueFactoryVariable();
+
+				ValueBuilder valueBuilder = new ValueBuilder(context)
+					.declare("value", valueFactoryRef.newValue(scoresVar.component(scoreIndicesVar.component(indexVar))));
+
+				Target target = targetField.getTarget();
+				if(target != null){
+					ModelTranslator.translateRegressorTarget(treeModel, target, valueBuilder);
+				}
+
+				JVar valueVar = valueBuilder.getVariable();
+
+				JDefinedClass nodeScoreClazz = TreeModelTranslator.ensureNodeScoreType(context);
+
+				JDefinedClass nodeScoreImplClazz = TreeModelTranslator.createNodeImplClass(nodeScoreClazz.narrow(context.getNumberTypeVariable()), idsVar.component(indexVar), context);
+
+				context._return(JExpr._new(nodeScoreImplClazz).arg(valueVar));
+			} else
+
+			{
+				context._return(scoresVar.component(indexVar));
+			}
 		} finally {
 			context.popScope();
 		}
@@ -99,7 +157,27 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 		NodeVoteManager voteManager = new NodeVoteManager(context, context.ref(Object.class), IdentifierUtil.create("scores", node));
 
-		JMethod evaluateNodeMethod = createEvaluateNodeMethod(voteManager, context);
+		NodeIdentifierManager<?, ?> identifierManager = null;
+
+		JMethod evaluateNodeMethod;
+
+		if(hasResultFeature(ResultFeature.ENTITY_ID)){
+			identifierManager = new NodeIdentifierManager<>(context.ref(String.class), IdentifierUtil.create("ids", node), createNodeRegistry(), voteManager);
+
+			evaluateNodeMethod = createEvaluateNodeMethod(identifierManager, context);
+		} else
+
+		{
+			evaluateNodeMethod = createEvaluateNodeMethod(voteManager, context);
+		}
+
+		JFieldVar idsVar = null;
+		JFieldVar scoreIndicesVar = null;
+
+		if(identifierManager != null){
+			idsVar = initIdentifiersVar(identifierManager, context);
+			scoreIndicesVar = initScoreIndicesVar(identifierManager, context);
+		}
 
 		JDefinedClass owner = context.getOwner();
 
@@ -107,8 +185,6 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 		voteManager.initArray();
 
 		JFieldVar scoresVar = voteManager.getArrayVar();
-
-		JMethod createVoteMethod = ModelTranslator.ensureCreateVoteMethod(context);
 
 		JMethod evaluateTreeModelMethod = createEvaluatorMethod(Vote.class, treeModel, false, context);
 
@@ -119,7 +195,19 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 			context._returnIf(indexVar.eq(NodeVoteManager.RESULT_MISSING), JExpr._null());
 
-			context._return(JExpr.invoke(createVoteMethod).arg(scoresVar.component(indexVar)));
+			if(identifierManager != null){
+				JDefinedClass nodeVoteClazz = TreeModelTranslator.ensureNodeVoteType(context);
+
+				JDefinedClass nodeVoteImplClazz = TreeModelTranslator.createNodeImplClass(nodeVoteClazz, idsVar.component(indexVar), context);
+
+				context._return(JExpr._new(nodeVoteImplClazz).arg(scoresVar.component(scoreIndicesVar.component(indexVar))));
+			} else
+
+			{
+				JMethod createVoteMethod = ModelTranslator.ensureCreateVoteMethod(context);
+
+				context._return(JExpr.invoke(createVoteMethod).arg(scoresVar.component(indexVar)));
+			}
 		} finally {
 			context.popScope();
 		}
@@ -138,7 +226,27 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 		NodeScoreDistributionManager<?> scoreDistributionManager = new NodeScoreDistributionManager<>(valueFactory, context.ref(Number[].class), IdentifierUtil.create("scores", node), categories);
 
-		JMethod evaluateNodeMethod = createEvaluateNodeMethod(scoreDistributionManager, context);
+		NodeIdentifierManager<?, ?> identifierManager = null;
+
+		JMethod evaluateNodeMethod;
+
+		if(hasResultFeature(ResultFeature.ENTITY_ID)){
+			identifierManager = new NodeIdentifierManager<>(context.ref(String.class), IdentifierUtil.create("ids", node), createNodeRegistry(), scoreDistributionManager);
+
+			evaluateNodeMethod = createEvaluateNodeMethod(identifierManager, context);
+		} else
+
+		{
+			evaluateNodeMethod = createEvaluateNodeMethod(scoreDistributionManager, context);
+		}
+
+		JFieldVar idsVar = null;
+		JFieldVar scoreIndicesVar = null;
+
+		if(identifierManager != null){
+			idsVar = initIdentifiersVar(identifierManager, context);
+			scoreIndicesVar = initScoreIndicesVar(identifierManager, context);
+		}
 
 		JFieldVar scoresVar = initScoresVar(scoreDistributionManager, categories.size(), context);
 
@@ -151,11 +259,25 @@ public class SoleTargetTreeModelTranslator extends TreeModelTranslator {
 
 			context._returnIf(indexVar.eq(NodeScoreDistributionManager.RESULT_MISSING), JExpr._null());
 
-			JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexVar));
+			if(identifierManager != null){
+				JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(scoreIndicesVar.component(indexVar)));
 
-			JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
+				JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
 
-			context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
+				JDefinedClass nodeScoreDistributionClazz = TreeModelTranslator.ensureNodeScoreDistributionType(context);
+
+				JDefinedClass nodeScoreDistributionImplClazz = TreeModelTranslator.createNodeImplClass(nodeScoreDistributionClazz.narrow(context.getNumberTypeVariable()), idsVar.component(indexVar), context);
+
+				context._return(JExpr._new(nodeScoreDistributionImplClazz).arg(valuesInvocation));
+			} else
+
+			{
+				JVar scoreVar = context.declare(Number[].class, "score", scoresVar.component(indexVar));
+
+				JInvocation valuesInvocation = createValueMapInvocation(categories, scoreVar, 0, context);
+
+				context._return(context._new(ProbabilityDistribution.class, valuesInvocation));
+			}
 		} finally {
 			context.popScope();
 		}

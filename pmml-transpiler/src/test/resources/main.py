@@ -135,11 +135,16 @@ def build_audit(classifier, name, **pmml_options):
 	store_pmml(pipeline, name)
 	adjusted = DataFrame(pipeline.predict(audit_X), columns = ["Adjusted"])
 	adjusted_proba = DataFrame(pipeline.predict_proba(audit_X), columns = ["probability(0)", "probability(1)"])
-	store_csv(pandas.concat((adjusted, adjusted_proba), axis = 1), name)
+	adjusted = pandas.concat((adjusted, adjusted_proba), axis = 1)
+	if pmml_options.get("winner_id", False):
+		Xt = mapper.transform(audit_X)
+		adjusted_apply = DataFrame(classifier.apply(Xt), columns = ["nodeId"])
+		adjusted = pandas.concat((adjusted, adjusted_apply), axis = 1)
+	store_csv(adjusted, name)
 
 if "Audit" in datasets:
 	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit", **pmml_native_tree_options)
-	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", **pmml_native_tree_options)
+	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", winner_id = True, **pmml_native_tree_options)
 	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit", **pmml_compact_na_tree_options)
 	build_audit(HistGradientBoostingClassifier(max_iter = 71, categorical_features = [True, True, True, True, True, False, False, False], random_state = 13), "HistGradientBoostingAudit")
 	# XXX
@@ -231,7 +236,7 @@ audit_X, audit_y = load_audit("AuditNA")
 audit_X = audit_X.drop(["Deductions"], axis = 1)
 
 if "Audit" in datasets:
-	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAuditNA", **pmml_native_na_tree_options)
+	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAuditNA", winner_id = True, **pmml_native_na_tree_options)
 	# XXX
 	audit_X = audit_X.astype({"Age" : float})
 	build_audit(LGBMClassifier(objective = "binary", n_estimators = 71, random_state = 13), "LightGBMAuditNA")
@@ -421,11 +426,15 @@ def build_auto(regressor, name, **pmml_options):
 		store_csv(pandas.concat((decision_function, outlier), axis = 1), name)
 	else:
 		mpg = DataFrame(pipeline.predict(auto_X), columns = ["mpg"])
+		if pmml_options.get("winner_id", False):
+			Xt = mapper.transform(auto_X)
+			mpg_apply = DataFrame(regressor.apply(Xt), columns = ["nodeId"])
+			mpg = pandas.concat((mpg, mpg_apply), axis = 1)
 		store_csv(mpg, name)
 
 if "Auto" in datasets:
 	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto", **pmml_compact_tree_options)
-	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", **pmml_native_na_tree_options)
+	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", winner_id = True, **pmml_native_na_tree_options)
 	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto", **pmml_compact_na_tree_options)
 	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")
 	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto", **pmml_compact_tree_options)
@@ -509,7 +518,7 @@ auto_X["model_year"] = auto_X["model_year"].astype(pandas.StringDtype()).astype(
 auto_X["origin"] = auto_X["origin"].astype(pandas.StringDtype()).astype(object)
 
 if "Auto" in datasets:
-	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAutoNA", **pmml_compact_na_tree_options)
+	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAutoNA", winner_id = True, **pmml_compact_na_tree_options)
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAutoNA")
 	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAutoNA", **pmml_native_na_tree_options)
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAutoNA", compact = True, input_float = True)

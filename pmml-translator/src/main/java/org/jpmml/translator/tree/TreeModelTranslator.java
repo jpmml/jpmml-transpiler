@@ -35,11 +35,14 @@ import java.util.stream.Collectors;
 
 import com.google.common.base.Functions;
 import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.BiMap;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Streams;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JCase;
+import com.sun.codemodel.JClass;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpr;
 import com.sun.codemodel.JExpression;
@@ -48,6 +51,8 @@ import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JStatement;
 import com.sun.codemodel.JSwitch;
 import com.sun.codemodel.JType;
+import com.sun.codemodel.JTypeVar;
+import com.sun.codemodel.JVar;
 import org.dmg.pmml.ComplexArray;
 import org.dmg.pmml.DataField;
 import org.dmg.pmml.DataType;
@@ -67,8 +72,18 @@ import org.dmg.pmml.VisitorAction;
 import org.dmg.pmml.tree.Node;
 import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
+import org.jpmml.codemodel.JCodeModelUtil;
 import org.jpmml.codemodel.JIfStatement;
+import org.jpmml.evaluator.EntityUtil;
+import org.jpmml.evaluator.HasEntityId;
+import org.jpmml.evaluator.ProbabilityDistribution;
+import org.jpmml.evaluator.Regression;
 import org.jpmml.evaluator.TokenizedString;
+import org.jpmml.evaluator.TypeUtil;
+import org.jpmml.evaluator.Value;
+import org.jpmml.evaluator.ValueMap;
+import org.jpmml.evaluator.Vote;
+import org.jpmml.evaluator.java.JavaModel;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
@@ -83,13 +98,17 @@ import org.jpmml.translator.FieldInfoMap;
 import org.jpmml.translator.FpPrimitiveEncoder;
 import org.jpmml.translator.FunctionInvocation;
 import org.jpmml.translator.IdentifierUtil;
+import org.jpmml.translator.JClassInitializer;
+import org.jpmml.translator.JDirectInitializer;
 import org.jpmml.translator.JResourceInitializer;
 import org.jpmml.translator.JResourceInitializerFactory;
 import org.jpmml.translator.MethodScope;
 import org.jpmml.translator.ModelTranslator;
+import org.jpmml.translator.Modifiers;
 import org.jpmml.translator.OperableRef;
 import org.jpmml.translator.OrdinalEncoder;
 import org.jpmml.translator.OrdinalRef;
+import org.jpmml.translator.PMMLObjectUtil;
 import org.jpmml.translator.PredicateUtil;
 import org.jpmml.translator.Scope;
 import org.jpmml.translator.TermFrequencyEncoder;
@@ -242,6 +261,38 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		return scoreManager.getArrayVar();
 	}
 
+	protected BiMap<String, Node> createNodeRegistry(){
+		TreeModel treeModel = getModel();
+
+		List<Node> nodes = collectNodes(treeModel);
+
+		return EntityUtil.buildBiMap(nodes);
+	}
+
+	protected JFieldVar initIdentifiersVar(NodeIdentifierManager<?, ?> identifierManager, TranslationContext context){
+		String name = identifierManager.getName();
+
+		String[] values = identifierManager.getValues();
+
+		JClassInitializer classInitializer = createClassInitializer(name, values.length, context);
+
+		return classInitializer.initStringArray(name, values);
+	}
+
+	protected JFieldVar initScoreIndicesVar(NodeIdentifierManager<?, ?> identifierManager, TranslationContext context){
+		TreeModel treeModel = getModel();
+
+		Node node = treeModel.getNode();
+
+		String name = IdentifierUtil.create("scoreIndices", node);
+
+		Integer[] values = identifierManager.getScoreIndices();
+
+		JClassInitializer classInitializer = createClassInitializer(name, values.length, context);
+
+		return classInitializer.initNumberArray(name, Integer.class, values);
+	}
+
 	public NodeType getNodeType(){
 		return this.nodeType;
 	}
@@ -286,6 +337,112 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		}
 
 		return Iterables.getOnlyElement(nodeTypes);
+	}
+
+	static
+	public JDefinedClass ensureNodeScoreType(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JDefinedClass nodeScoreClazz = JCodeModelUtil.getNestedClass(owner, "NodeScore");
+		if(nodeScoreClazz != null){
+			return nodeScoreClazz;
+		}
+
+		nodeScoreClazz = PMMLObjectUtil.createMemberClass(Modifiers.PUBLIC_STATIC_ABSTRACT, "NodeScore", context);
+
+		JTypeVar numberTypeVar = nodeScoreClazz.generify(MethodScope.TYPEVAR_NUMBER, Number.class);
+
+		nodeScoreClazz._extends(context.ref(Regression.class).narrow(numberTypeVar));
+		nodeScoreClazz._implements(HasEntityId.class);
+
+		JMethod constructor = nodeScoreClazz.constructor(Modifiers.PUBLIC);
+
+		JVar valueParam = constructor.param(context.ref(Value.class).narrow(numberTypeVar), "value");
+
+		JBlock block = constructor.body();
+
+		block.invoke("super").arg(valueParam);
+
+		return nodeScoreClazz;
+	}
+
+	static
+	public JDefinedClass ensureNodeScoreDistributionType(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JDefinedClass nodeScoreDistributionClazz = JCodeModelUtil.getNestedClass(owner, "NodeScoreDistribution");
+		if(nodeScoreDistributionClazz != null){
+			return nodeScoreDistributionClazz;
+		}
+
+		nodeScoreDistributionClazz = PMMLObjectUtil.createMemberClass(Modifiers.PUBLIC_STATIC_ABSTRACT, "NodeScoreDistribution", context);
+
+		JTypeVar numberTypeVar = nodeScoreDistributionClazz.generify(MethodScope.TYPEVAR_NUMBER, Number.class);
+
+		nodeScoreDistributionClazz._extends(context.ref(ProbabilityDistribution.class).narrow(numberTypeVar));
+		nodeScoreDistributionClazz._implements(HasEntityId.class);
+
+		JMethod constructor = nodeScoreDistributionClazz.constructor(Modifiers.PUBLIC);
+
+		JVar valuesParam = constructor.param(context.genericRef(ValueMap.class, Object.class, numberTypeVar), "values");
+
+		JBlock block = constructor.body();
+
+		block.invoke("super").arg(valuesParam);
+
+		return nodeScoreDistributionClazz;
+	}
+
+	static
+	public JDefinedClass ensureNodeVoteType(TranslationContext context){
+		JDefinedClass owner = context.getOwner(JavaModel.class);
+
+		JDefinedClass nodeVoteClazz = JCodeModelUtil.getNestedClass(owner, "NodeVote");
+		if(nodeVoteClazz != null){
+			return nodeVoteClazz;
+		}
+
+		nodeVoteClazz = PMMLObjectUtil.createMemberClass(Modifiers.PUBLIC_STATIC_ABSTRACT, "NodeVote", context);
+
+		nodeVoteClazz._extends(Vote.class);
+		nodeVoteClazz._implements(HasEntityId.class);
+
+		JFieldVar scoreVar = nodeVoteClazz.field(Modifiers.PRIVATE, Object.class, "score");
+
+		JMethod constructor = nodeVoteClazz.constructor(Modifiers.PUBLIC);
+
+		JVar scoreParam = constructor.param(Object.class, "score");
+
+		JBlock block = constructor.body();
+
+		block.assign(JExpr.refthis(scoreVar.name()), scoreParam);
+
+		JMethod computeResultMethod = nodeVoteClazz.method(Modifiers.PROTECTED, void.class, "computeResult");
+		computeResultMethod.annotate(Override.class);
+
+		JVar dataTypeParam = computeResultMethod.param(DataType.class, "dataType");
+
+		JBlock computeResultBlock = computeResultMethod.body();
+
+		computeResultBlock.invoke("setResult").arg(context.staticInvoke(TypeUtil.class, "parseOrCast", dataTypeParam, scoreVar));
+
+		return nodeVoteClazz;
+	}
+
+	static
+	public JDefinedClass createNodeImplClass(JClass nodeClazz, JExpression entityIdExpr, TranslationContext context){
+		JCodeModel codeModel = context.getCodeModel();
+
+		JDefinedClass nodeImplClazz = codeModel.anonymousClass(nodeClazz);
+
+		JMethod getEntityIdMethod = nodeImplClazz.method(Modifiers.PUBLIC, String.class, "getEntityId");
+		getEntityIdMethod.annotate(Override.class);
+
+		JBlock block = getEntityIdMethod.body();
+
+		block._return(entityIdExpr);
+
+		return nodeImplClazz;
 	}
 
 	static
@@ -1199,6 +1356,36 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		block.add(ifStatement);
 
 		return new NodeScope(ifStatement);
+	}
+
+	static
+	private JClassInitializer createClassInitializer(String name, int count, TranslationContext context){
+
+		if(JResourceInitializerFactory.isEnabled(count)){
+			JResourceInitializerFactory resourceInitializerFactory = JResourceInitializerFactory.getInstance();
+
+			return resourceInitializerFactory.newResourceInitializer(name, context);
+		}
+
+		return new JDirectInitializer(context);
+	}
+
+	static
+	private List<Node> collectNodes(TreeModel treeModel){
+		List<Node> result = new ArrayList<>();
+
+		Visitor visitor = new AbstractVisitor(){
+
+			@Override
+			public VisitorAction visit(Node node){
+				result.add(node);
+
+				return super.visit(node);
+			}
+		};
+		visitor.applyTo(treeModel);
+
+		return result;
 	}
 
 	static
