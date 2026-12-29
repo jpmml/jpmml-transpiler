@@ -157,11 +157,37 @@ public class JDirectInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
+	public JFieldVar initStringArray(String name, String[] values){
+		TranslationContext context = getContext();
+
+		JClass type = context.ref(String.class);
+
+		JFieldVar constant = createConstant(name, type.array(), context);
+
+		JArray array = createStringArray(type, values, context);
+
+		constant.init(array);
+
+		return constant;
+	}
+
 	static
 	private JArray createNumberArray(JType type, Number[] values, TranslationContext context){
 		JArray result = JExpr.newArray(type);
 
 		for(Number value : values){
+			result.add(PMMLObjectUtil.createExpression(value, context));
+		}
+
+		return result;
+	}
+
+	static
+	private JArray createStringArray(JType type, String[] values, TranslationContext context){
+		JArray result = JExpr.newArray(type);
+
+		for(String value : values){
 			result.add(PMMLObjectUtil.createExpression(value, context));
 		}
 

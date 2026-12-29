@@ -182,6 +182,21 @@ public class JResourceInitializer extends JClassInitializer {
 		return constant;
 	}
 
+	@Override
+	public JFieldVar initStringArray(String name, String[] values){
+		TranslationContext context = getContext();
+
+		JClass type = context.ref(String.class);
+
+		JFieldVar constant = createConstant(name, type.array(), context);
+
+		JInvocation invocation = initObjectArray(type, values);
+
+		assign(constant, invocation);
+
+		return constant;
+	}
+
 	public JFieldVar initNumberMap(String name, Class<? extends Number> valueClazz, Map<?, ? extends Number> map){
 		TranslationContext context = getContext();
 
