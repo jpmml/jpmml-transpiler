@@ -38,6 +38,7 @@ import jakarta.xml.bind.annotation.XmlTransient;
 import org.dmg.pmml.Model;
 import org.dmg.pmml.PMML;
 import org.dmg.pmml.PMMLObject;
+import org.dmg.pmml.tree.Node;
 import org.jpmml.evaluator.ParsedComplexArray;
 import org.jpmml.evaluator.general_regression.ParsedBaseCumHazardTables;
 import org.jpmml.evaluator.java.JavaModel;
@@ -45,6 +46,7 @@ import org.jpmml.evaluator.naive_bayes.ParsedBayesInput;
 import org.jpmml.model.ReflectionUtil;
 import org.jpmml.model.annotations.Property;
 import org.jpmml.model.annotations.ValueConstructor;
+import org.jpmml.translator.tree.NodeTemplate;
 
 public class Template {
 
@@ -57,7 +59,7 @@ public class Template {
 	private List<Field> setterMethodFields = Collections.emptyList();
 
 
-	Template(Class<? extends PMMLObject> clazz){
+	protected Template(Class<? extends PMMLObject> clazz){
 		this(clazz, ReflectionUtil.getFields(clazz));
 	}
 
@@ -139,12 +141,16 @@ public class Template {
 		List<Field> setterMethodFields = getSetterMethodFields();
 
 		for(Field setterMethodField : setterMethodFields){
-			Object value = ReflectionUtil.getFieldValue(setterMethodField, object);
+			Object value = getSetterMethodValue(setterMethodField, object);
 
 			invocation = PMMLObjectUtil.addSetterMethod(setterMethodField, value, invocation, context);
 		}
 
 		return invocation;
+	}
+
+	public Object getSetterMethodValue(Field setterMethodField, PMMLObject object){
+		return ReflectionUtil.getFieldValue(setterMethodField, object);
 	}
 
 	public Field getInstanceField(String name){
@@ -200,6 +206,10 @@ public class Template {
 
 		if((Model.class).isAssignableFrom(clazz)){
 			return new ModelTemplate(clazz.asSubclass(Model.class));
+		} else
+
+		if((Node.class).isAssignableFrom(clazz)){
+			return new NodeTemplate(clazz.asSubclass(Node.class));
 		} else
 
 		// SetHolder implementations
