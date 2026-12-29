@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.135.0"/>
-		<Timestamp>2026-12-28T07:48:25Z</Timestamp>
+		<Timestamp>2026-12-29T08:05:43Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="mpg" optype="continuous" dataType="double"/>
@@ -46,7 +46,7 @@
 			<Interval closure="closedClosed" leftMargin="8.0" rightMargin="24.8"/>
 		</DataField>
 	</DataDictionary>
-	<TreeModel functionName="regression" algorithmName="sklearn.tree._classes.DecisionTreeRegressor">
+	<TreeModel functionName="regression" algorithmName="sklearn.tree._classes.DecisionTreeRegressor" missingValueStrategy="defaultChild" splitCharacteristic="binarySplit">
 		<MiningSchema>
 			<MiningField name="mpg" usageType="target"/>
 			<MiningField name="cylinders" missingValueTreatment="returnInvalid"/>
@@ -96,27 +96,27 @@
 				<NumericInfo minimum="8.0" maximum="24.8" mean="15.541326530612244" standardDeviation="2.7553429127509967" median="15.5" interQuartileRange="3.2499999999999982"/>
 			</UnivariateStats>
 		</ModelStats>
-		<Node id="0" score="23.44591836734694">
+		<Node id="0" score="23.44591836734694" defaultChild="1">
 			<True/>
-			<Node id="1" score="28.64234234234234">
+			<Node id="1" score="28.64234234234234" defaultChild="127">
 				<SimplePredicate field="displacement" operator="lessOrEqual" value="190.5"/>
-				<Node id="2" score="33.666197183098575">
+				<Node id="2" score="33.666197183098575" defaultChild="3">
 					<SimplePredicate field="horsepower" operator="lessOrEqual" value="70.5"/>
-					<Node id="3" score="32.76610169491526">
+					<Node id="3" score="32.76610169491526" defaultChild="4">
 						<SimplePredicate field="model_year" operator="notEqual" value="80"/>
-						<Node id="4" score="32.104">
+						<Node id="4" score="32.104" defaultChild="5">
 							<SimplePredicate field="model_year" operator="notEqual" value="82"/>
-							<Node id="5" score="32.99230769230769">
+							<Node id="5" score="32.99230769230769" defaultChild="6">
 								<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.449999"/>
-								<Node id="6" score="32.11">
+								<Node id="6" score="32.11" defaultChild="7">
 									<SimplePredicate field="model_year" operator="notEqual" value="81"/>
-									<Node id="7" score="32.81818181818182">
+									<Node id="7" score="32.81818181818182" defaultChild="8">
 										<SimplePredicate field="origin" operator="notEqual" value="2"/>
-										<Node id="8" score="32.087500000000006">
+										<Node id="8" score="32.087500000000006" defaultChild="14">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.5"/>
-											<Node id="9" score="34.075">
+											<Node id="9" score="34.075" defaultChild="10">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.449999"/>
-												<Node id="10" score="35.43333333333334">
+												<Node id="10" score="35.43333333333334" defaultChild="11">
 													<SimplePredicate field="model_year" operator="notEqual" value="77"/>
 													<Node id="11" score="34.1">
 														<SimplePredicate field="model_year" operator="notEqual" value="78"/>
@@ -129,11 +129,11 @@
 													<SimplePredicate field="model_year" operator="equal" value="77"/>
 												</Node>
 											</Node>
-											<Node id="14" score="31.425">
+											<Node id="14" score="31.425" defaultChild="22">
 												<SimplePredicate field="acceleration" operator="greaterThan" value="16.449999"/>
-												<Node id="15" score="30.25">
+												<Node id="15" score="30.25" defaultChild="19">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.199999"/>
-													<Node id="16" score="30.75">
+													<Node id="16" score="30.75" defaultChild="18">
 														<SimplePredicate field="weight" operator="lessOrEqual" value="2093.0"/>
 														<Node id="17" score="31.0">
 															<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.75"/>
@@ -142,7 +142,7 @@
 															<SimplePredicate field="acceleration" operator="greaterThan" value="16.75"/>
 														</Node>
 													</Node>
-													<Node id="19" score="29.75">
+													<Node id="19" score="29.75" defaultChild="20">
 														<SimplePredicate field="weight" operator="greaterThan" value="2093.0"/>
 														<Node id="20" score="30.0">
 															<SimplePredicate field="origin" operator="notEqual" value="3"/>
@@ -152,9 +152,9 @@
 														</Node>
 													</Node>
 												</Node>
-												<Node id="22" score="32.0125">
+												<Node id="22" score="32.0125" defaultChild="26">
 													<SimplePredicate field="acceleration" operator="greaterThan" value="17.199999"/>
-													<Node id="23" score="32.93333333333333">
+													<Node id="23" score="32.93333333333333" defaultChild="24">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="57.0"/>
 														<Node id="24" score="33.0">
 															<SimplePredicate field="model_year" operator="notEqual" value="78"/>
@@ -163,14 +163,14 @@
 															<SimplePredicate field="model_year" operator="equal" value="78"/>
 														</Node>
 													</Node>
-													<Node id="26" score="31.46">
+													<Node id="26" score="31.46" defaultChild="28">
 														<SimplePredicate field="horsepower" operator="greaterThan" value="57.0"/>
 														<Node id="27" score="31.0">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="1976.5"/>
 														</Node>
-														<Node id="28" score="31.766666666666666">
+														<Node id="28" score="31.766666666666666" defaultChild="29">
 															<SimplePredicate field="weight" operator="greaterThan" value="1976.5"/>
-															<Node id="29" score="31.9">
+															<Node id="29" score="31.9" defaultChild="31">
 																<SimplePredicate field="horsepower" operator="lessOrEqual" value="66.5"/>
 																<Node id="30" score="32.0">
 																	<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.1"/>
@@ -187,15 +187,15 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="33" score="34.76666666666667">
+										<Node id="33" score="34.76666666666667" defaultChild="34">
 											<SimplePredicate field="horsepower" operator="greaterThan" value="68.5"/>
-											<Node id="34" score="33.839999999999996">
+											<Node id="34" score="33.839999999999996" defaultChild="35">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.3"/>
-												<Node id="35" score="34.3">
+												<Node id="35" score="34.3" defaultChild="36">
 													<SimplePredicate field="model_year" operator="notEqual" value="76"/>
-													<Node id="36" score="34.56666666666667">
+													<Node id="36" score="34.56666666666667" defaultChild="37">
 														<SimplePredicate field="model_year" operator="notEqual" value="77"/>
-														<Node id="37" score="34.35">
+														<Node id="37" score="34.35" defaultChild="39">
 															<SimplePredicate field="origin" operator="notEqual" value="3"/>
 															<Node id="38" score="34.5">
 																<SimplePredicate field="weight" operator="lessOrEqual" value="2175.0"/>
@@ -221,18 +221,18 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="44" score="30.1625">
+									<Node id="44" score="30.1625" defaultChild="45">
 										<SimplePredicate field="origin" operator="equal" value="2"/>
-										<Node id="45" score="29.142857142857142">
+										<Node id="45" score="29.142857142857142" defaultChild="47">
 											<SimplePredicate field="model_year" operator="notEqual" value="79"/>
 											<Node id="46" score="36.0">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="59.0"/>
 											</Node>
-											<Node id="47" score="28.0">
+											<Node id="47" score="28.0" defaultChild="48">
 												<SimplePredicate field="horsepower" operator="greaterThan" value="59.0"/>
-												<Node id="48" score="28.75">
+												<Node id="48" score="28.75" defaultChild="49">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.0"/>
-													<Node id="49" score="28.0">
+													<Node id="49" score="28.0" defaultChild="51">
 														<SimplePredicate field="weight" operator="lessOrEqual" value="1981.5"/>
 														<Node id="50" score="26.0">
 															<SimplePredicate field="horsepower" operator="lessOrEqual" value="68.5"/>
@@ -245,7 +245,7 @@
 														<SimplePredicate field="weight" operator="greaterThan" value="1981.5"/>
 													</Node>
 												</Node>
-												<Node id="53" score="26.5">
+												<Node id="53" score="26.5" defaultChild="54">
 													<SimplePredicate field="acceleration" operator="greaterThan" value="17.0"/>
 													<Node id="54" score="27.0">
 														<SimplePredicate field="model_year" operator="notEqual" value="72"/>
@@ -261,16 +261,16 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="57" score="35.93333333333334">
+								<Node id="57" score="35.93333333333334" defaultChild="58">
 									<SimplePredicate field="model_year" operator="equal" value="81"/>
-									<Node id="58" score="37.58">
+									<Node id="58" score="37.58" defaultChild="60">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="90.0"/>
 										<Node id="59" score="35.1">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
 										</Node>
-										<Node id="60" score="38.2">
+										<Node id="60" score="38.2" defaultChild="64">
 											<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
-											<Node id="61" score="39.05">
+											<Node id="61" score="39.05" defaultChild="63">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="1925.0"/>
 												<Node id="62" score="39.0">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.65"/>
@@ -279,7 +279,7 @@
 													<SimplePredicate field="acceleration" operator="greaterThan" value="16.65"/>
 												</Node>
 											</Node>
-											<Node id="64" score="37.35">
+											<Node id="64" score="37.35" defaultChild="66">
 												<SimplePredicate field="weight" operator="greaterThan" value="1925.0"/>
 												<Node id="65" score="37.0">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2012.5"/>
@@ -290,14 +290,14 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="67" score="33.875">
+									<Node id="67" score="33.875" defaultChild="68">
 										<SimplePredicate field="displacement" operator="greaterThan" value="90.0"/>
-										<Node id="68" score="34.400000000000006">
+										<Node id="68" score="34.400000000000006" defaultChild="70">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.0"/>
 											<Node id="69" score="34.1">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="2015.0"/>
 											</Node>
-											<Node id="70" score="34.55">
+											<Node id="70" score="34.55" defaultChild="72">
 												<SimplePredicate field="weight" operator="greaterThan" value="2015.0"/>
 												<Node id="71" score="34.4">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2130.0"/>
@@ -313,13 +313,13 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="74" score="28.954545454545453">
+							<Node id="74" score="28.954545454545453" defaultChild="75">
 								<SimplePredicate field="acceleration" operator="greaterThan" value="19.449999"/>
-								<Node id="75" score="27.54">
+								<Node id="75" score="27.54" defaultChild="81">
 									<SimplePredicate field="model_year" operator="notEqual" value="78"/>
-									<Node id="76" score="30.0">
+									<Node id="76" score="30.0" defaultChild="77">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="88.0"/>
-										<Node id="77" score="29.333333333333332">
+										<Node id="77" score="29.333333333333332" defaultChild="78">
 											<SimplePredicate field="model_year" operator="notEqual" value="74"/>
 											<Node id="78" score="29.0">
 												<SimplePredicate field="model_year" operator="notEqual" value="71"/>
@@ -332,14 +332,14 @@
 											<SimplePredicate field="model_year" operator="equal" value="74"/>
 										</Node>
 									</Node>
-									<Node id="81" score="25.900000000000002">
+									<Node id="81" score="25.900000000000002" defaultChild="82">
 										<SimplePredicate field="displacement" operator="greaterThan" value="88.0"/>
-										<Node id="82" score="25.1">
+										<Node id="82" score="25.1" defaultChild="83">
 											<SimplePredicate field="model_year" operator="notEqual" value="81"/>
 											<Node id="83" score="26.0">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="21.55"/>
 											</Node>
-											<Node id="84" score="23.75">
+											<Node id="84" score="23.75" defaultChild="85">
 												<SimplePredicate field="acceleration" operator="greaterThan" value="21.55"/>
 												<Node id="85" score="24.5">
 													<SimplePredicate field="model_year" operator="notEqual" value="72"/>
@@ -359,16 +359,16 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="89" score="36.44444444444444">
+						<Node id="89" score="36.44444444444444" defaultChild="90">
 							<SimplePredicate field="model_year" operator="equal" value="82"/>
-							<Node id="90" score="35.5">
+							<Node id="90" score="35.5" defaultChild="92">
 								<SimplePredicate field="origin" operator="notEqual" value="2"/>
 								<Node id="91" score="38.0">
 									<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.349999"/>
 								</Node>
-								<Node id="92" score="34.666666666666664">
+								<Node id="92" score="34.666666666666664" defaultChild="96">
 									<SimplePredicate field="acceleration" operator="greaterThan" value="15.349999"/>
-									<Node id="93" score="31.5">
+									<Node id="93" score="31.5" defaultChild="95">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="1982.5"/>
 										<Node id="94" score="32.0">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="67.5"/>
@@ -377,14 +377,14 @@
 											<SimplePredicate field="horsepower" operator="greaterThan" value="67.5"/>
 										</Node>
 									</Node>
-									<Node id="96" score="36.25">
+									<Node id="96" score="36.25" defaultChild="97">
 										<SimplePredicate field="weight" operator="greaterThan" value="1982.5"/>
-										<Node id="97" score="37.0">
+										<Node id="97" score="37.0" defaultChild="99">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="2185.0"/>
 											<Node id="98" score="38.0">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.75"/>
 											</Node>
-											<Node id="99" score="36.5">
+											<Node id="99" score="36.5" defaultChild="101">
 												<SimplePredicate field="acceleration" operator="greaterThan" value="16.75"/>
 												<Node id="100" score="37.0">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="69.0"/>
@@ -405,21 +405,21 @@
 							</Node>
 						</Node>
 					</Node>
-					<Node id="104" score="38.09166666666667">
+					<Node id="104" score="38.09166666666667" defaultChild="105">
 						<SimplePredicate field="model_year" operator="equal" value="80"/>
-						<Node id="105" score="40.6">
+						<Node id="105" score="40.6" defaultChild="107">
 							<SimplePredicate field="displacement" operator="lessOrEqual" value="94.0"/>
 							<Node id="106" score="29.8">
 								<SimplePredicate field="weight" operator="lessOrEqual" value="1847.5"/>
 							</Node>
-							<Node id="107" score="42.142857142857146">
+							<Node id="107" score="42.142857142857146" defaultChild="113">
 								<SimplePredicate field="weight" operator="greaterThan" value="1847.5"/>
-								<Node id="108" score="39.96666666666667">
+								<Node id="108" score="39.96666666666667" defaultChild="110">
 									<SimplePredicate field="weight" operator="lessOrEqual" value="2052.0"/>
 									<Node id="109" score="44.6">
 										<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.099999"/>
 									</Node>
-									<Node id="110" score="37.650000000000006">
+									<Node id="110" score="37.650000000000006" defaultChild="112">
 										<SimplePredicate field="acceleration" operator="greaterThan" value="15.099999"/>
 										<Node id="111" score="38.1">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="1993.5"/>
@@ -429,17 +429,17 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="113" score="43.775000000000006">
+								<Node id="113" score="43.775000000000006" defaultChild="115">
 									<SimplePredicate field="weight" operator="greaterThan" value="2052.0"/>
 									<Node id="114" score="40.8">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="85.5"/>
 									</Node>
-									<Node id="115" score="44.76666666666667">
+									<Node id="115" score="44.76666666666667" defaultChild="116">
 										<SimplePredicate field="displacement" operator="greaterThan" value="85.5"/>
 										<Node id="116" score="46.6">
 											<SimplePredicate field="origin" operator="notEqual" value="2"/>
 										</Node>
-										<Node id="117" score="43.849999999999994">
+										<Node id="117" score="43.849999999999994" defaultChild="119">
 											<SimplePredicate field="origin" operator="equal" value="2"/>
 											<Node id="118" score="44.3">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="2210.0"/>
@@ -452,11 +452,11 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="120" score="33.075">
+						<Node id="120" score="33.075" defaultChild="121">
 							<SimplePredicate field="displacement" operator="greaterThan" value="94.0"/>
-							<Node id="121" score="31.96666666666667">
+							<Node id="121" score="31.96666666666667" defaultChild="122">
 								<SimplePredicate field="cylinders" operator="notEqual" value="5"/>
-								<Node id="122" score="32.95">
+								<Node id="122" score="32.95" defaultChild="123">
 									<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.9"/>
 									<Node id="123" score="33.8">
 										<SimplePredicate field="origin" operator="notEqual" value="1"/>
@@ -475,41 +475,41 @@
 						</Node>
 					</Node>
 				</Node>
-				<Node id="127" score="26.28013245033113">
+				<Node id="127" score="26.28013245033113" defaultChild="221">
 					<SimplePredicate field="horsepower" operator="greaterThan" value="70.5"/>
-					<Node id="128" score="28.94736842105263">
+					<Node id="128" score="28.94736842105263" defaultChild="170">
 						<SimplePredicate field="horsepower" operator="lessOrEqual" value="84.5"/>
-						<Node id="129" score="31.132">
+						<Node id="129" score="31.132" defaultChild="130">
 							<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.4"/>
-							<Node id="130" score="30.3952380952381">
+							<Node id="130" score="30.3952380952381" defaultChild="131">
 								<SimplePredicate field="model_year" operator="notEqual" value="82"/>
-								<Node id="131" score="29.71578947368421">
+								<Node id="131" score="29.71578947368421" defaultChild="132">
 									<SimplePredicate field="model_year" operator="notEqual" value="80"/>
-									<Node id="132" score="30.62142857142857">
+									<Node id="132" score="30.62142857142857" defaultChild="144">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="2238.0"/>
-										<Node id="134" score="30.633333333333336">
-											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.15"/>
-											<Node id="135" score="30.0">
-												<SimplePredicate field="model_year" operator="notEqual" value="79"/>
-												<Node id="136" score="29.5">
-													<SimplePredicate field="model_year" operator="notEqual" value="77"/>
-												</Node>
-												<Node id="137" score="30.5">
-													<SimplePredicate field="model_year" operator="equal" value="77"/>
-												</Node>
-											</Node>
-											<Node id="138" score="31.9">
-												<SimplePredicate field="model_year" operator="equal" value="79"/>
-											</Node>
-										</Node>
-										<Node id="133" score="32.38333333333333">
+										<Node id="133" score="32.38333333333333" defaultChild="139">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.45"/>
-											<Node id="139" score="34.13333333333333">
+											<Node id="134" score="30.633333333333336" defaultChild="135">
+												<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.15"/>
+												<Node id="135" score="30.0" defaultChild="136">
+													<SimplePredicate field="model_year" operator="notEqual" value="79"/>
+													<Node id="136" score="29.5">
+														<SimplePredicate field="model_year" operator="notEqual" value="77"/>
+													</Node>
+													<Node id="137" score="30.5">
+														<SimplePredicate field="model_year" operator="equal" value="77"/>
+													</Node>
+												</Node>
+												<Node id="138" score="31.9">
+													<SimplePredicate field="model_year" operator="equal" value="79"/>
+												</Node>
+											</Node>
+											<Node id="139" score="34.13333333333333" defaultChild="140">
 												<SimplePredicate field="acceleration" operator="greaterThan" value="14.15"/>
 												<Node id="140" score="35.7">
 													<SimplePredicate field="model_year" operator="notEqual" value="81"/>
 												</Node>
-												<Node id="141" score="33.35">
+												<Node id="141" score="33.35" defaultChild="142">
 													<SimplePredicate field="model_year" operator="equal" value="81"/>
 													<Node id="142" score="33.7">
 														<SimplePredicate field="origin" operator="notEqual" value="2"/>
@@ -520,16 +520,16 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="144" score="29.3">
+										<Node id="144" score="29.3" defaultChild="145">
 											<SimplePredicate field="acceleration" operator="greaterThan" value="14.45"/>
-											<Node id="145" score="28.666666666666668">
+											<Node id="145" score="28.666666666666668" defaultChild="146">
 												<SimplePredicate field="model_year" operator="notEqual" value="78"/>
-												<Node id="146" score="29.25">
+												<Node id="146" score="29.25" defaultChild="148">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2159.5"/>
 													<Node id="147" score="28.0">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="75.5"/>
 													</Node>
-													<Node id="148" score="29.666666666666668">
+													<Node id="148" score="29.666666666666668" defaultChild="150">
 														<SimplePredicate field="horsepower" operator="greaterThan" value="75.5"/>
 														<Node id="149" score="29.0">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="2002.5"/>
@@ -539,7 +539,7 @@
 														</Node>
 													</Node>
 												</Node>
-												<Node id="151" score="27.5">
+												<Node id="151" score="27.5" defaultChild="152">
 													<SimplePredicate field="weight" operator="greaterThan" value="2159.5"/>
 													<Node id="152" score="27.0">
 														<SimplePredicate field="model_year" operator="notEqual" value="72"/>
@@ -549,7 +549,7 @@
 													</Node>
 												</Node>
 											</Node>
-											<Node id="154" score="31.2">
+											<Node id="154" score="31.2" defaultChild="156">
 												<SimplePredicate field="model_year" operator="equal" value="78"/>
 												<Node id="155" score="31.5">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="73.0"/>
@@ -560,19 +560,19 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="157" score="27.18">
+									<Node id="157" score="27.18" defaultChild="158">
 										<SimplePredicate field="weight" operator="greaterThan" value="2238.0"/>
-										<Node id="159" score="26.166666666666668">
-											<SimplePredicate field="horsepower" operator="lessOrEqual" value="79.0"/>
-											<Node id="160" score="26.5">
-												<SimplePredicate field="origin" operator="notEqual" value="2"/>
-											</Node>
-											<Node id="161" score="26.0">
-												<SimplePredicate field="origin" operator="equal" value="2"/>
-											</Node>
-										</Node>
-										<Node id="158" score="26.475">
+										<Node id="158" score="26.475" defaultChild="159">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="82.0"/>
+											<Node id="159" score="26.166666666666668" defaultChild="160">
+												<SimplePredicate field="horsepower" operator="lessOrEqual" value="79.0"/>
+												<Node id="160" score="26.5">
+													<SimplePredicate field="origin" operator="notEqual" value="2"/>
+												</Node>
+												<Node id="161" score="26.0">
+													<SimplePredicate field="origin" operator="equal" value="2"/>
+												</Node>
+											</Node>
 											<Node id="162" score="27.4">
 												<SimplePredicate field="horsepower" operator="greaterThan" value="79.0"/>
 											</Node>
@@ -582,7 +582,7 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="164" score="36.85">
+								<Node id="164" score="36.85" defaultChild="166">
 									<SimplePredicate field="model_year" operator="equal" value="80"/>
 									<Node id="165" score="41.5">
 										<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.95"/>
@@ -592,7 +592,7 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="167" score="35.0">
+							<Node id="167" score="35.0" defaultChild="169">
 								<SimplePredicate field="model_year" operator="equal" value="82"/>
 								<Node id="168" score="32.0">
 									<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.3"/>
@@ -602,29 +602,29 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="170" score="27.240624999999998">
+						<Node id="170" score="27.240624999999998" defaultChild="171">
 							<SimplePredicate field="acceleration" operator="greaterThan" value="15.4"/>
-							<Node id="171" score="26.679310344827588">
+							<Node id="171" score="26.679310344827588" defaultChild="172">
 								<SimplePredicate field="model_year" operator="notEqual" value="80"/>
-								<Node id="172" score="25.960869565217386">
+								<Node id="172" score="25.960869565217386" defaultChild="173">
 									<SimplePredicate field="model_year" operator="notEqual" value="81"/>
-									<Node id="173" score="25.08888888888889">
+									<Node id="173" score="25.08888888888889" defaultChild="174">
 										<SimplePredicate field="horsepower" operator="lessOrEqual" value="81.5"/>
-										<Node id="174" score="24.573333333333334">
+										<Node id="174" score="24.573333333333334" defaultChild="175">
 											<SimplePredicate field="origin" operator="notEqual" value="3"/>
-											<Node id="175" score="24.0">
+											<Node id="175" score="24.0" defaultChild="176">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="2608.5"/>
-												<Node id="177" score="24.0">
-													<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.0"/>
-												</Node>
-												<Node id="176" score="25.0">
+												<Node id="176" score="25.0" defaultChild="178">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.85"/>
-													<Node id="178" score="25.333333333333332">
+													<Node id="177" score="24.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.0"/>
+													</Node>
+													<Node id="178" score="25.333333333333332" defaultChild="180">
 														<SimplePredicate field="acceleration" operator="greaterThan" value="16.0"/>
 														<Node id="179" score="25.0">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="2239.0"/>
 														</Node>
-														<Node id="180" score="25.666666666666668">
+														<Node id="180" score="25.666666666666668" defaultChild="182">
 															<SimplePredicate field="weight" operator="greaterThan" value="2239.0"/>
 															<Node id="181" score="25.0">
 																<SimplePredicate field="horsepower" operator="lessOrEqual" value="77.0"/>
@@ -635,9 +635,9 @@
 														</Node>
 													</Node>
 												</Node>
-												<Node id="183" score="22.0">
+												<Node id="183" score="22.0" defaultChild="184">
 													<SimplePredicate field="acceleration" operator="greaterThan" value="17.85"/>
-													<Node id="184" score="21.666666666666668">
+													<Node id="184" score="21.666666666666668" defaultChild="186">
 														<SimplePredicate field="model_year" operator="notEqual" value="75"/>
 														<Node id="185" score="21.0">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="2404.5"/>
@@ -651,12 +651,12 @@
 													</Node>
 												</Node>
 											</Node>
-											<Node id="188" score="26.866666666666664">
+											<Node id="188" score="26.866666666666664" defaultChild="189">
 												<SimplePredicate field="weight" operator="greaterThan" value="2608.5"/>
 												<Node id="189" score="25.4">
 													<SimplePredicate field="cylinders" operator="notEqual" value="4"/>
 												</Node>
-												<Node id="190" score="27.6">
+												<Node id="190" score="27.6" defaultChild="192">
 													<SimplePredicate field="cylinders" operator="equal" value="4"/>
 													<Node id="191" score="28.0">
 														<SimplePredicate field="displacement" operator="lessOrEqual" value="130.5"/>
@@ -667,9 +667,9 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="193" score="27.666666666666668">
+										<Node id="193" score="27.666666666666668" defaultChild="194">
 											<SimplePredicate field="origin" operator="equal" value="3"/>
-											<Node id="194" score="28.5">
+											<Node id="194" score="28.5" defaultChild="196">
 												<SimplePredicate field="model_year" operator="notEqual" value="77"/>
 												<Node id="195" score="28.0">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2163.0"/>
@@ -683,14 +683,14 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="198" score="29.1">
+									<Node id="198" score="29.1" defaultChild="199">
 										<SimplePredicate field="horsepower" operator="greaterThan" value="81.5"/>
-										<Node id="199" score="30.625">
+										<Node id="199" score="30.625" defaultChild="201">
 											<SimplePredicate field="displacement" operator="lessOrEqual" value="137.5"/>
 											<Node id="200" score="33.5">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="2147.0"/>
 											</Node>
-											<Node id="201" score="29.666666666666668">
+											<Node id="201" score="29.666666666666668" defaultChild="202">
 												<SimplePredicate field="weight" operator="greaterThan" value="2147.0"/>
 												<Node id="202" score="29.0">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.949999"/>
@@ -705,11 +705,11 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="205" score="29.433333333333326">
+								<Node id="205" score="29.433333333333326" defaultChild="211">
 									<SimplePredicate field="model_year" operator="equal" value="81"/>
-									<Node id="206" score="31.566666666666666">
+									<Node id="206" score="31.566666666666666" defaultChild="207">
 										<SimplePredicate field="horsepower" operator="lessOrEqual" value="78.0"/>
-										<Node id="207" score="32.0">
+										<Node id="207" score="32.0" defaultChild="209">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.949999"/>
 											<Node id="208" score="32.4">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="114.0"/>
@@ -722,12 +722,12 @@
 											<SimplePredicate field="acceleration" operator="greaterThan" value="18.949999"/>
 										</Node>
 									</Node>
-									<Node id="211" score="27.3">
+									<Node id="211" score="27.3" defaultChild="212">
 										<SimplePredicate field="horsepower" operator="greaterThan" value="78.0"/>
 										<Node id="212" score="28.1">
 											<SimplePredicate field="origin" operator="notEqual" value="1"/>
 										</Node>
-										<Node id="213" score="26.9">
+										<Node id="213" score="26.9" defaultChild="215">
 											<SimplePredicate field="origin" operator="equal" value="1"/>
 											<Node id="214" score="27.2">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="143.0"/>
@@ -739,12 +739,12 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="216" score="32.666666666666664">
+							<Node id="216" score="32.666666666666664" defaultChild="218">
 								<SimplePredicate field="model_year" operator="equal" value="80"/>
 								<Node id="217" score="34.3">
 									<SimplePredicate field="weight" operator="lessOrEqual" value="2239.0"/>
 								</Node>
-								<Node id="218" score="31.85">
+								<Node id="218" score="31.85" defaultChild="220">
 									<SimplePredicate field="weight" operator="greaterThan" value="2239.0"/>
 									<Node id="219" score="32.4">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="113.5"/>
@@ -756,23 +756,23 @@
 							</Node>
 						</Node>
 					</Node>
-					<Node id="221" score="24.662765957446815">
+					<Node id="221" score="24.662765957446815" defaultChild="222">
 						<SimplePredicate field="horsepower" operator="greaterThan" value="84.5"/>
-						<Node id="222" score="25.41898734177215">
+						<Node id="222" score="25.41898734177215" defaultChild="223">
 							<SimplePredicate field="weight" operator="lessOrEqual" value="2920.0"/>
-							<Node id="223" score="26.073913043478264">
+							<Node id="223" score="26.073913043478264" defaultChild="224">
 								<SimplePredicate field="model_year" operator="notEqual" value="73"/>
-								<Node id="224" score="25.550819672131148">
+								<Node id="224" score="25.550819672131148" defaultChild="225">
 									<SimplePredicate field="model_year" operator="notEqual" value="80"/>
-									<Node id="225" score="24.835294117647056">
+									<Node id="225" score="24.835294117647056" defaultChild="226">
 										<SimplePredicate field="model_year" operator="notEqual" value="82"/>
-										<Node id="226" score="24.495652173913037">
+										<Node id="226" score="24.495652173913037" defaultChild="227">
 											<SimplePredicate field="model_year" operator="notEqual" value="79"/>
-											<Node id="227" score="21.95">
+											<Node id="227" score="21.95" defaultChild="228">
 												<SimplePredicate field="cylinders" operator="notEqual" value="4"/>
-												<Node id="228" score="20.7">
+												<Node id="228" score="20.7" defaultChild="229">
 													<SimplePredicate field="displacement" operator="lessOrEqual" value="157.0"/>
-													<Node id="229" score="19.65">
+													<Node id="229" score="19.65" defaultChild="230">
 														<SimplePredicate field="model_year" operator="notEqual" value="77"/>
 														<Node id="230" score="19.0">
 															<SimplePredicate field="cylinders" operator="notEqual" value="5"/>
@@ -781,7 +781,7 @@
 															<SimplePredicate field="cylinders" operator="equal" value="5"/>
 														</Node>
 													</Node>
-													<Node id="232" score="21.75">
+													<Node id="232" score="21.75" defaultChild="234">
 														<SimplePredicate field="model_year" operator="equal" value="77"/>
 														<Node id="233" score="21.5">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="2767.5"/>
@@ -791,7 +791,7 @@
 														</Node>
 													</Node>
 												</Node>
-												<Node id="235" score="24.45">
+												<Node id="235" score="24.45" defaultChild="237">
 													<SimplePredicate field="displacement" operator="greaterThan" value="157.0"/>
 													<Node id="236" score="23.5">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="113.0"/>
@@ -801,54 +801,54 @@
 													</Node>
 												</Node>
 											</Node>
-											<Node id="238" score="24.8775">
+											<Node id="238" score="24.8775" defaultChild="266">
 												<SimplePredicate field="cylinders" operator="equal" value="4"/>
-												<Node id="239" score="26.055555555555554">
+												<Node id="239" score="26.055555555555554" defaultChild="240">
 													<SimplePredicate field="displacement" operator="lessOrEqual" value="119.5"/>
-													<Node id="241" score="26.666666666666668">
-														<SimplePredicate field="horsepower" operator="lessOrEqual" value="94.0"/>
-														<Node id="242" score="27.333333333333332">
-															<SimplePredicate field="model_year" operator="notEqual" value="70"/>
-															<Node id="243" score="27.6">
-																<SimplePredicate field="horsepower" operator="lessOrEqual" value="92.5"/>
-																<Node id="244" score="27.333333333333332">
-																	<SimplePredicate field="displacement" operator="lessOrEqual" value="102.0"/>
-																	<Node id="245" score="27.0">
-																		<SimplePredicate field="weight" operator="lessOrEqual" value="2209.0"/>
-																	</Node>
-																	<Node id="246" score="28.0">
-																		<SimplePredicate field="weight" operator="greaterThan" value="2209.0"/>
-																	</Node>
-																</Node>
-																<Node id="247" score="28.0">
-																	<SimplePredicate field="displacement" operator="greaterThan" value="102.0"/>
-																</Node>
-															</Node>
-															<Node id="248" score="26.0">
-																<SimplePredicate field="horsepower" operator="greaterThan" value="92.5"/>
-															</Node>
-														</Node>
-														<Node id="249" score="25.333333333333332">
-															<SimplePredicate field="model_year" operator="equal" value="70"/>
-															<Node id="250" score="27.0">
-																<SimplePredicate field="origin" operator="notEqual" value="2"/>
-															</Node>
-															<Node id="251" score="24.5">
-																<SimplePredicate field="origin" operator="equal" value="2"/>
-																<Node id="252" score="24.0">
-																	<SimplePredicate field="displacement" operator="lessOrEqual" value="108.5"/>
-																</Node>
-																<Node id="253" score="25.0">
-																	<SimplePredicate field="displacement" operator="greaterThan" value="108.5"/>
-																</Node>
-															</Node>
-														</Node>
-													</Node>
-													<Node id="240" score="25.652941176470588">
+													<Node id="240" score="25.652941176470588" defaultChild="241">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="98.5"/>
-														<Node id="254" score="24.5125">
+														<Node id="241" score="26.666666666666668" defaultChild="242">
+															<SimplePredicate field="horsepower" operator="lessOrEqual" value="94.0"/>
+															<Node id="242" score="27.333333333333332" defaultChild="243">
+																<SimplePredicate field="model_year" operator="notEqual" value="70"/>
+																<Node id="243" score="27.6" defaultChild="244">
+																	<SimplePredicate field="horsepower" operator="lessOrEqual" value="92.5"/>
+																	<Node id="244" score="27.333333333333332" defaultChild="245">
+																		<SimplePredicate field="displacement" operator="lessOrEqual" value="102.0"/>
+																		<Node id="245" score="27.0">
+																			<SimplePredicate field="weight" operator="lessOrEqual" value="2209.0"/>
+																		</Node>
+																		<Node id="246" score="28.0">
+																			<SimplePredicate field="weight" operator="greaterThan" value="2209.0"/>
+																		</Node>
+																	</Node>
+																	<Node id="247" score="28.0">
+																		<SimplePredicate field="displacement" operator="greaterThan" value="102.0"/>
+																	</Node>
+																</Node>
+																<Node id="248" score="26.0">
+																	<SimplePredicate field="horsepower" operator="greaterThan" value="92.5"/>
+																</Node>
+															</Node>
+															<Node id="249" score="25.333333333333332" defaultChild="250">
+																<SimplePredicate field="model_year" operator="equal" value="70"/>
+																<Node id="250" score="27.0">
+																	<SimplePredicate field="origin" operator="notEqual" value="2"/>
+																</Node>
+																<Node id="251" score="24.5" defaultChild="253">
+																	<SimplePredicate field="origin" operator="equal" value="2"/>
+																	<Node id="252" score="24.0">
+																		<SimplePredicate field="displacement" operator="lessOrEqual" value="108.5"/>
+																	</Node>
+																	<Node id="253" score="25.0">
+																		<SimplePredicate field="displacement" operator="greaterThan" value="108.5"/>
+																	</Node>
+																</Node>
+															</Node>
+														</Node>
+														<Node id="254" score="24.5125" defaultChild="258">
 															<SimplePredicate field="horsepower" operator="greaterThan" value="94.0"/>
-															<Node id="255" score="26.1">
+															<Node id="255" score="26.1" defaultChild="257">
 																<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.799999"/>
 																<Node id="256" score="25.0">
 																	<SimplePredicate field="horsepower" operator="lessOrEqual" value="96.0"/>
@@ -857,11 +857,11 @@
 																	<SimplePredicate field="horsepower" operator="greaterThan" value="96.0"/>
 																</Node>
 															</Node>
-															<Node id="258" score="23.983333333333334">
+															<Node id="258" score="23.983333333333334" defaultChild="259">
 																<SimplePredicate field="acceleration" operator="greaterThan" value="14.799999"/>
-																<Node id="259" score="23.78">
+																<Node id="259" score="23.78" defaultChild="260">
 																	<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.25"/>
-																	<Node id="260" score="23.975">
+																	<Node id="260" score="23.975" defaultChild="262">
 																		<SimplePredicate field="weight" operator="lessOrEqual" value="2619.5"/>
 																		<Node id="261" score="23.9">
 																			<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.95"/>
@@ -884,26 +884,26 @@
 														<SimplePredicate field="horsepower" operator="greaterThan" value="98.5"/>
 													</Node>
 												</Node>
-												<Node id="266" score="23.913636363636364">
+												<Node id="266" score="23.913636363636364" defaultChild="267">
 													<SimplePredicate field="displacement" operator="greaterThan" value="119.5"/>
-													<Node id="267" score="24.450000000000003">
+													<Node id="267" score="24.450000000000003" defaultChild="268">
 														<SimplePredicate field="model_year" operator="notEqual" value="72"/>
-														<Node id="269" score="23.4">
-															<SimplePredicate field="horsepower" operator="lessOrEqual" value="87.0"/>
-															<Node id="270" score="23.8">
-																<SimplePredicate field="model_year" operator="notEqual" value="71"/>
-															</Node>
-															<Node id="271" score="23.0">
-																<SimplePredicate field="model_year" operator="equal" value="71"/>
-															</Node>
-														</Node>
-														<Node id="268" score="24.900000000000002">
+														<Node id="268" score="24.900000000000002" defaultChild="272">
 															<SimplePredicate field="horsepower" operator="lessOrEqual" value="96.5"/>
-															<Node id="272" score="25.2">
-																<SimplePredicate field="horsepower" operator="greaterThan" value="87.0"/>
-																<Node id="273" score="24.88888888888889">
+															<Node id="269" score="23.4" defaultChild="270">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="87.0"/>
+																<Node id="270" score="23.8">
 																	<SimplePredicate field="model_year" operator="notEqual" value="71"/>
-																	<Node id="274" score="23.3">
+																</Node>
+																<Node id="271" score="23.0">
+																	<SimplePredicate field="model_year" operator="equal" value="71"/>
+																</Node>
+															</Node>
+															<Node id="272" score="25.2" defaultChild="273">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="87.0"/>
+																<Node id="273" score="24.88888888888889" defaultChild="277">
+																	<SimplePredicate field="model_year" operator="notEqual" value="71"/>
+																	<Node id="274" score="23.3" defaultChild="275">
 																		<SimplePredicate field="weight" operator="lessOrEqual" value="2537.5"/>
 																		<Node id="275" score="21.1">
 																			<SimplePredicate field="model_year" operator="notEqual" value="77"/>
@@ -912,26 +912,26 @@
 																			<SimplePredicate field="model_year" operator="equal" value="77"/>
 																		</Node>
 																	</Node>
-																	<Node id="277" score="25.342857142857145">
+																	<Node id="277" score="25.342857142857145" defaultChild="279">
 																		<SimplePredicate field="weight" operator="greaterThan" value="2537.5"/>
 																		<Node id="278" score="27.5">
 																			<SimplePredicate field="weight" operator="lessOrEqual" value="2566.0"/>
 																		</Node>
-																		<Node id="279" score="24.983333333333334">
+																		<Node id="279" score="24.983333333333334" defaultChild="281">
 																			<SimplePredicate field="weight" operator="greaterThan" value="2566.0"/>
 																			<Node id="280" score="24.0">
 																				<SimplePredicate field="displacement" operator="lessOrEqual" value="137.0"/>
 																			</Node>
-																			<Node id="281" score="25.18">
+																			<Node id="281" score="25.18" defaultChild="282">
 																				<SimplePredicate field="displacement" operator="greaterThan" value="137.0"/>
-																				<Node id="283" score="25.8">
-																					<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.65"/>
-																				</Node>
-																				<Node id="282" score="25.35">
+																				<Node id="282" score="25.35" defaultChild="284">
 																					<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.9"/>
-																					<Node id="284" score="25.2">
+																					<Node id="283" score="25.8">
+																						<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.65"/>
+																					</Node>
+																					<Node id="284" score="25.2" defaultChild="285">
 																						<SimplePredicate field="acceleration" operator="greaterThan" value="14.65"/>
-																						<Node id="285" score="25.05">
+																						<Node id="285" score="25.05" defaultChild="287">
 																							<SimplePredicate field="model_year" operator="notEqual" value="77"/>
 																							<Node id="286" score="25.1">
 																								<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.0"/>
@@ -957,13 +957,13 @@
 																</Node>
 															</Node>
 														</Node>
-														<Node id="291" score="23.55">
+														<Node id="291" score="23.55" defaultChild="292">
 															<SimplePredicate field="horsepower" operator="greaterThan" value="96.5"/>
-															<Node id="292" score="23.060000000000002">
+															<Node id="292" score="23.060000000000002" defaultChild="293">
 																<SimplePredicate field="model_year" operator="notEqual" value="70"/>
-																<Node id="293" score="22.575000000000003">
+																<Node id="293" score="22.575000000000003" defaultChild="297">
 																	<SimplePredicate field="model_year" operator="notEqual" value="75"/>
-																	<Node id="294" score="23.6">
+																	<Node id="294" score="23.6" defaultChild="296">
 																		<SimplePredicate field="horsepower" operator="lessOrEqual" value="107.5"/>
 																		<Node id="295" score="24.0">
 																			<SimplePredicate field="weight" operator="lessOrEqual" value="2617.0"/>
@@ -972,7 +972,7 @@
 																			<SimplePredicate field="weight" operator="greaterThan" value="2617.0"/>
 																		</Node>
 																	</Node>
-																	<Node id="297" score="21.55">
+																	<Node id="297" score="21.55" defaultChild="298">
 																		<SimplePredicate field="horsepower" operator="greaterThan" value="107.5"/>
 																		<Node id="298" score="21.5">
 																			<SimplePredicate field="model_year" operator="notEqual" value="78"/>
@@ -991,9 +991,9 @@
 															</Node>
 														</Node>
 													</Node>
-													<Node id="302" score="21.5">
+													<Node id="302" score="21.5" defaultChild="306">
 														<SimplePredicate field="model_year" operator="equal" value="72"/>
-														<Node id="303" score="22.5">
+														<Node id="303" score="22.5" defaultChild="305">
 															<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
 															<Node id="304" score="22.0">
 																<SimplePredicate field="weight" operator="lessOrEqual" value="2450.5"/>
@@ -1002,7 +1002,7 @@
 																<SimplePredicate field="weight" operator="greaterThan" value="2450.5"/>
 															</Node>
 														</Node>
-														<Node id="306" score="20.5">
+														<Node id="306" score="20.5" defaultChild="308">
 															<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
 															<Node id="307" score="21.0">
 																<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.0"/>
@@ -1015,19 +1015,19 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="309" score="27.959999999999997">
+										<Node id="309" score="27.959999999999997" defaultChild="311">
 											<SimplePredicate field="model_year" operator="equal" value="79"/>
 											<Node id="310" score="22.3">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="145.5"/>
 											</Node>
-											<Node id="311" score="29.375">
+											<Node id="311" score="29.375" defaultChild="313">
 												<SimplePredicate field="displacement" operator="greaterThan" value="145.5"/>
 												<Node id="312" score="33.5">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2575.5"/>
 												</Node>
-												<Node id="313" score="28.0">
+												<Node id="313" score="28.0" defaultChild="314">
 													<SimplePredicate field="weight" operator="greaterThan" value="2575.5"/>
-													<Node id="314" score="28.6">
+													<Node id="314" score="28.6" defaultChild="315">
 														<SimplePredicate field="weight" operator="lessOrEqual" value="2685.0"/>
 														<Node id="315" score="28.4">
 															<SimplePredicate field="cylinders" operator="notEqual" value="6"/>
@@ -1043,33 +1043,33 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="318" score="29.2">
+									<Node id="318" score="29.2" defaultChild="324">
 										<SimplePredicate field="model_year" operator="equal" value="82"/>
-										<Node id="320" score="35.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2485.0"/>
-											<Node id="321" score="36.0">
-												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
-											</Node>
-											<Node id="322" score="34.0">
-												<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
-											</Node>
-										</Node>
-										<Node id="319" score="33.666666666666664">
+										<Node id="319" score="33.666666666666664" defaultChild="320">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="2580.0"/>
+											<Node id="320" score="35.0" defaultChild="322">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2485.0"/>
+												<Node id="321" score="36.0">
+													<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
+												</Node>
+												<Node id="322" score="34.0">
+													<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
+												</Node>
+											</Node>
 											<Node id="323" score="31.0">
 												<SimplePredicate field="weight" operator="greaterThan" value="2485.0"/>
 											</Node>
 										</Node>
-										<Node id="324" score="27.285714285714285">
+										<Node id="324" score="27.285714285714285" defaultChild="325">
 											<SimplePredicate field="weight" operator="greaterThan" value="2580.0"/>
-											<Node id="325" score="26.5">
+											<Node id="325" score="26.5" defaultChild="326">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="94.0"/>
-												<Node id="327" score="26.0">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="2595.0"/>
-												</Node>
-												<Node id="326" score="27.0">
+												<Node id="326" score="27.0" defaultChild="328">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="2827.5"/>
-													<Node id="328" score="27.25">
+													<Node id="327" score="26.0">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="2595.0"/>
+													</Node>
+													<Node id="328" score="27.25" defaultChild="329">
 														<SimplePredicate field="weight" operator="greaterThan" value="2595.0"/>
 														<Node id="329" score="27.0">
 															<SimplePredicate field="acceleration" operator="lessOrEqual" value="19.1"/>
@@ -1089,11 +1089,11 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="333" score="30.0625">
+								<Node id="333" score="30.0625" defaultChild="334">
 									<SimplePredicate field="model_year" operator="equal" value="80"/>
-									<Node id="334" score="30.971428571428568">
+									<Node id="334" score="30.971428571428568" defaultChild="338">
 										<SimplePredicate field="cylinders" operator="notEqual" value="3"/>
-										<Node id="335" score="36.0">
+										<Node id="335" score="36.0" defaultChild="336">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="2589.0"/>
 											<Node id="336" score="37.0">
 												<SimplePredicate field="origin" operator="notEqual" value="2"/>
@@ -1102,19 +1102,19 @@
 												<SimplePredicate field="origin" operator="equal" value="2"/>
 											</Node>
 										</Node>
-										<Node id="338" score="28.96">
+										<Node id="338" score="28.96" defaultChild="340">
 											<SimplePredicate field="weight" operator="greaterThan" value="2589.0"/>
 											<Node id="339" score="32.7">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.9"/>
 											</Node>
-											<Node id="340" score="28.025">
+											<Node id="340" score="28.025" defaultChild="341">
 												<SimplePredicate field="acceleration" operator="greaterThan" value="12.9"/>
 												<Node id="341" score="29.8">
 													<SimplePredicate field="origin" operator="notEqual" value="1"/>
 												</Node>
-												<Node id="342" score="27.433333333333334">
+												<Node id="342" score="27.433333333333334" defaultChild="343">
 													<SimplePredicate field="origin" operator="equal" value="1"/>
-													<Node id="343" score="27.95">
+													<Node id="343" score="27.95" defaultChild="345">
 														<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.3"/>
 														<Node id="344" score="28.0">
 															<SimplePredicate field="displacement" operator="lessOrEqual" value="153.5"/>
@@ -1135,16 +1135,16 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="348" score="20.9">
+							<Node id="348" score="20.9" defaultChild="349">
 								<SimplePredicate field="model_year" operator="equal" value="73"/>
-								<Node id="349" score="20.0">
+								<Node id="349" score="20.0" defaultChild="355">
 									<SimplePredicate field="origin" operator="notEqual" value="2"/>
-									<Node id="350" score="19.0">
+									<Node id="350" score="19.0" defaultChild="352">
 										<SimplePredicate field="horsepower" operator="lessOrEqual" value="92.0"/>
 										<Node id="351" score="18.0">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="2201.5"/>
 										</Node>
-										<Node id="352" score="19.5">
+										<Node id="352" score="19.5" defaultChild="353">
 											<SimplePredicate field="weight" operator="greaterThan" value="2201.5"/>
 											<Node id="353" score="19.0">
 												<SimplePredicate field="origin" operator="notEqual" value="3"/>
@@ -1154,12 +1154,12 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="355" score="21.0">
+									<Node id="355" score="21.0" defaultChild="357">
 										<SimplePredicate field="horsepower" operator="greaterThan" value="92.0"/>
 										<Node id="356" score="22.0">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="100.5"/>
 										</Node>
-										<Node id="357" score="20.5">
+										<Node id="357" score="20.5" defaultChild="359">
 											<SimplePredicate field="horsepower" operator="greaterThan" value="100.5"/>
 											<Node id="358" score="21.0">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="155.5"/>
@@ -1170,14 +1170,14 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="360" score="22.25">
+								<Node id="360" score="22.25" defaultChild="362">
 									<SimplePredicate field="origin" operator="equal" value="2"/>
 									<Node id="361" score="26.0">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="106.0"/>
 									</Node>
-									<Node id="362" score="21.0">
+									<Node id="362" score="21.0" defaultChild="363">
 										<SimplePredicate field="displacement" operator="greaterThan" value="106.0"/>
-										<Node id="363" score="22.0">
+										<Node id="363" score="22.0" defaultChild="365">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.75"/>
 											<Node id="364" score="20.0">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="100.5"/>
@@ -1193,46 +1193,46 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="367" score="20.68">
+						<Node id="367" score="20.68" defaultChild="368">
 							<SimplePredicate field="weight" operator="greaterThan" value="2920.0"/>
-							<Node id="368" score="19.861538461538462">
+							<Node id="368" score="19.861538461538462" defaultChild="369">
 								<SimplePredicate field="model_year" operator="notEqual" value="82"/>
-								<Node id="370" score="20.5">
-									<SimplePredicate field="displacement" operator="lessOrEqual" value="138.0"/>
-									<Node id="371" score="19.5">
-										<SimplePredicate field="model_year" operator="notEqual" value="75"/>
-										<Node id="372" score="18.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2956.0"/>
-										</Node>
-										<Node id="373" score="20.0">
-											<SimplePredicate field="weight" operator="greaterThan" value="2956.0"/>
-											<Node id="374" score="19.5">
-												<SimplePredicate field="model_year" operator="notEqual" value="72"/>
-												<Node id="375" score="20.0">
-													<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.8"/>
-												</Node>
-												<Node id="376" score="19.0">
-													<SimplePredicate field="acceleration" operator="greaterThan" value="18.8"/>
-												</Node>
-											</Node>
-											<Node id="377" score="21.0">
-												<SimplePredicate field="model_year" operator="equal" value="72"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node id="378" score="22.5">
-										<SimplePredicate field="model_year" operator="equal" value="75"/>
-										<Node id="379" score="22.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="2951.0"/>
-										</Node>
-										<Node id="380" score="23.0">
-											<SimplePredicate field="weight" operator="greaterThan" value="2951.0"/>
-										</Node>
-									</Node>
-								</Node>
-								<Node id="369" score="21.4375">
+								<Node id="369" score="21.4375" defaultChild="370">
 									<SimplePredicate field="displacement" operator="lessOrEqual" value="153.5"/>
-									<Node id="381" score="24.25">
+									<Node id="370" score="20.5" defaultChild="371">
+										<SimplePredicate field="displacement" operator="lessOrEqual" value="138.0"/>
+										<Node id="371" score="19.5" defaultChild="373">
+											<SimplePredicate field="model_year" operator="notEqual" value="75"/>
+											<Node id="372" score="18.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2956.0"/>
+											</Node>
+											<Node id="373" score="20.0" defaultChild="374">
+												<SimplePredicate field="weight" operator="greaterThan" value="2956.0"/>
+												<Node id="374" score="19.5" defaultChild="376">
+													<SimplePredicate field="model_year" operator="notEqual" value="72"/>
+													<Node id="375" score="20.0">
+														<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.8"/>
+													</Node>
+													<Node id="376" score="19.0">
+														<SimplePredicate field="acceleration" operator="greaterThan" value="18.8"/>
+													</Node>
+												</Node>
+												<Node id="377" score="21.0">
+													<SimplePredicate field="model_year" operator="equal" value="72"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="378" score="22.5" defaultChild="380">
+											<SimplePredicate field="model_year" operator="equal" value="75"/>
+											<Node id="379" score="22.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="2951.0"/>
+											</Node>
+											<Node id="380" score="23.0">
+												<SimplePredicate field="weight" operator="greaterThan" value="2951.0"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="381" score="24.25" defaultChild="383">
 										<SimplePredicate field="displacement" operator="greaterThan" value="138.0"/>
 										<Node id="382" score="24.2">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.949999"/>
@@ -1242,9 +1242,9 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="384" score="17.34">
+								<Node id="384" score="17.34" defaultChild="385">
 									<SimplePredicate field="displacement" operator="greaterThan" value="153.5"/>
-									<Node id="385" score="18.5">
+									<Node id="385" score="18.5" defaultChild="387">
 										<SimplePredicate field="origin" operator="notEqual" value="2"/>
 										<Node id="386" score="18.0">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="102.5"/>
@@ -1253,12 +1253,12 @@
 											<SimplePredicate field="horsepower" operator="greaterThan" value="102.5"/>
 										</Node>
 									</Node>
-									<Node id="388" score="16.566666666666666">
+									<Node id="388" score="16.566666666666666" defaultChild="390">
 										<SimplePredicate field="origin" operator="equal" value="2"/>
 										<Node id="389" score="17.0">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.7"/>
 										</Node>
-										<Node id="390" score="16.35">
+										<Node id="390" score="16.35" defaultChild="392">
 											<SimplePredicate field="acceleration" operator="greaterThan" value="14.7"/>
 											<Node id="391" score="16.2">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="165.5"/>
@@ -1270,7 +1270,7 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="393" score="26.0">
+							<Node id="393" score="26.0" defaultChild="395">
 								<SimplePredicate field="model_year" operator="equal" value="82"/>
 								<Node id="394" score="27.0">
 									<SimplePredicate field="displacement" operator="lessOrEqual" value="166.0"/>
@@ -1283,23 +1283,23 @@
 					</Node>
 				</Node>
 			</Node>
-			<Node id="396" score="16.66">
+			<Node id="396" score="16.66" defaultChild="526">
 				<SimplePredicate field="displacement" operator="greaterThan" value="190.5"/>
-				<Node id="397" score="19.437837837837844">
+				<Node id="397" score="19.437837837837844" defaultChild="398">
 					<SimplePredicate field="horsepower" operator="lessOrEqual" value="127.0"/>
-					<Node id="398" score="19.144444444444442">
+					<Node id="398" score="19.144444444444442" defaultChild="399">
 						<SimplePredicate field="model_year" operator="notEqual" value="82"/>
-						<Node id="399" score="18.982857142857146">
+						<Node id="399" score="18.982857142857146" defaultChild="400">
 							<SimplePredicate field="displacement" operator="lessOrEqual" value="327.0"/>
-							<Node id="400" score="19.691666666666666">
+							<Node id="400" score="19.691666666666666" defaultChild="442">
 								<SimplePredicate field="weight" operator="lessOrEqual" value="3431.0"/>
-								<Node id="401" score="20.682608695652174">
+								<Node id="401" score="20.682608695652174" defaultChild="402">
 									<SimplePredicate field="displacement" operator="lessOrEqual" value="231.5"/>
-									<Node id="402" score="20.461904761904762">
+									<Node id="402" score="20.461904761904762" defaultChild="408">
 										<SimplePredicate field="model_year" operator="notEqual" value="76"/>
-										<Node id="403" score="21.666666666666668">
+										<Node id="403" score="21.666666666666668" defaultChild="404">
 											<SimplePredicate field="displacement" operator="lessOrEqual" value="198.5"/>
-											<Node id="404" score="22.5">
+											<Node id="404" score="22.5" defaultChild="405">
 												<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
 												<Node id="405" score="22.0">
 													<SimplePredicate field="model_year" operator="notEqual" value="73"/>
@@ -1312,27 +1312,27 @@
 												<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
 											</Node>
 										</Node>
-										<Node id="408" score="20.26111111111111">
+										<Node id="408" score="20.26111111111111" defaultChild="409">
 											<SimplePredicate field="displacement" operator="greaterThan" value="198.5"/>
-											<Node id="409" score="19.942857142857143">
+											<Node id="409" score="19.942857142857143" defaultChild="410">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="107.5"/>
-												<Node id="410" score="20.092307692307692">
+												<Node id="410" score="20.092307692307692" defaultChild="412">
 													<SimplePredicate field="model_year" operator="notEqual" value="73"/>
 													<Node id="411" score="21.0">
 														<SimplePredicate field="weight" operator="lessOrEqual" value="2711.0"/>
 													</Node>
-													<Node id="412" score="19.927272727272726">
+													<Node id="412" score="19.927272727272726" defaultChild="414">
 														<SimplePredicate field="weight" operator="greaterThan" value="2711.0"/>
 														<Node id="413" score="18.0">
 															<SimplePredicate field="acceleration" operator="lessOrEqual" value="15.65"/>
 														</Node>
-														<Node id="414" score="20.119999999999997">
+														<Node id="414" score="20.119999999999997" defaultChild="415">
 															<SimplePredicate field="acceleration" operator="greaterThan" value="15.65"/>
-															<Node id="415" score="19.72">
+															<Node id="415" score="19.72" defaultChild="416">
 																<SimplePredicate field="model_year" operator="notEqual" value="78"/>
-																<Node id="416" score="19.525">
+																<Node id="416" score="19.525" defaultChild="420">
 																	<SimplePredicate field="model_year" operator="notEqual" value="77"/>
-																	<Node id="417" score="20.0">
+																	<Node id="417" score="20.0" defaultChild="419">
 																		<SimplePredicate field="displacement" operator="lessOrEqual" value="212.5"/>
 																		<Node id="418" score="20.2">
 																			<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.65"/>
@@ -1341,7 +1341,7 @@
 																			<SimplePredicate field="acceleration" operator="greaterThan" value="17.65"/>
 																		</Node>
 																	</Node>
-																	<Node id="420" score="19.05">
+																	<Node id="420" score="19.05" defaultChild="422">
 																		<SimplePredicate field="displacement" operator="greaterThan" value="212.5"/>
 																		<Node id="421" score="19.0">
 																			<SimplePredicate field="weight" operator="lessOrEqual" value="3322.5"/>
@@ -1355,17 +1355,17 @@
 																	<SimplePredicate field="model_year" operator="equal" value="77"/>
 																</Node>
 															</Node>
-															<Node id="424" score="20.520000000000003">
+															<Node id="424" score="20.520000000000003" defaultChild="426">
 																<SimplePredicate field="model_year" operator="equal" value="78"/>
 																<Node id="425" score="20.2">
 																	<SimplePredicate field="weight" operator="lessOrEqual" value="3017.5"/>
 																</Node>
-																<Node id="426" score="20.6">
+																<Node id="426" score="20.6" defaultChild="428">
 																	<SimplePredicate field="weight" operator="greaterThan" value="3017.5"/>
 																	<Node id="427" score="20.8">
 																		<SimplePredicate field="weight" operator="lessOrEqual" value="3112.5"/>
 																	</Node>
-																	<Node id="428" score="20.533333333333335">
+																	<Node id="428" score="20.533333333333335" defaultChild="429">
 																		<SimplePredicate field="weight" operator="greaterThan" value="3112.5"/>
 																		<Node id="429" score="20.5">
 																			<SimplePredicate field="horsepower" operator="lessOrEqual" value="102.5"/>
@@ -1383,11 +1383,11 @@
 													<SimplePredicate field="model_year" operator="equal" value="73"/>
 												</Node>
 											</Node>
-											<Node id="432" score="21.375">
+											<Node id="432" score="21.375" defaultChild="433">
 												<SimplePredicate field="horsepower" operator="greaterThan" value="107.5"/>
-												<Node id="433" score="21.033333333333335">
+												<Node id="433" score="21.033333333333335" defaultChild="434">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="3387.5"/>
-													<Node id="434" score="20.8">
+													<Node id="434" score="20.8" defaultChild="435">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="112.5"/>
 														<Node id="435" score="21.0">
 															<SimplePredicate field="model_year" operator="notEqual" value="79"/>
@@ -1406,7 +1406,7 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="439" score="23.0">
+									<Node id="439" score="23.0" defaultChild="441">
 										<SimplePredicate field="model_year" operator="equal" value="76"/>
 										<Node id="440" score="24.0">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="90.5"/>
@@ -1416,53 +1416,53 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="442" score="18.78">
+								<Node id="442" score="18.78" defaultChild="443">
 									<SimplePredicate field="displacement" operator="greaterThan" value="231.5"/>
-									<Node id="443" score="18.566666666666666">
+									<Node id="443" score="18.566666666666666" defaultChild="444">
 										<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.85"/>
-										<Node id="444" score="18.266666666666662">
+										<Node id="444" score="18.266666666666662" defaultChild="446">
 											<SimplePredicate field="model_year" operator="notEqual" value="76"/>
 											<Node id="445" score="15.0">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="80.0"/>
 											</Node>
-											<Node id="446" score="18.43">
+											<Node id="446" score="18.43" defaultChild="447">
 												<SimplePredicate field="horsepower" operator="greaterThan" value="80.0"/>
-												<Node id="448" score="18.64">
-													<SimplePredicate field="weight" operator="lessOrEqual" value="3216.0"/>
-													<Node id="449" score="18.425">
-														<SimplePredicate field="model_year" operator="notEqual" value="75"/>
-														<Node id="450" score="18.285714285714285">
-															<SimplePredicate field="model_year" operator="notEqual" value="78"/>
-															<Node id="451" score="18.666666666666668">
-																<SimplePredicate field="weight" operator="lessOrEqual" value="2923.0"/>
-																<Node id="452" score="19.0">
-																	<SimplePredicate field="model_year" operator="notEqual" value="73"/>
-																</Node>
-																<Node id="453" score="18.0">
-																	<SimplePredicate field="model_year" operator="equal" value="73"/>
-																</Node>
-															</Node>
-															<Node id="454" score="18.0">
-																<SimplePredicate field="weight" operator="greaterThan" value="2923.0"/>
-															</Node>
-														</Node>
-														<Node id="455" score="19.4">
-															<SimplePredicate field="model_year" operator="equal" value="78"/>
-														</Node>
-													</Node>
-													<Node id="456" score="19.5">
-														<SimplePredicate field="model_year" operator="equal" value="75"/>
-														<Node id="457" score="19.0">
-															<SimplePredicate field="horsepower" operator="lessOrEqual" value="95.0"/>
-														</Node>
-														<Node id="458" score="20.0">
-															<SimplePredicate field="horsepower" operator="greaterThan" value="95.0"/>
-														</Node>
-													</Node>
-												</Node>
-												<Node id="447" score="18.883333333333333">
+												<Node id="447" score="18.883333333333333" defaultChild="448">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="3271.5"/>
-													<Node id="459" score="20.1">
+													<Node id="448" score="18.64" defaultChild="449">
+														<SimplePredicate field="weight" operator="lessOrEqual" value="3216.0"/>
+														<Node id="449" score="18.425" defaultChild="450">
+															<SimplePredicate field="model_year" operator="notEqual" value="75"/>
+															<Node id="450" score="18.285714285714285" defaultChild="454">
+																<SimplePredicate field="model_year" operator="notEqual" value="78"/>
+																<Node id="451" score="18.666666666666668" defaultChild="452">
+																	<SimplePredicate field="weight" operator="lessOrEqual" value="2923.0"/>
+																	<Node id="452" score="19.0">
+																		<SimplePredicate field="model_year" operator="notEqual" value="73"/>
+																	</Node>
+																	<Node id="453" score="18.0">
+																		<SimplePredicate field="model_year" operator="equal" value="73"/>
+																	</Node>
+																</Node>
+																<Node id="454" score="18.0">
+																	<SimplePredicate field="weight" operator="greaterThan" value="2923.0"/>
+																</Node>
+															</Node>
+															<Node id="455" score="19.4">
+																<SimplePredicate field="model_year" operator="equal" value="78"/>
+															</Node>
+														</Node>
+														<Node id="456" score="19.5" defaultChild="458">
+															<SimplePredicate field="model_year" operator="equal" value="75"/>
+															<Node id="457" score="19.0">
+																<SimplePredicate field="horsepower" operator="lessOrEqual" value="95.0"/>
+															</Node>
+															<Node id="458" score="20.0">
+																<SimplePredicate field="horsepower" operator="greaterThan" value="95.0"/>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="459" score="20.1" defaultChild="461">
 														<SimplePredicate field="weight" operator="greaterThan" value="3216.0"/>
 														<Node id="460" score="20.2">
 															<SimplePredicate field="horsepower" operator="lessOrEqual" value="100.0"/>
@@ -1472,13 +1472,13 @@
 														</Node>
 													</Node>
 												</Node>
-												<Node id="462" score="17.75">
+												<Node id="462" score="17.75" defaultChild="463">
 													<SimplePredicate field="weight" operator="greaterThan" value="3271.5"/>
-													<Node id="463" score="18.5">
+													<Node id="463" score="18.5" defaultChild="464">
 														<SimplePredicate field="acceleration" operator="lessOrEqual" value="16.25"/>
-														<Node id="464" score="18.22">
+														<Node id="464" score="18.22" defaultChild="465">
 															<SimplePredicate field="displacement" operator="lessOrEqual" value="259.0"/>
-															<Node id="465" score="18.666666666666668">
+															<Node id="465" score="18.666666666666668" defaultChild="467">
 																<SimplePredicate field="weight" operator="lessOrEqual" value="3315.5"/>
 																<Node id="466" score="18.0">
 																	<SimplePredicate field="displacement" operator="lessOrEqual" value="241.0"/>
@@ -1487,7 +1487,7 @@
 																	<SimplePredicate field="displacement" operator="greaterThan" value="241.0"/>
 																</Node>
 															</Node>
-															<Node id="468" score="17.55">
+															<Node id="468" score="17.55" defaultChild="470">
 																<SimplePredicate field="weight" operator="greaterThan" value="3315.5"/>
 																<Node id="469" score="17.0">
 																	<SimplePredicate field="weight" operator="lessOrEqual" value="3369.5"/>
@@ -1501,7 +1501,7 @@
 															<SimplePredicate field="displacement" operator="greaterThan" value="259.0"/>
 														</Node>
 													</Node>
-													<Node id="472" score="15.5">
+													<Node id="472" score="15.5" defaultChild="474">
 														<SimplePredicate field="acceleration" operator="greaterThan" value="16.25"/>
 														<Node id="473" score="15.0">
 															<SimplePredicate field="acceleration" operator="lessOrEqual" value="17.5"/>
@@ -1513,9 +1513,9 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="475" score="20.666666666666668">
+										<Node id="475" score="20.666666666666668" defaultChild="476">
 											<SimplePredicate field="model_year" operator="equal" value="76"/>
-											<Node id="476" score="22.25">
+											<Node id="476" score="22.25" defaultChild="478">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="254.0"/>
 												<Node id="477" score="22.5">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="3219.0"/>
@@ -1534,29 +1534,29 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="481" score="17.436363636363637">
+							<Node id="481" score="17.436363636363637" defaultChild="482">
 								<SimplePredicate field="weight" operator="greaterThan" value="3431.0"/>
-								<Node id="483" score="15.5">
-									<SimplePredicate field="weight" operator="lessOrEqual" value="3449.0"/>
-									<Node id="484" score="16.0">
-										<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.25"/>
-									</Node>
-									<Node id="485" score="15.0">
-										<SimplePredicate field="acceleration" operator="greaterThan" value="18.25"/>
-									</Node>
-								</Node>
-								<Node id="482" score="17.94">
+								<Node id="482" score="17.94" defaultChild="486">
 									<SimplePredicate field="weight" operator="lessOrEqual" value="3690.5"/>
-									<Node id="486" score="18.315384615384616">
+									<Node id="483" score="15.5" defaultChild="485">
+										<SimplePredicate field="weight" operator="lessOrEqual" value="3449.0"/>
+										<Node id="484" score="16.0">
+											<SimplePredicate field="acceleration" operator="lessOrEqual" value="18.25"/>
+										</Node>
+										<Node id="485" score="15.0">
+											<SimplePredicate field="acceleration" operator="greaterThan" value="18.25"/>
+										</Node>
+									</Node>
+									<Node id="486" score="18.315384615384616" defaultChild="487">
 										<SimplePredicate field="weight" operator="greaterThan" value="3449.0"/>
-										<Node id="487" score="18.554545454545455">
+										<Node id="487" score="18.554545454545455" defaultChild="493">
 											<SimplePredicate field="model_year" operator="notEqual" value="74"/>
-											<Node id="489" score="18.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="3462.0"/>
-											</Node>
-											<Node id="488" score="17.7">
+											<Node id="488" score="17.7" defaultChild="490">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="3522.5"/>
-												<Node id="490" score="17.55">
+												<Node id="489" score="18.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3462.0"/>
+												</Node>
+												<Node id="490" score="17.55" defaultChild="492">
 													<SimplePredicate field="weight" operator="greaterThan" value="3462.0"/>
 													<Node id="491" score="17.6">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="97.5"/>
@@ -1566,11 +1566,11 @@
 													</Node>
 												</Node>
 											</Node>
-											<Node id="493" score="18.875">
+											<Node id="493" score="18.875" defaultChild="494">
 												<SimplePredicate field="weight" operator="greaterThan" value="3522.5"/>
-												<Node id="494" score="18.714285714285715">
+												<Node id="494" score="18.714285714285715" defaultChild="498">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="3648.0"/>
-													<Node id="495" score="18.25">
+													<Node id="495" score="18.25" defaultChild="496">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="99.0"/>
 														<Node id="496" score="18.5">
 															<SimplePredicate field="model_year" operator="notEqual" value="76"/>
@@ -1579,17 +1579,17 @@
 															<SimplePredicate field="model_year" operator="equal" value="76"/>
 														</Node>
 													</Node>
-													<Node id="498" score="18.9">
+													<Node id="498" score="18.9" defaultChild="500">
 														<SimplePredicate field="horsepower" operator="greaterThan" value="99.0"/>
 														<Node id="499" score="19.2">
 															<SimplePredicate field="weight" operator="lessOrEqual" value="3612.5"/>
 														</Node>
-														<Node id="500" score="18.7">
+														<Node id="500" score="18.7" defaultChild="502">
 															<SimplePredicate field="weight" operator="greaterThan" value="3612.5"/>
 															<Node id="501" score="19.0">
 																<SimplePredicate field="horsepower" operator="lessOrEqual" value="105.0"/>
 															</Node>
-															<Node id="502" score="18.55">
+															<Node id="502" score="18.55" defaultChild="504">
 																<SimplePredicate field="horsepower" operator="greaterThan" value="105.0"/>
 																<Node id="503" score="18.6">
 																	<SimplePredicate field="displacement" operator="lessOrEqual" value="237.5"/>
@@ -1606,7 +1606,7 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="506" score="17.0">
+										<Node id="506" score="17.0" defaultChild="508">
 											<SimplePredicate field="model_year" operator="equal" value="74"/>
 											<Node id="507" score="18.0">
 												<SimplePredicate field="horsepower" operator="lessOrEqual" value="107.5"/>
@@ -1617,9 +1617,9 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="509" score="16.357142857142858">
+								<Node id="509" score="16.357142857142858" defaultChild="513">
 									<SimplePredicate field="weight" operator="greaterThan" value="3690.5"/>
-									<Node id="510" score="17.5">
+									<Node id="510" score="17.5" defaultChild="512">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="240.5"/>
 										<Node id="511" score="18.0">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="20.0"/>
@@ -1628,14 +1628,14 @@
 											<SimplePredicate field="acceleration" operator="greaterThan" value="20.0"/>
 										</Node>
 									</Node>
-									<Node id="513" score="15.9">
+									<Node id="513" score="15.9" defaultChild="514">
 										<SimplePredicate field="displacement" operator="greaterThan" value="240.5"/>
-										<Node id="514" score="15.625">
+										<Node id="514" score="15.625" defaultChild="516">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="4011.0"/>
 											<Node id="515" score="16.0">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="254.0"/>
 											</Node>
-											<Node id="516" score="15.25">
+											<Node id="516" score="15.25" defaultChild="517">
 												<SimplePredicate field="displacement" operator="greaterThan" value="254.0"/>
 												<Node id="517" score="15.0">
 													<SimplePredicate field="model_year" operator="notEqual" value="76"/>
@@ -1652,7 +1652,7 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="520" score="24.8">
+						<Node id="520" score="24.8" defaultChild="521">
 							<SimplePredicate field="displacement" operator="greaterThan" value="327.0"/>
 							<Node id="521" score="23.0">
 								<SimplePredicate field="model_year" operator="notEqual" value="81"/>
@@ -1662,7 +1662,7 @@
 							</Node>
 						</Node>
 					</Node>
-					<Node id="523" score="30.0">
+					<Node id="523" score="30.0" defaultChild="525">
 						<SimplePredicate field="model_year" operator="equal" value="82"/>
 						<Node id="524" score="22.0">
 							<SimplePredicate field="displacement" operator="lessOrEqual" value="247.0"/>
@@ -1672,36 +1672,36 @@
 						</Node>
 					</Node>
 				</Node>
-				<Node id="526" score="14.518750000000002">
+				<Node id="526" score="14.518750000000002" defaultChild="527">
 					<SimplePredicate field="horsepower" operator="greaterThan" value="127.0"/>
-					<Node id="527" score="15.31230769230769">
+					<Node id="527" score="15.31230769230769" defaultChild="528">
 						<SimplePredicate field="weight" operator="lessOrEqual" value="4361.5"/>
-						<Node id="528" score="14.969491525423727">
+						<Node id="528" score="14.969491525423727" defaultChild="529">
 							<SimplePredicate field="model_year" operator="notEqual" value="78"/>
-							<Node id="529" score="14.673076923076923">
+							<Node id="529" score="14.673076923076923" defaultChild="530">
 								<SimplePredicate field="model_year" operator="notEqual" value="79"/>
-								<Node id="530" score="14.488888888888889">
+								<Node id="530" score="14.488888888888889" defaultChild="542">
 									<SimplePredicate field="model_year" operator="notEqual" value="77"/>
-									<Node id="532" score="14.0">
-										<SimplePredicate field="weight" operator="lessOrEqual" value="3416.0"/>
-										<Node id="533" score="13.0">
-											<SimplePredicate field="displacement" operator="lessOrEqual" value="310.0"/>
-										</Node>
-										<Node id="534" score="14.5">
-											<SimplePredicate field="displacement" operator="greaterThan" value="310.0"/>
-											<Node id="535" score="14.0">
-												<SimplePredicate field="weight" operator="lessOrEqual" value="3242.5"/>
-											</Node>
-											<Node id="536" score="15.0">
-												<SimplePredicate field="weight" operator="greaterThan" value="3242.5"/>
-											</Node>
-										</Node>
-									</Node>
-									<Node id="531" score="15.857142857142858">
+									<Node id="531" score="15.857142857142858" defaultChild="537">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="3533.5"/>
-										<Node id="537" score="17.25">
+										<Node id="532" score="14.0" defaultChild="534">
+											<SimplePredicate field="weight" operator="lessOrEqual" value="3416.0"/>
+											<Node id="533" score="13.0">
+												<SimplePredicate field="displacement" operator="lessOrEqual" value="310.0"/>
+											</Node>
+											<Node id="534" score="14.5" defaultChild="536">
+												<SimplePredicate field="displacement" operator="greaterThan" value="310.0"/>
+												<Node id="535" score="14.0">
+													<SimplePredicate field="weight" operator="lessOrEqual" value="3242.5"/>
+												</Node>
+												<Node id="536" score="15.0">
+													<SimplePredicate field="weight" operator="greaterThan" value="3242.5"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="537" score="17.25" defaultChild="541">
 											<SimplePredicate field="weight" operator="greaterThan" value="3416.0"/>
-											<Node id="538" score="16.5">
+											<Node id="538" score="16.5" defaultChild="540">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="305.5"/>
 												<Node id="539" score="17.0">
 													<SimplePredicate field="acceleration" operator="lessOrEqual" value="11.25"/>
@@ -1715,15 +1715,15 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="542" score="14.236842105263158">
+									<Node id="542" score="14.236842105263158" defaultChild="543">
 										<SimplePredicate field="weight" operator="greaterThan" value="3533.5"/>
-										<Node id="543" score="13.956521739130435">
+										<Node id="543" score="13.956521739130435" defaultChild="544">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="4132.0"/>
-											<Node id="544" score="13.722222222222221">
+											<Node id="544" score="13.722222222222221" defaultChild="545">
 												<SimplePredicate field="model_year" operator="notEqual" value="70"/>
-												<Node id="545" score="13.882352941176471">
+												<Node id="545" score="13.882352941176471" defaultChild="549">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="177.5"/>
-													<Node id="546" score="15.5">
+													<Node id="546" score="15.5" defaultChild="547">
 														<SimplePredicate field="weight" operator="lessOrEqual" value="3713.5"/>
 														<Node id="547" score="17.0">
 															<SimplePredicate field="model_year" operator="notEqual" value="73"/>
@@ -1732,28 +1732,28 @@
 															<SimplePredicate field="model_year" operator="equal" value="73"/>
 														</Node>
 													</Node>
-													<Node id="549" score="13.666666666666666">
+													<Node id="549" score="13.666666666666666" defaultChild="550">
 														<SimplePredicate field="weight" operator="greaterThan" value="3713.5"/>
-														<Node id="550" score="13.909090909090908">
+														<Node id="550" score="13.909090909090908" defaultChild="551">
 															<SimplePredicate field="model_year" operator="notEqual" value="76"/>
-															<Node id="551" score="14.11111111111111">
+															<Node id="551" score="14.11111111111111" defaultChild="553">
 																<SimplePredicate field="horsepower" operator="lessOrEqual" value="164.0"/>
 																<Node id="552" score="15.0">
 																	<SimplePredicate field="weight" operator="lessOrEqual" value="3940.0"/>
 																</Node>
-																<Node id="553" score="13.857142857142858">
+																<Node id="553" score="13.857142857142858" defaultChild="555">
 																	<SimplePredicate field="weight" operator="greaterThan" value="3940.0"/>
 																	<Node id="554" score="13.0">
 																		<SimplePredicate field="weight" operator="lessOrEqual" value="4015.0"/>
 																	</Node>
-																	<Node id="555" score="14.0">
+																	<Node id="555" score="14.0" defaultChild="557">
 																		<SimplePredicate field="weight" operator="greaterThan" value="4015.0"/>
 																		<Node id="556" score="13.0">
 																			<SimplePredicate field="horsepower" operator="lessOrEqual" value="133.5"/>
 																		</Node>
-																		<Node id="557" score="14.2">
+																		<Node id="557" score="14.2" defaultChild="561">
 																			<SimplePredicate field="horsepower" operator="greaterThan" value="133.5"/>
-																			<Node id="558" score="14.5">
+																			<Node id="558" score="14.5" defaultChild="560">
 																				<SimplePredicate field="horsepower" operator="lessOrEqual" value="147.5"/>
 																				<Node id="559" score="14.0">
 																					<SimplePredicate field="displacement" operator="lessOrEqual" value="326.0"/>
@@ -1782,7 +1782,7 @@
 													<SimplePredicate field="horsepower" operator="greaterThan" value="177.5"/>
 												</Node>
 											</Node>
-											<Node id="565" score="14.8">
+											<Node id="565" score="14.8" defaultChild="567">
 												<SimplePredicate field="model_year" operator="equal" value="70"/>
 												<Node id="566" score="14.0">
 													<SimplePredicate field="displacement" operator="lessOrEqual" value="345.0"/>
@@ -1792,11 +1792,11 @@
 												</Node>
 											</Node>
 										</Node>
-										<Node id="568" score="14.666666666666666">
+										<Node id="568" score="14.666666666666666" defaultChild="569">
 											<SimplePredicate field="weight" operator="greaterThan" value="4132.0"/>
-											<Node id="569" score="14.333333333333334">
+											<Node id="569" score="14.333333333333334" defaultChild="573">
 												<SimplePredicate field="model_year" operator="notEqual" value="76"/>
-												<Node id="570" score="15.5">
+												<Node id="570" score="15.5" defaultChild="572">
 													<SimplePredicate field="weight" operator="lessOrEqual" value="4147.5"/>
 													<Node id="571" score="16.0">
 														<SimplePredicate field="displacement" operator="lessOrEqual" value="310.0"/>
@@ -1805,16 +1805,16 @@
 														<SimplePredicate field="displacement" operator="greaterThan" value="310.0"/>
 													</Node>
 												</Node>
-												<Node id="573" score="14.1">
+												<Node id="573" score="14.1" defaultChild="574">
 													<SimplePredicate field="weight" operator="greaterThan" value="4147.5"/>
-													<Node id="574" score="13.88888888888889">
+													<Node id="574" score="13.88888888888889" defaultChild="575">
 														<SimplePredicate field="horsepower" operator="lessOrEqual" value="225.0"/>
-														<Node id="575" score="14.142857142857142">
+														<Node id="575" score="14.142857142857142" defaultChild="576">
 															<SimplePredicate field="model_year" operator="notEqual" value="72"/>
 															<Node id="576" score="14.0">
 																<SimplePredicate field="weight" operator="lessOrEqual" value="4326.5"/>
 															</Node>
-															<Node id="577" score="14.5">
+															<Node id="577" score="14.5" defaultChild="579">
 																<SimplePredicate field="weight" operator="greaterThan" value="4326.5"/>
 																<Node id="578" score="15.0">
 																	<SimplePredicate field="weight" operator="lessOrEqual" value="4347.5"/>
@@ -1833,12 +1833,12 @@
 													</Node>
 												</Node>
 											</Node>
-											<Node id="582" score="16.0">
+											<Node id="582" score="16.0" defaultChild="584">
 												<SimplePredicate field="model_year" operator="equal" value="76"/>
 												<Node id="583" score="17.5">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="145.0"/>
 												</Node>
-												<Node id="584" score="15.25">
+												<Node id="584" score="15.25" defaultChild="586">
 													<SimplePredicate field="horsepower" operator="greaterThan" value="145.0"/>
 													<Node id="585" score="16.0">
 														<SimplePredicate field="displacement" operator="lessOrEqual" value="334.5"/>
@@ -1851,22 +1851,22 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="587" score="15.857142857142858">
+								<Node id="587" score="15.857142857142858" defaultChild="589">
 									<SimplePredicate field="model_year" operator="equal" value="77"/>
 									<Node id="588" score="17.5">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="4010.0"/>
 									</Node>
-									<Node id="589" score="15.583333333333334">
+									<Node id="589" score="15.583333333333334" defaultChild="591">
 										<SimplePredicate field="weight" operator="greaterThan" value="4010.0"/>
 										<Node id="590" score="15.0">
 											<SimplePredicate field="horsepower" operator="lessOrEqual" value="137.5"/>
 										</Node>
-										<Node id="591" score="15.7">
+										<Node id="591" score="15.7" defaultChild="593">
 											<SimplePredicate field="horsepower" operator="greaterThan" value="137.5"/>
 											<Node id="592" score="15.5">
 												<SimplePredicate field="weight" operator="lessOrEqual" value="4192.5"/>
 											</Node>
-											<Node id="593" score="15.833333333333334">
+											<Node id="593" score="15.833333333333334" defaultChild="594">
 												<SimplePredicate field="weight" operator="greaterThan" value="4192.5"/>
 												<Node id="594" score="16.0">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="185.0"/>
@@ -1879,20 +1879,20 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="596" score="17.17142857142857">
+							<Node id="596" score="17.17142857142857" defaultChild="597">
 								<SimplePredicate field="model_year" operator="equal" value="79"/>
-								<Node id="597" score="17.825">
+								<Node id="597" score="17.825" defaultChild="601">
 									<SimplePredicate field="weight" operator="lessOrEqual" value="3947.5"/>
-									<Node id="599" score="17.6">
-										<SimplePredicate field="displacement" operator="lessOrEqual" value="303.5"/>
-									</Node>
-									<Node id="598" score="17.3">
+									<Node id="598" score="17.3" defaultChild="600">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="311.5"/>
+										<Node id="599" score="17.6">
+											<SimplePredicate field="displacement" operator="lessOrEqual" value="303.5"/>
+										</Node>
 										<Node id="600" score="17.0">
 											<SimplePredicate field="displacement" operator="greaterThan" value="303.5"/>
 										</Node>
 									</Node>
-									<Node id="601" score="18.35">
+									<Node id="601" score="18.35" defaultChild="603">
 										<SimplePredicate field="displacement" operator="greaterThan" value="311.5"/>
 										<Node id="602" score="18.5">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="14.099999"/>
@@ -1902,12 +1902,12 @@
 										</Node>
 									</Node>
 								</Node>
-								<Node id="604" score="16.3">
+								<Node id="604" score="16.3" defaultChild="606">
 									<SimplePredicate field="weight" operator="greaterThan" value="3947.5"/>
 									<Node id="605" score="16.9">
 										<SimplePredicate field="displacement" operator="lessOrEqual" value="350.5"/>
 									</Node>
-									<Node id="606" score="16.0">
+									<Node id="606" score="16.0" defaultChild="608">
 										<SimplePredicate field="displacement" operator="greaterThan" value="350.5"/>
 										<Node id="607" score="16.5">
 											<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.75"/>
@@ -1919,19 +1919,19 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="609" score="18.683333333333334">
+						<Node id="609" score="18.683333333333334" defaultChild="610">
 							<SimplePredicate field="model_year" operator="equal" value="78"/>
-							<Node id="611" score="18.1">
-								<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.0"/>
-							</Node>
-							<Node id="610" score="19.225">
+							<Node id="610" score="19.225" defaultChild="612">
 								<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.299999"/>
-								<Node id="612" score="19.599999999999998">
+								<Node id="611" score="18.1">
+									<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.0"/>
+								</Node>
+								<Node id="612" score="19.599999999999998" defaultChild="614">
 									<SimplePredicate field="acceleration" operator="greaterThan" value="12.0"/>
 									<Node id="613" score="20.2">
 										<SimplePredicate field="horsepower" operator="lessOrEqual" value="139.5"/>
 									</Node>
-									<Node id="614" score="19.299999999999997">
+									<Node id="614" score="19.299999999999997" defaultChild="616">
 										<SimplePredicate field="horsepower" operator="greaterThan" value="139.5"/>
 										<Node id="615" score="19.2">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="3580.0"/>
@@ -1942,7 +1942,7 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="617" score="17.6">
+							<Node id="617" score="17.6" defaultChild="619">
 								<SimplePredicate field="acceleration" operator="greaterThan" value="13.299999"/>
 								<Node id="618" score="17.7">
 									<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.549999"/>
@@ -1953,22 +1953,22 @@
 							</Node>
 						</Node>
 					</Node>
-					<Node id="620" score="12.85483870967742">
+					<Node id="620" score="12.85483870967742" defaultChild="621">
 						<SimplePredicate field="weight" operator="greaterThan" value="4361.5"/>
-						<Node id="621" score="13.477272727272727">
+						<Node id="621" score="13.477272727272727" defaultChild="622">
 							<SimplePredicate field="horsepower" operator="lessOrEqual" value="191.5"/>
-							<Node id="622" score="13.083333333333334">
+							<Node id="622" score="13.083333333333334" defaultChild="623">
 								<SimplePredicate field="model_year" operator="notEqual" value="75"/>
-								<Node id="623" score="12.882352941176471">
+								<Node id="623" score="12.882352941176471" defaultChild="624">
 									<SimplePredicate field="model_year" operator="notEqual" value="76"/>
-									<Node id="624" score="13.153846153846153">
+									<Node id="624" score="13.153846153846153" defaultChild="626">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="4826.0"/>
 										<Node id="625" score="14.0">
 											<SimplePredicate field="displacement" operator="lessOrEqual" value="334.0"/>
 										</Node>
-										<Node id="626" score="13.0">
+										<Node id="626" score="13.0" defaultChild="630">
 											<SimplePredicate field="displacement" operator="greaterThan" value="334.0"/>
-											<Node id="627" score="12.5">
+											<Node id="627" score="12.5" defaultChild="629">
 												<SimplePredicate field="displacement" operator="lessOrEqual" value="350.5"/>
 												<Node id="628" score="13.0">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="157.5"/>
@@ -1977,12 +1977,12 @@
 													<SimplePredicate field="horsepower" operator="greaterThan" value="157.5"/>
 												</Node>
 											</Node>
-											<Node id="630" score="13.285714285714286">
+											<Node id="630" score="13.285714285714286" defaultChild="631">
 												<SimplePredicate field="displacement" operator="greaterThan" value="350.5"/>
 												<Node id="631" score="13.0">
 													<SimplePredicate field="horsepower" operator="lessOrEqual" value="172.5"/>
 												</Node>
-												<Node id="632" score="13.666666666666666">
+												<Node id="632" score="13.666666666666666" defaultChild="633">
 													<SimplePredicate field="horsepower" operator="greaterThan" value="172.5"/>
 													<Node id="633" score="14.0">
 														<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.25"/>
@@ -1994,13 +1994,13 @@
 											</Node>
 										</Node>
 									</Node>
-									<Node id="635" score="12.0">
+									<Node id="635" score="12.0" defaultChild="636">
 										<SimplePredicate field="weight" operator="greaterThan" value="4826.0"/>
-										<Node id="637" score="12.0">
-											<SimplePredicate field="weight" operator="lessOrEqual" value="4976.0"/>
-										</Node>
-										<Node id="636" score="11.666666666666666">
+										<Node id="636" score="11.666666666666666" defaultChild="637">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="5068.5"/>
+											<Node id="637" score="12.0">
+												<SimplePredicate field="weight" operator="lessOrEqual" value="4976.0"/>
+											</Node>
 											<Node id="638" score="11.0">
 												<SimplePredicate field="weight" operator="greaterThan" value="4976.0"/>
 											</Node>
@@ -2014,9 +2014,9 @@
 									<SimplePredicate field="model_year" operator="equal" value="76"/>
 								</Node>
 							</Node>
-							<Node id="641" score="15.25">
+							<Node id="641" score="15.25" defaultChild="645">
 								<SimplePredicate field="model_year" operator="equal" value="75"/>
-								<Node id="642" score="14.5">
+								<Node id="642" score="14.5" defaultChild="644">
 									<SimplePredicate field="horsepower" operator="lessOrEqual" value="149.0"/>
 									<Node id="643" score="15.0">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="4548.5"/>
@@ -2030,19 +2030,19 @@
 								</Node>
 							</Node>
 						</Node>
-						<Node id="646" score="11.333333333333334">
+						<Node id="646" score="11.333333333333334" defaultChild="647">
 							<SimplePredicate field="horsepower" operator="greaterThan" value="191.5"/>
-							<Node id="647" score="12.4">
+							<Node id="647" score="12.4" defaultChild="649">
 								<SimplePredicate field="acceleration" operator="lessOrEqual" value="12.5"/>
 								<Node id="648" score="14.0">
 									<SimplePredicate field="weight" operator="lessOrEqual" value="4529.0"/>
 								</Node>
-								<Node id="649" score="12.0">
+								<Node id="649" score="12.0" defaultChild="651">
 									<SimplePredicate field="weight" operator="greaterThan" value="4529.0"/>
 									<Node id="650" score="11.0">
 										<SimplePredicate field="weight" operator="lessOrEqual" value="4684.0"/>
 									</Node>
-									<Node id="651" score="12.333333333333334">
+									<Node id="651" score="12.333333333333334" defaultChild="653">
 										<SimplePredicate field="weight" operator="greaterThan" value="4684.0"/>
 										<Node id="652" score="13.0">
 											<SimplePredicate field="weight" operator="lessOrEqual" value="4843.0"/>
@@ -2053,12 +2053,12 @@
 									</Node>
 								</Node>
 							</Node>
-							<Node id="654" score="10.0">
+							<Node id="654" score="10.0" defaultChild="656">
 								<SimplePredicate field="acceleration" operator="greaterThan" value="12.5"/>
 								<Node id="655" score="9.0">
 									<SimplePredicate field="displacement" operator="lessOrEqual" value="305.5"/>
 								</Node>
-								<Node id="656" score="10.333333333333334">
+								<Node id="656" score="10.333333333333334" defaultChild="658">
 									<SimplePredicate field="displacement" operator="greaterThan" value="305.5"/>
 									<Node id="657" score="11.0">
 										<SimplePredicate field="acceleration" operator="lessOrEqual" value="13.75"/>

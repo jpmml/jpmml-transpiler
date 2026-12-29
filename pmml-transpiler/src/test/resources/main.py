@@ -71,6 +71,15 @@ if __name__ == "__main__":
 
 datasets = datasets.split(",")
 
+# TreeModel@missingValueStrategy="none" and TreeModel@noTrueChildStrategy="returnNullPrediction" (the defaults); binary splits like in the ML framework
+pmml_native_tree_options = dict(compact = False)
+# TreeModel@missingValueStrategy="defaultChild" and TreeModel@noTrueChildStrategy="returnNullPrediction"; binary splits like in the ML framework
+pmml_native_na_tree_options = dict(allow_missing = True, compact = False)
+# TreeModel@missingValueStrategy="nullPrediction" and TreeModel@noTrueChildStrategy="returnLastPrediction"; compacted multi-way splits
+pmml_compact_tree_options = dict()
+# TreeModel@missingValueStrategy="none" and TreeModel@noTrueChildStrategy="returnLastPrediction"; compacted multi-way splits
+pmml_compact_na_tree_options = dict(allow_missing = True)
+
 #
 # Binary classification
 #
@@ -130,7 +139,7 @@ def build_audit(classifier, name, **pmml_options):
 
 if "Audit" in datasets:
 	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit")
-	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", compact = False, flat = True)
+	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", **pmml_native_tree_options)
 	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit")
 	build_audit(HistGradientBoostingClassifier(max_iter = 71, categorical_features = [True, True, True, True, True, False, False, False], random_state = 13), "HistGradientBoostingAudit")
 	# XXX
@@ -138,7 +147,7 @@ if "Audit" in datasets:
 	build_audit(LGBMClassifier(objective = "binary", n_estimators = 71, random_state = 13), "LightGBMAudit")
 	audit_X = audit_X.astype({"Age" : int})
 	build_audit(OneVsRestClassifier(LogisticRegression(solver = "liblinear", random_state = 13)), "LogisticRegressionAudit")
-	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAudit", compact = False, flat = False)
+	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAudit", **pmml_compact_tree_options)
 	build_audit(SelectFirstClassifier([("private", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['Consultant', 'Private', 'SelfEmp']"), ("public", make_pipeline(make_column_dropper([-1]), LogisticRegression(random_state = 13)), "X['Employment'] in ['PSFederal', 'PSLocal', 'PSState', 'Volunteer']")]), "SelectFirstAudit")
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAudit", compact = True, input_float = True)
 
@@ -161,8 +170,8 @@ def build_audit_cat(classifier, name, **pmml_options):
 	store_csv(pandas.concat((adjusted, adjusted_proba), axis = 1), name)
 
 if "Audit" in datasets:
-	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCat")
-	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCat")
+	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCat", **pmml_compact_tree_options)
+	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCat", **pmml_compact_tree_options)
 
 def build_multi_audit(classifier, name, **pmml_options):
 	cat_columns = ["Employment", "Education", "Marital", "Occupation"]
@@ -209,8 +218,8 @@ def build_multi_audit(classifier, name, **pmml_options):
 	store_csv(gender_adjusted, name)
 
 if "Audit" in datasets:
-	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAudit", compact = False, flat = True)
-	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAudit", compact = False, flat = False)
+	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAudit", **pmml_native_na_tree_options)
+	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAudit", **pmml_native_na_tree_options)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAudit", compact = True, input_float = True)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAudit", compact = True, input_float = True)
 
@@ -222,23 +231,23 @@ audit_X, audit_y = load_audit("AuditNA")
 audit_X = audit_X.drop(["Deductions"], axis = 1)
 
 if "Audit" in datasets:
-	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAuditNA", allow_missing = True)
+	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAuditNA", **pmml_native_na_tree_options)
 	# XXX
 	audit_X = audit_X.astype({"Age" : float})
 	build_audit(LGBMClassifier(objective = "binary", n_estimators = 71, random_state = 13), "LightGBMAuditNA")
 	audit_X = audit_X.astype({"Age" : pandas.Int64Dtype()})
-	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAuditNA", allow_missing = True)
+	build_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "RandomForestAuditNA", **pmml_compact_na_tree_options)
 	build_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "XGBoostAuditNA", compact = True, input_float = True)
 
 if "Audit" in datasets:
-	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAuditNA", allow_missing = True)
-	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAuditNA", allow_missing = True)
+	build_multi_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "MultiDecisionTreeAuditNA", **pmml_compact_na_tree_options)
+	build_multi_audit(RandomForestClassifier(n_estimators = 17, random_state = 13), "MultiRandomForestAuditNA", **pmml_native_na_tree_options)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuditNA", compact = True, input_float = True)
 	build_multi_audit(XGBClassifier(objective = "binary:logistic", n_estimators = 71, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuditNA", compact = True, input_float = True)
 
 if "Audit" in datasets:
-	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCatNA", allow_missing = True)
-	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCatNA", allow_missing = True)
+	build_audit_cat(DecisionTreeClassifier(categorical_features = "from_dtype", min_samples_leaf = 7, splitter = "random", random_state = 13), "DecisionTreeAuditCatNA", **pmml_compact_na_tree_options)
+	build_audit_cat(RandomForestClassifier(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAuditCatNA", **pmml_compact_na_tree_options)
 
 def load_sentiment(name):
 	df = load_csv(name)
@@ -267,7 +276,7 @@ if "Sentiment" in datasets:
 	build_sentiment(LinearDiscriminantAnalysis(), TfidfVectorizer(tokenizer = Splitter(), ngram_range = (1, 3), norm = None, **pmml_textindex_args), "LinearDiscriminantAnalysisSentiment")
 	build_sentiment(LinearSVC(random_state = 13), CountVectorizer(tokenizer = Splitter(), ngram_range = (1, 2), **pmml_textindex_args), "LinearSVCSentiment", with_proba = False)
 	build_sentiment(OneVsRestClassifier(LogisticRegression()), TfidfVectorizer(stop_words = "english", tokenizer = Matcher(), ngram_range = (1, 3), binary = True, norm = None, **pmml_textindex_args), "LogisticRegressionSentiment")
-	build_sentiment(RandomForestClassifier(max_depth = 8, min_samples_leaf = 10, n_estimators = 31, random_state = 13), CountVectorizer(ngram_range = (1, 2), **pmml_textindex_args), "RandomForestSentiment")
+	build_sentiment(RandomForestClassifier(max_depth = 8, min_samples_leaf = 10, n_estimators = 31, random_state = 13), CountVectorizer(ngram_range = (1, 2), **pmml_textindex_args), "RandomForestSentiment", **pmml_compact_tree_options)
 	build_sentiment(XGBClassifier(objective = "binary:logistic", n_estimators = 31, random_state = 13), CountVectorizer(tokenizer = Matcher(), **pmml_textindex_args), "XGBoostSentiment")
 
 #
@@ -307,12 +316,12 @@ def build_iris(classifier, name, **pmml_options):
 	store_csv(pandas.concat((species, species_proba), axis = 1), name)
 
 if "Iris" in datasets:
-	build_iris(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIris", compact = False, flat = True)
+	build_iris(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIris", **pmml_native_tree_options)
 	build_iris(GradientBoostingClassifier(n_estimators = 11, random_state = 13), "GradientBoostingIris")
 	build_iris(HistGradientBoostingClassifier(max_iter = 11, random_state = 13), "HistGradientBoostingIris")
 	build_iris(LGBMClassifier(objective = "multiclass", n_estimators = 11, random_state = 13), "LightGBMIris")
 	build_iris(LogisticRegression(solver = "lbfgs", random_state = 13), "LogisticRegressionIris")
-	build_iris(RandomForestClassifier(n_estimators = 5, random_state = 13), "RandomForestIris", compact = False, flat = False)
+	build_iris(RandomForestClassifier(n_estimators = 5, random_state = 13), "RandomForestIris", **pmml_native_tree_options)
 	build_iris(XGBClassifier(objective = "multi:softprob", n_estimators = 11, random_state = 13), "XGBoostIris", input_float = True)
 
 def build_iris_cat(classifier, name, **pmml_options):
@@ -415,14 +424,14 @@ def build_auto(regressor, name, **pmml_options):
 
 if "Auto" in datasets:
 	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto")
-	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", compact = False, flat = True)
+	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", **pmml_native_na_tree_options)
 	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto")
 	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")
 	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto")
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAuto")
 	build_auto(IsotonicRegression(out_of_bounds = "clip"), "IsotonicRegressionAuto")
 	build_auto(LinearRegression(), "LinearRegressionAuto")
-	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAuto", compact = False, flat = False)
+	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAuto", **pmml_native_na_tree_options)
 	build_auto(SelectFirstRegressor([("small", make_pipeline(make_column_dropper([-1]), LinearRegression()), "X['cylinders'] in [3, 4, 5]"), ("big", make_pipeline(make_column_dropper([-1]), LinearRegression()), "X['cylinders'] in [6, 8]")]), "SelectFirstAuto")
 	build_auto(VotingRegressor(estimators = [("major", DecisionTreeRegressor(max_depth = 8, random_state = 13)), ("minor", ExtraTreeRegressor(max_depth = 5, random_state = 13))], weights = [0.7, 0.3]), "VotingEnsembleAuto")
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAuto", compact = True, input_float = True)
@@ -462,9 +471,9 @@ def build_multi_auto(regressor, name, **pmml_options):
 	store_csv(acceleration_mpg, name)
 
 if "Auto" in datasets:
-	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAuto", compact = False, flat = True)
+	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAuto", **pmml_native_tree_options)
 	build_multi_auto(LinearRegression(), "MultiLinearRegressionAuto")
-	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto", compact = False, flat = False)
+	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAuto", **pmml_compact_tree_options)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAuto", compact = True, input_float = True)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAuto", compact = True, input_float = True)
 
@@ -486,8 +495,8 @@ def build_auto_cat(regressor, name, **pmml_options):
 	store_csv(mpg, name)
 
 if "Auto" in datasets:
-	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCat")
-	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCat")
+	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCat", **pmml_compact_tree_options)
+	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCat", **pmml_compact_tree_options)
 
 sparsify("Auto")
 
@@ -499,17 +508,17 @@ auto_X["model_year"] = auto_X["model_year"].astype(pandas.StringDtype()).astype(
 auto_X["origin"] = auto_X["origin"].astype(pandas.StringDtype()).astype(object)
 
 if "Auto" in datasets:
-	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAutoNA", allow_missing = True)
+	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAutoNA", **pmml_compact_na_tree_options)
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAutoNA")
-	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAutoNA", allow_missing = True)
+	build_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "RandomForestAutoNA", **pmml_native_na_tree_options)
 	build_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "XGBoostAutoNA", compact = True, input_float = True)
 
 if "Auto" in datasets:
-	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAutoNA", allow_missing = True)
-	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAutoNA", allow_missing = True)
+	build_multi_auto(DecisionTreeRegressor(random_state = 13), "MultiDecisionTreeAutoNA", **pmml_native_na_tree_options)
+	build_multi_auto(RandomForestRegressor(n_estimators = 17, random_state = 13), "MultiRandomForestAutoNA", **pmml_compact_na_tree_options)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, random_state = 13), "MultiScalarLeafXGBoostAutoNA", compact = True, input_float = True)
 	build_multi_auto(XGBRegressor(objective = "reg:squarederror", n_estimators = 31, enable_categorical = True, multi_strategy = "multi_output_tree", random_state = 13), "MultiVectorLeafXGBoostAutoNA", compact = True, input_float = True)
 
 if "Auto" in datasets:
-	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCatNA", allow_missing = True)
-	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCatNA", allow_missing = True)
+	build_auto_cat(DecisionTreeRegressor(categorical_features = "from_dtype", splitter = "random", random_state = 13), "DecisionTreeAutoCatNA", **pmml_compact_na_tree_options)
+	build_auto_cat(RandomForestRegressor(n_estimators = 17, categorical_features = "from_dtype", random_state = 13), "RandomForestAutoCatNA", **pmml_compact_na_tree_options)

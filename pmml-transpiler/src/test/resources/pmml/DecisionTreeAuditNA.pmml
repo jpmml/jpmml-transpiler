@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.135.0"/>
-		<Timestamp>2026-12-28T07:48:00Z</Timestamp>
+		<Timestamp>2026-12-29T08:05:26Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Adjusted" optype="categorical" dataType="integer">
@@ -18,7 +18,7 @@
 		<DataField name="Income" optype="continuous" dataType="float"/>
 		<DataField name="Hours" optype="continuous" dataType="float"/>
 	</DataDictionary>
-	<TreeModel functionName="classification" algorithmName="sklearn.tree._classes.DecisionTreeClassifier" noTrueChildStrategy="returnLastPrediction">
+	<TreeModel functionName="classification" algorithmName="sklearn.tree._classes.DecisionTreeClassifier" missingValueStrategy="defaultChild" splitCharacteristic="binarySplit">
 		<MiningSchema>
 			<MiningField name="Adjusted" usageType="target"/>
 			<MiningField name="Employment" missingValueTreatment="asIs" invalidValueTreatment="asMissing"/>
@@ -34,709 +34,1129 @@
 			<OutputField name="probability(0)" optype="continuous" dataType="double" feature="probability" value="0"/>
 			<OutputField name="probability(1)" optype="continuous" dataType="double" feature="probability" value="1"/>
 		</Output>
-		<Node score="0" recordCount="29">
+		<Node id="0" recordCount="1899" defaultChild="1">
 			<True/>
-			<ScoreDistribution value="0" recordCount="29"/>
-			<ScoreDistribution value="1" recordCount="0"/>
-			<Node score="1" recordCount="12">
+			<Node id="1" recordCount="1226" defaultChild="2">
+				<SimplePredicate field="Marital" operator="notEqual" value="Married"/>
+				<Node id="2" recordCount="787" defaultChild="3">
+					<SimplePredicate field="Marital" operator="isNotMissing"/>
+					<Node id="3" recordCount="780" defaultChild="4">
+						<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+						<Node id="4" recordCount="706" defaultChild="5">
+							<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
+							<Node id="5" recordCount="298" defaultChild="9">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="67099.91"/>
+								<Node id="6" recordCount="133" defaultChild="7">
+									<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
+									<Node id="7" score="0" recordCount="122">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Executive"/>
+										<ScoreDistribution value="0" recordCount="122"/>
+										<ScoreDistribution value="1" recordCount="0"/>
+									</Node>
+									<Node id="8" score="0" recordCount="11">
+										<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+										<ScoreDistribution value="0" recordCount="10"/>
+										<ScoreDistribution value="1" recordCount="1"/>
+									</Node>
+								</Node>
+								<Node id="9" recordCount="165" defaultChild="10">
+									<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+									<Node id="10" recordCount="148" defaultChild="11">
+										<SimplePredicate field="Education" operator="notEqual" value="Bachelor"/>
+										<Node id="11" recordCount="140" defaultChild="12">
+											<SimplePredicate field="Age" operator="lessOrEqual" value="61.5"/>
+											<Node id="12" recordCount="73" defaultChild="13">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="39.5"/>
+												<Node id="13" recordCount="53" defaultChild="14">
+													<SimplePredicate field="Gender" operator="isNotMissing"/>
+													<Node id="14" recordCount="38" defaultChild="15">
+														<SimplePredicate field="Occupation" operator="isNotMissing"/>
+														<Node id="15" score="0" recordCount="29">
+															<SimplePredicate field="Employment" operator="isNotMissing"/>
+															<ScoreDistribution value="0" recordCount="29"/>
+															<ScoreDistribution value="1" recordCount="0"/>
+														</Node>
+														<Node id="16" score="0" recordCount="9">
+															<SimplePredicate field="Employment" operator="isMissing"/>
+															<ScoreDistribution value="0" recordCount="8"/>
+															<ScoreDistribution value="1" recordCount="1"/>
+														</Node>
+													</Node>
+													<Node id="17" recordCount="15" defaultChild="18">
+														<SimplePredicate field="Occupation" operator="isMissing"/>
+														<Node id="18" score="0" recordCount="8">
+															<SimplePredicate field="Employment" operator="notEqual" value="Private"/>
+															<ScoreDistribution value="0" recordCount="7"/>
+															<ScoreDistribution value="1" recordCount="1"/>
+														</Node>
+														<Node id="19" score="0" recordCount="7">
+															<SimplePredicate field="Employment" operator="equal" value="Private"/>
+															<ScoreDistribution value="0" recordCount="5"/>
+															<ScoreDistribution value="1" recordCount="2"/>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="20" recordCount="20" defaultChild="22">
+													<SimplePredicate field="Gender" operator="isMissing"/>
+													<Node id="21" score="0" recordCount="7">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="61862.66"/>
+														<ScoreDistribution value="0" recordCount="6"/>
+														<ScoreDistribution value="1" recordCount="1"/>
+													</Node>
+													<Node id="22" score="0" recordCount="13">
+														<SimplePredicate field="Income" operator="greaterThan" value="61862.66"/>
+														<ScoreDistribution value="0" recordCount="8"/>
+														<ScoreDistribution value="1" recordCount="5"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="23" recordCount="67" defaultChild="25">
+												<SimplePredicate field="Age" operator="greaterThan" value="39.5"/>
+												<Node id="24" score="0" recordCount="48">
+													<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
+													<ScoreDistribution value="0" recordCount="48"/>
+													<ScoreDistribution value="1" recordCount="0"/>
+												</Node>
+												<Node id="25" recordCount="19" defaultChild="26">
+													<SimplePredicate field="Hours" operator="greaterThan" value="INF"/>
+													<Node id="26" score="0" recordCount="11">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="19464.799"/>
+														<ScoreDistribution value="0" recordCount="9"/>
+														<ScoreDistribution value="1" recordCount="2"/>
+													</Node>
+													<Node id="27" score="0" recordCount="8">
+														<SimplePredicate field="Income" operator="greaterThan" value="19464.799"/>
+														<ScoreDistribution value="0" recordCount="8"/>
+														<ScoreDistribution value="1" recordCount="0"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="28" score="0" recordCount="8">
+											<SimplePredicate field="Age" operator="greaterThan" value="61.5"/>
+											<ScoreDistribution value="0" recordCount="4"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+									</Node>
+									<Node id="29" recordCount="17" defaultChild="31">
+										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+										<Node id="30" score="0" recordCount="8">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+											<ScoreDistribution value="0" recordCount="7"/>
+											<ScoreDistribution value="1" recordCount="1"/>
+										</Node>
+										<Node id="31" score="1" recordCount="9">
+											<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+											<ScoreDistribution value="0" recordCount="3"/>
+											<ScoreDistribution value="1" recordCount="6"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="32" recordCount="408" defaultChild="48">
+								<SimplePredicate field="Income" operator="greaterThan" value="67099.91"/>
+								<Node id="33" recordCount="188" defaultChild="34">
+									<SimplePredicate field="Income" operator="lessOrEqual" value="116069.71"/>
+									<Node id="34" recordCount="114" defaultChild="35">
+										<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+										<Node id="35" score="0" recordCount="93">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="105121.91"/>
+											<ScoreDistribution value="0" recordCount="93"/>
+											<ScoreDistribution value="1" recordCount="0"/>
+										</Node>
+										<Node id="36" recordCount="21" defaultChild="38">
+											<SimplePredicate field="Income" operator="greaterThan" value="105121.91"/>
+											<Node id="37" score="0" recordCount="7">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="109819.63"/>
+												<ScoreDistribution value="0" recordCount="6"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+											<Node id="38" score="0" recordCount="14">
+												<SimplePredicate field="Income" operator="greaterThan" value="109819.63"/>
+												<ScoreDistribution value="0" recordCount="14"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="39" recordCount="74" defaultChild="40">
+										<SimplePredicate field="Gender" operator="equal" value="Male"/>
+										<Node id="40" recordCount="66" defaultChild="41">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="111644.28"/>
+											<Node id="41" score="0" recordCount="33">
+												<SimplePredicate field="Hours" operator="lessOrEqual" value="39.0"/>
+												<ScoreDistribution value="0" recordCount="33"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="42" recordCount="33" defaultChild="43">
+												<SimplePredicate field="Hours" operator="greaterThan" value="39.0"/>
+												<Node id="43" recordCount="18" defaultChild="45">
+													<SimplePredicate field="Income" operator="lessOrEqual" value="92123.68"/>
+													<Node id="44" score="0" recordCount="7">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="74100.16"/>
+														<ScoreDistribution value="0" recordCount="7"/>
+														<ScoreDistribution value="1" recordCount="0"/>
+													</Node>
+													<Node id="45" score="0" recordCount="11">
+														<SimplePredicate field="Income" operator="greaterThan" value="74100.16"/>
+														<ScoreDistribution value="0" recordCount="7"/>
+														<ScoreDistribution value="1" recordCount="4"/>
+													</Node>
+												</Node>
+												<Node id="46" score="0" recordCount="15">
+													<SimplePredicate field="Income" operator="greaterThan" value="92123.68"/>
+													<ScoreDistribution value="0" recordCount="15"/>
+													<ScoreDistribution value="1" recordCount="0"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="47" score="0" recordCount="8">
+											<SimplePredicate field="Income" operator="greaterThan" value="111644.28"/>
+											<ScoreDistribution value="0" recordCount="6"/>
+											<ScoreDistribution value="1" recordCount="2"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="48" recordCount="220" defaultChild="49">
+									<SimplePredicate field="Income" operator="greaterThan" value="116069.71"/>
+									<Node id="49" score="0" recordCount="205">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+										<ScoreDistribution value="0" recordCount="205"/>
+										<ScoreDistribution value="1" recordCount="0"/>
+									</Node>
+									<Node id="50" recordCount="15" defaultChild="51">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+										<Node id="51" score="0" recordCount="8">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+											<ScoreDistribution value="0" recordCount="8"/>
+											<ScoreDistribution value="1" recordCount="0"/>
+										</Node>
+										<Node id="52" score="0" recordCount="7">
+											<SimplePredicate field="Hours" operator="greaterThan" value="37.5"/>
+											<ScoreDistribution value="0" recordCount="6"/>
+											<ScoreDistribution value="1" recordCount="1"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="53" recordCount="74" defaultChild="63">
+							<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+							<Node id="54" recordCount="43" defaultChild="55">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="123316.16"/>
+								<Node id="55" recordCount="16" defaultChild="56">
+									<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
+									<Node id="56" score="0" recordCount="9">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="66929.68"/>
+										<ScoreDistribution value="0" recordCount="9"/>
+										<ScoreDistribution value="1" recordCount="0"/>
+									</Node>
+									<Node id="57" score="0" recordCount="7">
+										<SimplePredicate field="Income" operator="greaterThan" value="66929.68"/>
+										<ScoreDistribution value="0" recordCount="6"/>
+										<ScoreDistribution value="1" recordCount="1"/>
+									</Node>
+								</Node>
+								<Node id="58" recordCount="27" defaultChild="59">
+									<SimplePredicate field="Age" operator="greaterThan" value="27.5"/>
+									<Node id="59" recordCount="17" defaultChild="60">
+										<SimplePredicate field="Hours" operator="lessOrEqual" value="58.0"/>
+										<Node id="60" score="1" recordCount="8">
+											<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+											<ScoreDistribution value="0" recordCount="2"/>
+											<ScoreDistribution value="1" recordCount="6"/>
+										</Node>
+										<Node id="61" score="0" recordCount="9">
+											<SimplePredicate field="Gender" operator="equal" value="Male"/>
+											<ScoreDistribution value="0" recordCount="6"/>
+											<ScoreDistribution value="1" recordCount="3"/>
+										</Node>
+									</Node>
+									<Node id="62" score="0" recordCount="10">
+										<SimplePredicate field="Hours" operator="greaterThan" value="58.0"/>
+										<ScoreDistribution value="0" recordCount="9"/>
+										<ScoreDistribution value="1" recordCount="1"/>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="63" recordCount="31" defaultChild="65">
+								<SimplePredicate field="Income" operator="greaterThan" value="123316.16"/>
+								<Node id="64" score="0" recordCount="20">
+									<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
+									<ScoreDistribution value="0" recordCount="20"/>
+									<ScoreDistribution value="1" recordCount="0"/>
+								</Node>
+								<Node id="65" score="0" recordCount="11">
+									<SimplePredicate field="Age" operator="greaterThan" value="INF"/>
+									<ScoreDistribution value="0" recordCount="9"/>
+									<ScoreDistribution value="1" recordCount="2"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="66" score="1" recordCount="7">
+						<SimplePredicate field="Education" operator="equal" value="Professional"/>
+						<ScoreDistribution value="0" recordCount="3"/>
+						<ScoreDistribution value="1" recordCount="4"/>
+					</Node>
+				</Node>
+				<Node id="67" recordCount="439" defaultChild="68">
+					<SimplePredicate field="Marital" operator="isMissing"/>
+					<Node id="68" recordCount="397" defaultChild="88">
+						<SimplePredicate field="Occupation" operator="notEqual" value="Executive"/>
+						<Node id="69" recordCount="169" defaultChild="71">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
+							<Node id="70" score="0" recordCount="56">
+								<SimplePredicate field="Age" operator="lessOrEqual" value="24.5"/>
+								<ScoreDistribution value="0" recordCount="56"/>
+								<ScoreDistribution value="1" recordCount="0"/>
+							</Node>
+							<Node id="71" recordCount="113" defaultChild="72">
+								<SimplePredicate field="Age" operator="greaterThan" value="24.5"/>
+								<Node id="72" recordCount="104" defaultChild="73">
+									<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+									<Node id="73" recordCount="52" defaultChild="74">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="46916.31"/>
+										<Node id="74" recordCount="41" defaultChild="75">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="30221.29"/>
+											<Node id="75" score="0" recordCount="15">
+												<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+												<ScoreDistribution value="0" recordCount="15"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="76" recordCount="26" defaultChild="77">
+												<SimplePredicate field="Gender" operator="equal" value="Male"/>
+												<Node id="77" recordCount="18" defaultChild="78">
+													<SimplePredicate field="Income" operator="lessOrEqual" value="12851.535"/>
+													<Node id="78" score="0" recordCount="10">
+														<SimplePredicate field="Education" operator="notEqual" value="HSgrad"/>
+														<ScoreDistribution value="0" recordCount="6"/>
+														<ScoreDistribution value="1" recordCount="4"/>
+													</Node>
+													<Node id="79" score="0" recordCount="8">
+														<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
+														<ScoreDistribution value="0" recordCount="7"/>
+														<ScoreDistribution value="1" recordCount="1"/>
+													</Node>
+												</Node>
+												<Node id="80" score="0" recordCount="8">
+													<SimplePredicate field="Income" operator="greaterThan" value="12851.535"/>
+													<ScoreDistribution value="0" recordCount="8"/>
+													<ScoreDistribution value="1" recordCount="0"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="81" score="0" recordCount="11">
+											<SimplePredicate field="Income" operator="greaterThan" value="30221.29"/>
+											<ScoreDistribution value="0" recordCount="7"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+									</Node>
+									<Node id="82" recordCount="52" defaultChild="83">
+										<SimplePredicate field="Income" operator="greaterThan" value="46916.31"/>
+										<Node id="83" score="0" recordCount="37">
+											<SimplePredicate field="Employment" operator="isNotMissing"/>
+											<ScoreDistribution value="0" recordCount="37"/>
+											<ScoreDistribution value="1" recordCount="0"/>
+										</Node>
+										<Node id="84" recordCount="15" defaultChild="86">
+											<SimplePredicate field="Employment" operator="isMissing"/>
+											<Node id="85" score="0" recordCount="7">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="30.5"/>
+												<ScoreDistribution value="0" recordCount="5"/>
+												<ScoreDistribution value="1" recordCount="2"/>
+											</Node>
+											<Node id="86" score="0" recordCount="8">
+												<SimplePredicate field="Age" operator="greaterThan" value="30.5"/>
+												<ScoreDistribution value="0" recordCount="8"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="87" score="0" recordCount="9">
+									<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<ScoreDistribution value="0" recordCount="6"/>
+									<ScoreDistribution value="1" recordCount="3"/>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="88" recordCount="228" defaultChild="120">
+							<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+							<Node id="89" recordCount="137" defaultChild="90">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="102630.48"/>
+								<Node id="90" recordCount="122" defaultChild="91">
+									<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+									<Node id="91" recordCount="113" defaultChild="95">
+										<SimplePredicate field="Employment" operator="notEqual" value="Consultant"/>
+										<Node id="92" recordCount="15" defaultChild="94">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="39.0"/>
+											<Node id="93" score="0" recordCount="8">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
+												<ScoreDistribution value="0" recordCount="8"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="94" score="0" recordCount="7">
+												<SimplePredicate field="Age" operator="greaterThan" value="INF"/>
+												<ScoreDistribution value="0" recordCount="6"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+										</Node>
+										<Node id="95" recordCount="98" defaultChild="97">
+											<SimplePredicate field="Hours" operator="greaterThan" value="39.0"/>
+											<Node id="96" score="0" recordCount="7">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="16193.25"/>
+												<ScoreDistribution value="0" recordCount="7"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="97" recordCount="91" defaultChild="98">
+												<SimplePredicate field="Income" operator="greaterThan" value="16193.25"/>
+												<Node id="98" recordCount="65" defaultChild="99">
+													<SimplePredicate field="Income" operator="lessOrEqual" value="49685.96"/>
+													<Node id="99" recordCount="57" defaultChild="101">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="43479.02"/>
+														<Node id="100" score="1" recordCount="13">
+															<SimplePredicate field="Income" operator="lessOrEqual" value="24156.379"/>
+															<ScoreDistribution value="0" recordCount="6"/>
+															<ScoreDistribution value="1" recordCount="7"/>
+														</Node>
+														<Node id="101" recordCount="44" defaultChild="103">
+															<SimplePredicate field="Income" operator="greaterThan" value="24156.379"/>
+															<Node id="102" score="0" recordCount="11">
+																<SimplePredicate field="Income" operator="lessOrEqual" value="29305.475"/>
+																<ScoreDistribution value="0" recordCount="10"/>
+																<ScoreDistribution value="1" recordCount="1"/>
+															</Node>
+															<Node id="103" recordCount="33" defaultChild="109">
+																<SimplePredicate field="Income" operator="greaterThan" value="29305.475"/>
+																<Node id="104" recordCount="23" defaultChild="105">
+																	<SimplePredicate field="Hours" operator="lessOrEqual" value="59.0"/>
+																	<Node id="105" score="1" recordCount="7">
+																		<SimplePredicate field="Age" operator="lessOrEqual" value="40.5"/>
+																		<ScoreDistribution value="0" recordCount="2"/>
+																		<ScoreDistribution value="1" recordCount="5"/>
+																	</Node>
+																	<Node id="106" recordCount="16" defaultChild="108">
+																		<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
+																		<Node id="107" score="0" recordCount="7">
+																			<SimplePredicate field="Age" operator="lessOrEqual" value="46.5"/>
+																			<ScoreDistribution value="0" recordCount="6"/>
+																			<ScoreDistribution value="1" recordCount="1"/>
+																		</Node>
+																		<Node id="108" score="0" recordCount="9">
+																			<SimplePredicate field="Age" operator="greaterThan" value="46.5"/>
+																			<ScoreDistribution value="0" recordCount="5"/>
+																			<ScoreDistribution value="1" recordCount="4"/>
+																		</Node>
+																	</Node>
+																</Node>
+																<Node id="109" score="0" recordCount="10">
+																	<SimplePredicate field="Hours" operator="greaterThan" value="59.0"/>
+																	<ScoreDistribution value="0" recordCount="8"/>
+																	<ScoreDistribution value="1" recordCount="2"/>
+																</Node>
+															</Node>
+														</Node>
+													</Node>
+													<Node id="110" score="1" recordCount="8">
+														<SimplePredicate field="Income" operator="greaterThan" value="43479.02"/>
+														<ScoreDistribution value="0" recordCount="2"/>
+														<ScoreDistribution value="1" recordCount="6"/>
+													</Node>
+												</Node>
+												<Node id="111" recordCount="26" defaultChild="112">
+													<SimplePredicate field="Income" operator="greaterThan" value="49685.96"/>
+													<Node id="112" recordCount="16" defaultChild="114">
+														<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+														<Node id="113" score="0" recordCount="8">
+															<SimplePredicate field="Hours" operator="lessOrEqual" value="50.5"/>
+															<ScoreDistribution value="0" recordCount="5"/>
+															<ScoreDistribution value="1" recordCount="3"/>
+														</Node>
+														<Node id="114" score="0" recordCount="8">
+															<SimplePredicate field="Hours" operator="greaterThan" value="50.5"/>
+															<ScoreDistribution value="0" recordCount="7"/>
+															<ScoreDistribution value="1" recordCount="1"/>
+														</Node>
+													</Node>
+													<Node id="115" score="0" recordCount="10">
+														<SimplePredicate field="Gender" operator="equal" value="Male"/>
+														<ScoreDistribution value="0" recordCount="9"/>
+														<ScoreDistribution value="1" recordCount="1"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="116" score="1" recordCount="9">
+										<SimplePredicate field="Employment" operator="equal" value="Consultant"/>
+										<ScoreDistribution value="0" recordCount="3"/>
+										<ScoreDistribution value="1" recordCount="6"/>
+									</Node>
+								</Node>
+								<Node id="117" recordCount="15" defaultChild="118">
+									<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node id="118" score="0" recordCount="8">
+										<SimplePredicate field="Age" operator="lessOrEqual" value="40.5"/>
+										<ScoreDistribution value="0" recordCount="4"/>
+										<ScoreDistribution value="1" recordCount="4"/>
+									</Node>
+									<Node id="119" score="1" recordCount="7">
+										<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
+										<ScoreDistribution value="0" recordCount="1"/>
+										<ScoreDistribution value="1" recordCount="6"/>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="120" recordCount="91" defaultChild="128">
+								<SimplePredicate field="Income" operator="greaterThan" value="102630.48"/>
+								<Node id="121" recordCount="43" defaultChild="122">
+									<SimplePredicate field="Age" operator="lessOrEqual" value="62.5"/>
+									<Node id="122" recordCount="33" defaultChild="124">
+										<SimplePredicate field="Employment" operator="isNotMissing"/>
+										<Node id="123" score="0" recordCount="16">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="42.5"/>
+											<ScoreDistribution value="0" recordCount="12"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+										<Node id="124" recordCount="17" defaultChild="125">
+											<SimplePredicate field="Hours" operator="greaterThan" value="42.5"/>
+											<Node id="125" score="0" recordCount="10">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="44.0"/>
+												<ScoreDistribution value="0" recordCount="10"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="126" score="0" recordCount="7">
+												<SimplePredicate field="Age" operator="greaterThan" value="44.0"/>
+												<ScoreDistribution value="0" recordCount="6"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="127" score="0" recordCount="10">
+										<SimplePredicate field="Employment" operator="isMissing"/>
+										<ScoreDistribution value="0" recordCount="5"/>
+										<ScoreDistribution value="1" recordCount="5"/>
+									</Node>
+								</Node>
+								<Node id="128" recordCount="48" defaultChild="129">
+									<SimplePredicate field="Age" operator="greaterThan" value="62.5"/>
+									<Node id="129" recordCount="40" defaultChild="130">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="184059.27"/>
+										<Node id="130" score="0" recordCount="24">
+											<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+											<ScoreDistribution value="0" recordCount="24"/>
+											<ScoreDistribution value="1" recordCount="0"/>
+										</Node>
+										<Node id="131" recordCount="16" defaultChild="132">
+											<SimplePredicate field="Gender" operator="equal" value="Male"/>
+											<Node id="132" score="0" recordCount="8">
+												<SimplePredicate field="Employment" operator="notEqual" value="Private"/>
+												<ScoreDistribution value="0" recordCount="8"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="133" score="0" recordCount="8">
+												<SimplePredicate field="Employment" operator="equal" value="Private"/>
+												<ScoreDistribution value="0" recordCount="7"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="134" score="0" recordCount="8">
+										<SimplePredicate field="Income" operator="greaterThan" value="184059.27"/>
+										<ScoreDistribution value="0" recordCount="6"/>
+										<ScoreDistribution value="1" recordCount="2"/>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="135" recordCount="42" defaultChild="137">
+						<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+						<Node id="136" score="1" recordCount="11">
+							<SimplePredicate field="Income" operator="lessOrEqual" value="37954.52"/>
+							<ScoreDistribution value="0" recordCount="2"/>
+							<ScoreDistribution value="1" recordCount="9"/>
+						</Node>
+						<Node id="137" recordCount="31" defaultChild="138">
+							<SimplePredicate field="Income" operator="greaterThan" value="37954.52"/>
+							<Node id="138" recordCount="16" defaultChild="140">
+								<SimplePredicate field="Education" operator="notEqual" value="Bachelor"/>
+								<Node id="139" score="0" recordCount="7">
+									<SimplePredicate field="Income" operator="lessOrEqual" value="125202.984"/>
+									<ScoreDistribution value="0" recordCount="7"/>
+									<ScoreDistribution value="1" recordCount="0"/>
+								</Node>
+								<Node id="140" score="0" recordCount="9">
+									<SimplePredicate field="Income" operator="greaterThan" value="125202.984"/>
+									<ScoreDistribution value="0" recordCount="5"/>
+									<ScoreDistribution value="1" recordCount="4"/>
+								</Node>
+							</Node>
+							<Node id="141" recordCount="15" defaultChild="143">
+								<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+								<Node id="142" score="0" recordCount="8">
+									<SimplePredicate field="Age" operator="lessOrEqual" value="40.5"/>
+									<ScoreDistribution value="0" recordCount="4"/>
+									<ScoreDistribution value="1" recordCount="4"/>
+								</Node>
+								<Node id="143" score="1" recordCount="7">
+									<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
+									<ScoreDistribution value="0" recordCount="1"/>
+									<ScoreDistribution value="1" recordCount="6"/>
+								</Node>
+							</Node>
+						</Node>
+					</Node>
+				</Node>
+			</Node>
+			<Node id="144" recordCount="673" defaultChild="145">
 				<SimplePredicate field="Marital" operator="equal" value="Married"/>
-				<ScoreDistribution value="0" recordCount="3"/>
-				<ScoreDistribution value="1" recordCount="9"/>
-				<Node score="0" recordCount="7">
+				<Node id="145" recordCount="519" defaultChild="146">
+					<SimplePredicate field="Education" operator="notEqual" value="HSgrad"/>
+					<Node id="146" recordCount="430" defaultChild="147">
+						<SimplePredicate field="Occupation" operator="notEqual" value="Executive"/>
+						<Node id="147" recordCount="204" defaultChild="148">
+							<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
+							<Node id="148" recordCount="172" defaultChild="164">
+								<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+								<Node id="149" recordCount="77" defaultChild="150">
+									<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+									<Node id="150" recordCount="57" defaultChild="151">
+										<SimplePredicate field="Gender" operator="isNotMissing"/>
+										<Node id="151" recordCount="35" defaultChild="153">
+											<SimplePredicate field="Age" operator="lessOrEqual" value="26.5"/>
+											<Node id="152" score="0" recordCount="8">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="26086.465"/>
+												<ScoreDistribution value="0" recordCount="5"/>
+												<ScoreDistribution value="1" recordCount="3"/>
+											</Node>
+											<Node id="153" recordCount="27" defaultChild="155">
+												<SimplePredicate field="Income" operator="greaterThan" value="26086.465"/>
+												<Node id="154" score="0" recordCount="10">
+													<SimplePredicate field="Income" operator="lessOrEqual" value="63192.68"/>
+													<ScoreDistribution value="0" recordCount="10"/>
+													<ScoreDistribution value="1" recordCount="0"/>
+												</Node>
+												<Node id="155" recordCount="17" defaultChild="156">
+													<SimplePredicate field="Income" operator="greaterThan" value="63192.68"/>
+													<Node id="156" score="0" recordCount="8">
+														<SimplePredicate field="Employment" operator="notEqual" value="Private"/>
+														<ScoreDistribution value="0" recordCount="7"/>
+														<ScoreDistribution value="1" recordCount="1"/>
+													</Node>
+													<Node id="157" score="0" recordCount="9">
+														<SimplePredicate field="Employment" operator="equal" value="Private"/>
+														<ScoreDistribution value="0" recordCount="6"/>
+														<ScoreDistribution value="1" recordCount="3"/>
+													</Node>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="158" recordCount="22" defaultChild="160">
+											<SimplePredicate field="Age" operator="greaterThan" value="26.5"/>
+											<Node id="159" score="0" recordCount="15">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="INF"/>
+												<ScoreDistribution value="0" recordCount="15"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+											<Node id="160" score="0" recordCount="7">
+												<SimplePredicate field="Income" operator="greaterThan" value="INF"/>
+												<ScoreDistribution value="0" recordCount="6"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="161" recordCount="20" defaultChild="162">
+										<SimplePredicate field="Gender" operator="isMissing"/>
+										<Node id="162" score="1" recordCount="8">
+											<SimplePredicate field="Employment" operator="notEqual" value="Private"/>
+											<ScoreDistribution value="0" recordCount="1"/>
+											<ScoreDistribution value="1" recordCount="7"/>
+										</Node>
+										<Node id="163" score="0" recordCount="12">
+											<SimplePredicate field="Employment" operator="equal" value="Private"/>
+											<ScoreDistribution value="0" recordCount="11"/>
+											<ScoreDistribution value="1" recordCount="1"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="164" recordCount="95" defaultChild="165">
+									<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+									<Node id="165" recordCount="76" defaultChild="166">
+										<SimplePredicate field="Education" operator="notEqual" value="Bachelor"/>
+										<Node id="166" recordCount="56" defaultChild="167">
+											<SimplePredicate field="Employment" operator="isNotMissing"/>
+											<Node id="167" recordCount="19" defaultChild="168">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="16368.47"/>
+												<Node id="168" score="1" recordCount="12">
+													<SimplePredicate field="Age" operator="lessOrEqual" value="31.5"/>
+													<ScoreDistribution value="0" recordCount="3"/>
+													<ScoreDistribution value="1" recordCount="9"/>
+												</Node>
+												<Node id="169" score="0" recordCount="7">
+													<SimplePredicate field="Age" operator="greaterThan" value="31.5"/>
+													<ScoreDistribution value="0" recordCount="5"/>
+													<ScoreDistribution value="1" recordCount="2"/>
+												</Node>
+											</Node>
+											<Node id="170" recordCount="37" defaultChild="171">
+												<SimplePredicate field="Income" operator="greaterThan" value="16368.47"/>
+												<Node id="171" recordCount="25" defaultChild="172">
+													<SimplePredicate field="Income" operator="lessOrEqual" value="50321.39"/>
+													<Node id="172" recordCount="15" defaultChild="174">
+														<SimplePredicate field="Occupation" operator="isNotMissing"/>
+														<Node id="173" score="0" recordCount="8">
+															<SimplePredicate field="Age" operator="lessOrEqual" value="35.5"/>
+															<ScoreDistribution value="0" recordCount="7"/>
+															<ScoreDistribution value="1" recordCount="1"/>
+														</Node>
+														<Node id="174" score="0" recordCount="7">
+															<SimplePredicate field="Age" operator="greaterThan" value="35.5"/>
+															<ScoreDistribution value="0" recordCount="4"/>
+															<ScoreDistribution value="1" recordCount="3"/>
+														</Node>
+													</Node>
+													<Node id="175" score="0" recordCount="10">
+														<SimplePredicate field="Occupation" operator="isMissing"/>
+														<ScoreDistribution value="0" recordCount="9"/>
+														<ScoreDistribution value="1" recordCount="1"/>
+													</Node>
+												</Node>
+												<Node id="176" score="0" recordCount="12">
+													<SimplePredicate field="Income" operator="greaterThan" value="50321.39"/>
+													<ScoreDistribution value="0" recordCount="7"/>
+													<ScoreDistribution value="1" recordCount="5"/>
+												</Node>
+											</Node>
+										</Node>
+										<Node id="177" recordCount="20" defaultChild="179">
+											<SimplePredicate field="Employment" operator="isMissing"/>
+											<Node id="178" score="0" recordCount="7">
+												<SimplePredicate field="Education" operator="isNotMissing"/>
+												<ScoreDistribution value="0" recordCount="5"/>
+												<ScoreDistribution value="1" recordCount="2"/>
+											</Node>
+											<Node id="179" score="0" recordCount="13">
+												<SimplePredicate field="Education" operator="isMissing"/>
+												<ScoreDistribution value="0" recordCount="13"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="180" recordCount="19" defaultChild="182">
+										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+										<Node id="181" score="1" recordCount="9">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
+											<ScoreDistribution value="0" recordCount="2"/>
+											<ScoreDistribution value="1" recordCount="7"/>
+										</Node>
+										<Node id="182" score="0" recordCount="10">
+											<SimplePredicate field="Hours" operator="greaterThan" value="INF"/>
+											<ScoreDistribution value="0" recordCount="5"/>
+											<ScoreDistribution value="1" recordCount="5"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="183" recordCount="32" defaultChild="184">
+								<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+								<Node id="184" recordCount="17" defaultChild="185">
+									<SimplePredicate field="Income" operator="lessOrEqual" value="27417.266"/>
+									<Node id="185" score="1" recordCount="9">
+										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.0"/>
+										<ScoreDistribution value="0" recordCount="3"/>
+										<ScoreDistribution value="1" recordCount="6"/>
+									</Node>
+									<Node id="186" score="1" recordCount="8">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.0"/>
+										<ScoreDistribution value="0" recordCount="1"/>
+										<ScoreDistribution value="1" recordCount="7"/>
+									</Node>
+								</Node>
+								<Node id="187" recordCount="15" defaultChild="188">
+									<SimplePredicate field="Income" operator="greaterThan" value="27417.266"/>
+									<Node id="188" score="0" recordCount="8">
+										<SimplePredicate field="Age" operator="lessOrEqual" value="25.5"/>
+										<ScoreDistribution value="0" recordCount="5"/>
+										<ScoreDistribution value="1" recordCount="3"/>
+									</Node>
+									<Node id="189" score="1" recordCount="7">
+										<SimplePredicate field="Age" operator="greaterThan" value="25.5"/>
+										<ScoreDistribution value="0" recordCount="3"/>
+										<ScoreDistribution value="1" recordCount="4"/>
+									</Node>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="190" recordCount="226" defaultChild="191">
+							<SimplePredicate field="Age" operator="greaterThan" value="36.5"/>
+							<Node id="191" recordCount="217" defaultChild="192">
+								<SimplePredicate field="Occupation" operator="notEqual" value="Service"/>
+								<Node id="192" recordCount="166" defaultChild="193">
+									<SimplePredicate field="Employment" operator="isNotMissing"/>
+									<Node id="193" recordCount="133" defaultChild="194">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="49685.234"/>
+										<Node id="194" recordCount="118" defaultChild="195">
+											<SimplePredicate field="Education" operator="notEqual" value="Master"/>
+											<Node id="195" recordCount="105" defaultChild="196">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="43691.51"/>
+												<Node id="196" recordCount="89" defaultChild="197">
+													<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+													<Node id="197" recordCount="53" defaultChild="198">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="24997.684"/>
+														<Node id="198" recordCount="44" defaultChild="199">
+															<SimplePredicate field="Employment" operator="notEqual" value="SelfEmp"/>
+															<Node id="199" recordCount="31" defaultChild="200">
+																<SimplePredicate field="Occupation" operator="isNotMissing"/>
+																<Node id="200" recordCount="19" defaultChild="202">
+																	<SimplePredicate field="Age" operator="lessOrEqual" value="48.5"/>
+																	<Node id="201" score="0" recordCount="9">
+																		<SimplePredicate field="Age" operator="lessOrEqual" value="42.5"/>
+																		<ScoreDistribution value="0" recordCount="9"/>
+																		<ScoreDistribution value="1" recordCount="0"/>
+																	</Node>
+																	<Node id="202" score="0" recordCount="10">
+																		<SimplePredicate field="Age" operator="greaterThan" value="42.5"/>
+																		<ScoreDistribution value="0" recordCount="5"/>
+																		<ScoreDistribution value="1" recordCount="5"/>
+																	</Node>
+																</Node>
+																<Node id="203" score="0" recordCount="12">
+																	<SimplePredicate field="Age" operator="greaterThan" value="48.5"/>
+																	<ScoreDistribution value="0" recordCount="12"/>
+																	<ScoreDistribution value="1" recordCount="0"/>
+																</Node>
+															</Node>
+															<Node id="204" score="0" recordCount="13">
+																<SimplePredicate field="Occupation" operator="isMissing"/>
+																<ScoreDistribution value="0" recordCount="7"/>
+																<ScoreDistribution value="1" recordCount="6"/>
+															</Node>
+														</Node>
+														<Node id="205" score="1" recordCount="9">
+															<SimplePredicate field="Employment" operator="equal" value="SelfEmp"/>
+															<ScoreDistribution value="0" recordCount="3"/>
+															<ScoreDistribution value="1" recordCount="6"/>
+														</Node>
+													</Node>
+													<Node id="206" recordCount="36" defaultChild="208">
+														<SimplePredicate field="Income" operator="greaterThan" value="24997.684"/>
+														<Node id="207" score="1" recordCount="10">
+															<SimplePredicate field="Age" operator="lessOrEqual" value="45.0"/>
+															<ScoreDistribution value="0" recordCount="2"/>
+															<ScoreDistribution value="1" recordCount="8"/>
+														</Node>
+														<Node id="208" recordCount="26" defaultChild="209">
+															<SimplePredicate field="Age" operator="greaterThan" value="45.0"/>
+															<Node id="209" recordCount="16" defaultChild="210">
+																<SimplePredicate field="Income" operator="lessOrEqual" value="34507.293"/>
+																<Node id="210" score="1" recordCount="9">
+																	<SimplePredicate field="Age" operator="lessOrEqual" value="53.5"/>
+																	<ScoreDistribution value="0" recordCount="4"/>
+																	<ScoreDistribution value="1" recordCount="5"/>
+																</Node>
+																<Node id="211" score="0" recordCount="7">
+																	<SimplePredicate field="Age" operator="greaterThan" value="53.5"/>
+																	<ScoreDistribution value="0" recordCount="6"/>
+																	<ScoreDistribution value="1" recordCount="1"/>
+																</Node>
+															</Node>
+															<Node id="212" score="1" recordCount="10">
+																<SimplePredicate field="Income" operator="greaterThan" value="34507.293"/>
+																<ScoreDistribution value="0" recordCount="4"/>
+																<ScoreDistribution value="1" recordCount="6"/>
+															</Node>
+														</Node>
+													</Node>
+												</Node>
+												<Node id="213" recordCount="16" defaultChild="214">
+													<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+													<Node id="214" score="1" recordCount="7">
+														<SimplePredicate field="Income" operator="lessOrEqual" value="23248.62"/>
+														<ScoreDistribution value="0" recordCount="0"/>
+														<ScoreDistribution value="1" recordCount="7"/>
+													</Node>
+													<Node id="215" score="1" recordCount="9">
+														<SimplePredicate field="Income" operator="greaterThan" value="23248.62"/>
+														<ScoreDistribution value="0" recordCount="4"/>
+														<ScoreDistribution value="1" recordCount="5"/>
+													</Node>
+												</Node>
+											</Node>
+											<Node id="216" score="0" recordCount="13">
+												<SimplePredicate field="Income" operator="greaterThan" value="43691.51"/>
+												<ScoreDistribution value="0" recordCount="12"/>
+												<ScoreDistribution value="1" recordCount="1"/>
+											</Node>
+										</Node>
+										<Node id="217" recordCount="15" defaultChild="219">
+											<SimplePredicate field="Education" operator="equal" value="Master"/>
+											<Node id="218" score="1" recordCount="7">
+												<SimplePredicate field="Hours" operator="lessOrEqual" value="55.0"/>
+												<ScoreDistribution value="0" recordCount="0"/>
+												<ScoreDistribution value="1" recordCount="7"/>
+											</Node>
+											<Node id="219" score="1" recordCount="8">
+												<SimplePredicate field="Hours" operator="greaterThan" value="55.0"/>
+												<ScoreDistribution value="0" recordCount="3"/>
+												<ScoreDistribution value="1" recordCount="5"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="220" recordCount="33" defaultChild="221">
+										<SimplePredicate field="Income" operator="greaterThan" value="49685.234"/>
+										<Node id="221" recordCount="24" defaultChild="223">
+											<SimplePredicate field="Age" operator="lessOrEqual" value="52.5"/>
+											<Node id="222" score="1" recordCount="11">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="59165.668"/>
+												<ScoreDistribution value="0" recordCount="1"/>
+												<ScoreDistribution value="1" recordCount="10"/>
+											</Node>
+											<Node id="223" score="1" recordCount="13">
+												<SimplePredicate field="Income" operator="greaterThan" value="59165.668"/>
+												<ScoreDistribution value="0" recordCount="4"/>
+												<ScoreDistribution value="1" recordCount="9"/>
+											</Node>
+										</Node>
+										<Node id="224" score="0" recordCount="9">
+											<SimplePredicate field="Age" operator="greaterThan" value="52.5"/>
+											<ScoreDistribution value="0" recordCount="5"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="225" recordCount="51" defaultChild="231">
+									<SimplePredicate field="Employment" operator="isMissing"/>
+									<Node id="226" recordCount="29" defaultChild="228">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="41996.848"/>
+										<Node id="227" score="1" recordCount="7">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="19338.639"/>
+											<ScoreDistribution value="0" recordCount="2"/>
+											<ScoreDistribution value="1" recordCount="5"/>
+										</Node>
+										<Node id="228" recordCount="22" defaultChild="229">
+											<SimplePredicate field="Income" operator="greaterThan" value="19338.639"/>
+											<Node id="229" score="1" recordCount="15">
+												<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
+												<ScoreDistribution value="0" recordCount="0"/>
+												<ScoreDistribution value="1" recordCount="15"/>
+											</Node>
+											<Node id="230" score="1" recordCount="7">
+												<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
+												<ScoreDistribution value="0" recordCount="1"/>
+												<ScoreDistribution value="1" recordCount="6"/>
+											</Node>
+										</Node>
+									</Node>
+									<Node id="231" recordCount="22" defaultChild="232">
+										<SimplePredicate field="Income" operator="greaterThan" value="41996.848"/>
+										<Node id="232" recordCount="14" defaultChild="233">
+											<SimplePredicate field="Age" operator="lessOrEqual" value="47.5"/>
+											<Node id="233" score="1" recordCount="7">
+												<SimplePredicate field="Gender" operator="notEqual" value="Male"/>
+												<ScoreDistribution value="0" recordCount="2"/>
+												<ScoreDistribution value="1" recordCount="5"/>
+											</Node>
+											<Node id="234" score="1" recordCount="7">
+												<SimplePredicate field="Gender" operator="equal" value="Male"/>
+												<ScoreDistribution value="0" recordCount="3"/>
+												<ScoreDistribution value="1" recordCount="4"/>
+											</Node>
+										</Node>
+										<Node id="235" score="0" recordCount="8">
+											<SimplePredicate field="Age" operator="greaterThan" value="47.5"/>
+											<ScoreDistribution value="0" recordCount="5"/>
+											<ScoreDistribution value="1" recordCount="3"/>
+										</Node>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="236" score="0" recordCount="9">
+								<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+								<ScoreDistribution value="0" recordCount="9"/>
+								<ScoreDistribution value="1" recordCount="0"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="237" recordCount="89" defaultChild="238">
+						<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
+						<Node id="238" recordCount="76" defaultChild="244">
+							<SimplePredicate field="Education" operator="notEqual" value="College"/>
+							<Node id="239" recordCount="30" defaultChild="240">
+								<SimplePredicate field="Hours" operator="lessOrEqual" value="42.5"/>
+								<Node id="240" score="0" recordCount="10">
+									<SimplePredicate field="Income" operator="lessOrEqual" value="10671.415"/>
+									<ScoreDistribution value="0" recordCount="7"/>
+									<ScoreDistribution value="1" recordCount="3"/>
+								</Node>
+								<Node id="241" recordCount="20" defaultChild="243">
+									<SimplePredicate field="Income" operator="greaterThan" value="10671.415"/>
+									<Node id="242" score="1" recordCount="9">
+										<SimplePredicate field="Age" operator="lessOrEqual" value="45.5"/>
+										<ScoreDistribution value="0" recordCount="4"/>
+										<ScoreDistribution value="1" recordCount="5"/>
+									</Node>
+									<Node id="243" score="1" recordCount="11">
+										<SimplePredicate field="Age" operator="greaterThan" value="45.5"/>
+										<ScoreDistribution value="0" recordCount="0"/>
+										<ScoreDistribution value="1" recordCount="11"/>
+									</Node>
+								</Node>
+							</Node>
+							<Node id="244" recordCount="46" defaultChild="245">
+								<SimplePredicate field="Hours" operator="greaterThan" value="42.5"/>
+								<Node id="245" recordCount="33" defaultChild="246">
+									<SimplePredicate field="Employment" operator="isNotMissing"/>
+									<Node id="246" recordCount="25" defaultChild="248">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="43689.402"/>
+										<Node id="247" score="1" recordCount="7">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="26990.885"/>
+											<ScoreDistribution value="0" recordCount="1"/>
+											<ScoreDistribution value="1" recordCount="6"/>
+										</Node>
+										<Node id="248" score="1" recordCount="18">
+											<SimplePredicate field="Income" operator="greaterThan" value="26990.885"/>
+											<ScoreDistribution value="0" recordCount="0"/>
+											<ScoreDistribution value="1" recordCount="18"/>
+										</Node>
+									</Node>
+									<Node id="249" score="1" recordCount="8">
+										<SimplePredicate field="Income" operator="greaterThan" value="43689.402"/>
+										<ScoreDistribution value="0" recordCount="2"/>
+										<ScoreDistribution value="1" recordCount="6"/>
+									</Node>
+								</Node>
+								<Node id="250" score="1" recordCount="13">
+									<SimplePredicate field="Employment" operator="isMissing"/>
+									<ScoreDistribution value="0" recordCount="5"/>
+									<ScoreDistribution value="1" recordCount="8"/>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="251" score="0" recordCount="13">
+							<SimplePredicate field="Education" operator="equal" value="College"/>
+							<ScoreDistribution value="0" recordCount="7"/>
+							<ScoreDistribution value="1" recordCount="6"/>
+						</Node>
+					</Node>
+				</Node>
+				<Node id="252" recordCount="154" defaultChild="253">
 					<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
-					<ScoreDistribution value="0" recordCount="7"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="7">
+					<Node id="253" recordCount="140" defaultChild="254">
+						<SimplePredicate field="Income" operator="lessOrEqual" value="58885.75"/>
+						<Node id="254" recordCount="108" defaultChild="255">
+							<SimplePredicate field="Employment" operator="isNotMissing"/>
+							<Node id="255" recordCount="70" defaultChild="256">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="33398.27"/>
+								<Node id="256" recordCount="51" defaultChild="258">
+									<SimplePredicate field="Gender" operator="isNotMissing"/>
+									<Node id="257" score="0" recordCount="12">
+										<SimplePredicate field="Age" operator="lessOrEqual" value="37.5"/>
+										<ScoreDistribution value="0" recordCount="12"/>
+										<ScoreDistribution value="1" recordCount="0"/>
+									</Node>
+									<Node id="258" recordCount="39" defaultChild="259">
+										<SimplePredicate field="Age" operator="greaterThan" value="37.5"/>
+										<Node id="259" recordCount="31" defaultChild="263">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
+											<Node id="260" recordCount="24" defaultChild="261">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="71.0"/>
+												<Node id="261" score="0" recordCount="12">
+													<SimplePredicate field="Hours" operator="lessOrEqual" value="38.0"/>
+													<ScoreDistribution value="0" recordCount="10"/>
+													<ScoreDistribution value="1" recordCount="2"/>
+												</Node>
+												<Node id="262" score="0" recordCount="12">
+													<SimplePredicate field="Hours" operator="greaterThan" value="38.0"/>
+													<ScoreDistribution value="0" recordCount="8"/>
+													<ScoreDistribution value="1" recordCount="4"/>
+												</Node>
+											</Node>
+											<Node id="263" score="0" recordCount="7">
+												<SimplePredicate field="Age" operator="greaterThan" value="71.0"/>
+												<ScoreDistribution value="0" recordCount="7"/>
+												<ScoreDistribution value="1" recordCount="0"/>
+											</Node>
+										</Node>
+										<Node id="264" score="0" recordCount="8">
+											<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+											<ScoreDistribution value="0" recordCount="4"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="265" score="0" recordCount="19">
+									<SimplePredicate field="Gender" operator="isMissing"/>
+									<ScoreDistribution value="0" recordCount="19"/>
+									<ScoreDistribution value="1" recordCount="0"/>
+								</Node>
+							</Node>
+							<Node id="266" recordCount="38" defaultChild="272">
+								<SimplePredicate field="Income" operator="greaterThan" value="33398.27"/>
+								<Node id="267" recordCount="28" defaultChild="269">
+									<SimplePredicate field="Hours" operator="lessOrEqual" value="70.0"/>
+									<Node id="268" score="0" recordCount="11">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="41359.254"/>
+										<ScoreDistribution value="0" recordCount="11"/>
+										<ScoreDistribution value="1" recordCount="0"/>
+									</Node>
+									<Node id="269" recordCount="17" defaultChild="270">
+										<SimplePredicate field="Income" operator="greaterThan" value="41359.254"/>
+										<Node id="270" score="0" recordCount="10">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="49998.363"/>
+											<ScoreDistribution value="0" recordCount="6"/>
+											<ScoreDistribution value="1" recordCount="4"/>
+										</Node>
+										<Node id="271" score="0" recordCount="7">
+											<SimplePredicate field="Income" operator="greaterThan" value="49998.363"/>
+											<ScoreDistribution value="0" recordCount="6"/>
+											<ScoreDistribution value="1" recordCount="1"/>
+										</Node>
+									</Node>
+								</Node>
+								<Node id="272" score="1" recordCount="10">
+									<SimplePredicate field="Hours" operator="greaterThan" value="70.0"/>
+									<ScoreDistribution value="0" recordCount="4"/>
+									<ScoreDistribution value="1" recordCount="6"/>
+								</Node>
+							</Node>
+						</Node>
+						<Node id="273" recordCount="32" defaultChild="277">
+							<SimplePredicate field="Employment" operator="isMissing"/>
+							<Node id="274" recordCount="21" defaultChild="276">
+								<SimplePredicate field="Income" operator="lessOrEqual" value="36577.57"/>
+								<Node id="275" score="0" recordCount="9">
+									<SimplePredicate field="Income" operator="lessOrEqual" value="24816.375"/>
+									<ScoreDistribution value="0" recordCount="5"/>
+									<ScoreDistribution value="1" recordCount="4"/>
+								</Node>
+								<Node id="276" score="0" recordCount="12">
+									<SimplePredicate field="Income" operator="greaterThan" value="24816.375"/>
+									<ScoreDistribution value="0" recordCount="10"/>
+									<ScoreDistribution value="1" recordCount="2"/>
+								</Node>
+							</Node>
+							<Node id="277" score="1" recordCount="11">
+								<SimplePredicate field="Income" operator="greaterThan" value="36577.57"/>
+								<ScoreDistribution value="0" recordCount="4"/>
+								<ScoreDistribution value="1" recordCount="7"/>
+							</Node>
+						</Node>
+					</Node>
+					<Node id="278" recordCount="14" defaultChild="280">
 						<SimplePredicate field="Income" operator="greaterThan" value="58885.75"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-						<Node score="1" recordCount="7">
+						<Node id="279" score="1" recordCount="7">
 							<SimplePredicate field="Income" operator="lessOrEqual" value="87379.27"/>
 							<ScoreDistribution value="0" recordCount="1"/>
 							<ScoreDistribution value="1" recordCount="6"/>
 						</Node>
-					</Node>
-					<Node score="1" recordCount="11">
-						<SimplePredicate field="Employment" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-						<Node score="0" recordCount="12">
-							<SimplePredicate field="Income" operator="lessOrEqual" value="36577.57"/>
-							<ScoreDistribution value="0" recordCount="10"/>
-							<ScoreDistribution value="1" recordCount="2"/>
-							<Node score="0" recordCount="9">
-								<SimplePredicate field="Income" operator="lessOrEqual" value="24816.375"/>
-								<ScoreDistribution value="0" recordCount="5"/>
-								<ScoreDistribution value="1" recordCount="4"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="10">
-						<SimplePredicate field="Income" operator="greaterThan" value="33398.27"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-						<Node score="0" recordCount="10">
-							<SimplePredicate field="Hours" operator="lessOrEqual" value="70.0"/>
-							<ScoreDistribution value="0" recordCount="6"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-							<Node score="0" recordCount="11">
-								<SimplePredicate field="Income" operator="lessOrEqual" value="41359.254"/>
-								<ScoreDistribution value="0" recordCount="11"/>
-								<ScoreDistribution value="1" recordCount="0"/>
-							</Node>
-							<Node score="0" recordCount="7">
-								<SimplePredicate field="Income" operator="greaterThan" value="49998.363"/>
-								<ScoreDistribution value="0" recordCount="6"/>
-								<ScoreDistribution value="1" recordCount="1"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="19">
-						<SimplePredicate field="Gender" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="19"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="12">
-						<SimplePredicate field="Age" operator="lessOrEqual" value="37.5"/>
-						<ScoreDistribution value="0" recordCount="12"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="4"/>
-					</Node>
-					<Node score="0" recordCount="12">
-						<SimplePredicate field="Age" operator="lessOrEqual" value="71.0"/>
-						<ScoreDistribution value="0" recordCount="10"/>
-						<ScoreDistribution value="1" recordCount="2"/>
-						<Node score="0" recordCount="12">
-							<SimplePredicate field="Hours" operator="greaterThan" value="38.0"/>
-							<ScoreDistribution value="0" recordCount="8"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="1" recordCount="18">
-					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
-					<ScoreDistribution value="0" recordCount="0"/>
-					<ScoreDistribution value="1" recordCount="18"/>
-					<Node score="0" recordCount="13">
-						<SimplePredicate field="Education" operator="equal" value="College"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="0" recordCount="10">
-						<SimplePredicate field="Hours" operator="lessOrEqual" value="42.5"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-						<Node score="1" recordCount="11">
-							<SimplePredicate field="Income" operator="greaterThan" value="10671.415"/>
-							<ScoreDistribution value="0" recordCount="0"/>
-							<ScoreDistribution value="1" recordCount="11"/>
-							<Node score="1" recordCount="9">
-								<SimplePredicate field="Age" operator="lessOrEqual" value="45.5"/>
-								<ScoreDistribution value="0" recordCount="4"/>
-								<ScoreDistribution value="1" recordCount="5"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="13">
-						<SimplePredicate field="Employment" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="5"/>
-						<ScoreDistribution value="1" recordCount="8"/>
-					</Node>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Income" operator="greaterThan" value="43689.402"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="1" recordCount="7">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="26990.885"/>
-						<ScoreDistribution value="0" recordCount="1"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="10">
-					<SimplePredicate field="Age" operator="greaterThan" value="36.5"/>
-					<ScoreDistribution value="0" recordCount="5"/>
-					<ScoreDistribution value="1" recordCount="5"/>
-					<Node score="0" recordCount="9">
-						<SimplePredicate field="Occupation" operator="equal" value="Service"/>
-						<ScoreDistribution value="0" recordCount="9"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="1" recordCount="7">
-						<SimplePredicate field="Employment" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-						<Node score="1" recordCount="15">
-							<SimplePredicate field="Income" operator="lessOrEqual" value="41996.848"/>
-							<ScoreDistribution value="0" recordCount="0"/>
-							<ScoreDistribution value="1" recordCount="15"/>
-							<Node score="1" recordCount="7">
-								<SimplePredicate field="Income" operator="lessOrEqual" value="19338.639"/>
-								<ScoreDistribution value="0" recordCount="2"/>
-								<ScoreDistribution value="1" recordCount="5"/>
-							</Node>
-							<Node score="1" recordCount="7">
-								<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
-								<ScoreDistribution value="0" recordCount="1"/>
-								<ScoreDistribution value="1" recordCount="6"/>
-							</Node>
-						</Node>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Age" operator="greaterThan" value="47.5"/>
-							<ScoreDistribution value="0" recordCount="5"/>
-							<ScoreDistribution value="1" recordCount="3"/>
-						</Node>
-						<Node score="1" recordCount="7">
-							<SimplePredicate field="Gender" operator="equal" value="Male"/>
-							<ScoreDistribution value="0" recordCount="3"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="13">
-						<SimplePredicate field="Income" operator="greaterThan" value="49685.234"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="9"/>
-						<Node score="0" recordCount="9">
-							<SimplePredicate field="Age" operator="greaterThan" value="52.5"/>
-							<ScoreDistribution value="0" recordCount="5"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-						</Node>
-						<Node score="1" recordCount="11">
-							<SimplePredicate field="Income" operator="lessOrEqual" value="59165.668"/>
-							<ScoreDistribution value="0" recordCount="1"/>
-							<ScoreDistribution value="1" recordCount="10"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Education" operator="equal" value="Master"/>
-						<ScoreDistribution value="0" recordCount="3"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-						<Node score="1" recordCount="7">
-							<SimplePredicate field="Hours" operator="lessOrEqual" value="55.0"/>
-							<ScoreDistribution value="0" recordCount="0"/>
-							<ScoreDistribution value="1" recordCount="7"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="13">
-						<SimplePredicate field="Income" operator="greaterThan" value="43691.51"/>
-						<ScoreDistribution value="0" recordCount="12"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-					<Node score="1" recordCount="7">
-						<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-						<ScoreDistribution value="0" recordCount="0"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-						<Node score="1" recordCount="9">
-							<SimplePredicate field="Income" operator="greaterThan" value="23248.62"/>
+						<Node id="280" score="0" recordCount="7">
+							<SimplePredicate field="Income" operator="greaterThan" value="87379.27"/>
 							<ScoreDistribution value="0" recordCount="4"/>
-							<ScoreDistribution value="1" recordCount="5"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="9">
-						<SimplePredicate field="Income" operator="greaterThan" value="24997.684"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-						<Node score="1" recordCount="10">
-							<SimplePredicate field="Age" operator="lessOrEqual" value="45.0"/>
-							<ScoreDistribution value="0" recordCount="2"/>
-							<ScoreDistribution value="1" recordCount="8"/>
-						</Node>
-						<Node score="1" recordCount="10">
-							<SimplePredicate field="Income" operator="greaterThan" value="34507.293"/>
-							<ScoreDistribution value="0" recordCount="4"/>
-							<ScoreDistribution value="1" recordCount="6"/>
-						</Node>
-						<Node score="0" recordCount="7">
-							<SimplePredicate field="Age" operator="greaterThan" value="53.5"/>
-							<ScoreDistribution value="0" recordCount="6"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="9">
-						<SimplePredicate field="Employment" operator="equal" value="SelfEmp"/>
-						<ScoreDistribution value="0" recordCount="3"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="0" recordCount="13">
-						<SimplePredicate field="Occupation" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="0" recordCount="12">
-						<SimplePredicate field="Age" operator="greaterThan" value="48.5"/>
-						<ScoreDistribution value="0" recordCount="12"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="9">
-						<SimplePredicate field="Age" operator="lessOrEqual" value="42.5"/>
-						<ScoreDistribution value="0" recordCount="9"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-				</Node>
-				<Node score="1" recordCount="9">
-					<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-					<ScoreDistribution value="0" recordCount="3"/>
-					<ScoreDistribution value="1" recordCount="6"/>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Income" operator="greaterThan" value="27417.266"/>
-						<ScoreDistribution value="0" recordCount="5"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-						<Node score="1" recordCount="7">
-							<SimplePredicate field="Age" operator="greaterThan" value="25.5"/>
-							<ScoreDistribution value="0" recordCount="3"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Hours" operator="greaterThan" value="49.0"/>
-						<ScoreDistribution value="0" recordCount="1"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-					<ScoreDistribution value="0" recordCount="7"/>
-					<ScoreDistribution value="1" recordCount="1"/>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Gender" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="1"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-						<Node score="0" recordCount="12">
-							<SimplePredicate field="Employment" operator="equal" value="Private"/>
-							<ScoreDistribution value="0" recordCount="11"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Age" operator="greaterThan" value="26.5"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-						<Node score="0" recordCount="15">
-							<SimplePredicate field="Income" operator="lessOrEqual" value="INF"/>
-							<ScoreDistribution value="0" recordCount="15"/>
-							<ScoreDistribution value="1" recordCount="0"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="26086.465"/>
-						<ScoreDistribution value="0" recordCount="5"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-					</Node>
-					<Node score="0" recordCount="10">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="63192.68"/>
-						<ScoreDistribution value="0" recordCount="10"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="9">
-						<SimplePredicate field="Employment" operator="equal" value="Private"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="10">
-					<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-					<ScoreDistribution value="0" recordCount="5"/>
-					<ScoreDistribution value="1" recordCount="5"/>
-					<Node score="1" recordCount="9">
-						<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="13">
-					<SimplePredicate field="Employment" operator="isMissing"/>
-					<ScoreDistribution value="0" recordCount="13"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Education" operator="isNotMissing"/>
-						<ScoreDistribution value="0" recordCount="5"/>
-						<ScoreDistribution value="1" recordCount="2"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="7">
-					<SimplePredicate field="Income" operator="greaterThan" value="16368.47"/>
-					<ScoreDistribution value="0" recordCount="4"/>
-					<ScoreDistribution value="1" recordCount="3"/>
-					<Node score="0" recordCount="12">
-						<SimplePredicate field="Income" operator="greaterThan" value="50321.39"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-					</Node>
-					<Node score="0" recordCount="10">
-						<SimplePredicate field="Occupation" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="9"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Age" operator="lessOrEqual" value="35.5"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="7">
-					<SimplePredicate field="Age" operator="greaterThan" value="31.5"/>
-					<ScoreDistribution value="0" recordCount="5"/>
-					<ScoreDistribution value="1" recordCount="2"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="24">
-				<SimplePredicate field="Marital" operator="isMissing"/>
-				<ScoreDistribution value="0" recordCount="24"/>
-				<ScoreDistribution value="1" recordCount="0"/>
-				<Node score="0" recordCount="9">
-					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
-					<ScoreDistribution value="0" recordCount="5"/>
-					<ScoreDistribution value="1" recordCount="4"/>
-					<Node score="1" recordCount="11">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="37954.52"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="9"/>
-					</Node>
-					<Node score="1" recordCount="7">
-						<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-						<ScoreDistribution value="0" recordCount="1"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Age" operator="lessOrEqual" value="40.5"/>
-							<ScoreDistribution value="0" recordCount="4"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="125202.984"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="15">
-					<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-					<ScoreDistribution value="0" recordCount="15"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="56">
-						<SimplePredicate field="Age" operator="lessOrEqual" value="24.5"/>
-						<ScoreDistribution value="0" recordCount="56"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="9">
-						<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="3"/>
-					</Node>
-					<Node score="0" recordCount="37">
-						<SimplePredicate field="Income" operator="greaterThan" value="46916.31"/>
-						<ScoreDistribution value="0" recordCount="37"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Employment" operator="isMissing"/>
-							<ScoreDistribution value="0" recordCount="8"/>
-							<ScoreDistribution value="1" recordCount="0"/>
-							<Node score="0" recordCount="7">
-								<SimplePredicate field="Age" operator="lessOrEqual" value="30.5"/>
-								<ScoreDistribution value="0" recordCount="5"/>
-								<ScoreDistribution value="1" recordCount="2"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="11">
-						<SimplePredicate field="Income" operator="greaterThan" value="30221.29"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="4"/>
-					</Node>
-					<Node score="0" recordCount="10">
-						<SimplePredicate field="Gender" operator="equal" value="Male"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="4"/>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Income" operator="greaterThan" value="12851.535"/>
-							<ScoreDistribution value="0" recordCount="8"/>
-							<ScoreDistribution value="1" recordCount="0"/>
-						</Node>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
-							<ScoreDistribution value="0" recordCount="7"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="10">
-					<SimplePredicate field="Income" operator="lessOrEqual" value="102630.48"/>
-					<ScoreDistribution value="0" recordCount="8"/>
-					<ScoreDistribution value="1" recordCount="2"/>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-						<ScoreDistribution value="0" recordCount="4"/>
-						<ScoreDistribution value="1" recordCount="4"/>
-						<Node score="1" recordCount="7">
-							<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
-							<ScoreDistribution value="0" recordCount="1"/>
-							<ScoreDistribution value="1" recordCount="6"/>
-						</Node>
-					</Node>
-					<Node score="1" recordCount="9">
-						<SimplePredicate field="Employment" operator="equal" value="Consultant"/>
-						<ScoreDistribution value="0" recordCount="3"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Hours" operator="lessOrEqual" value="39.0"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
-							<ScoreDistribution value="0" recordCount="8"/>
-							<ScoreDistribution value="1" recordCount="0"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="16193.25"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-					</Node>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Income" operator="greaterThan" value="49685.96"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-						<Node score="0" recordCount="10">
-							<SimplePredicate field="Gender" operator="equal" value="Male"/>
-							<ScoreDistribution value="0" recordCount="9"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Hours" operator="lessOrEqual" value="50.5"/>
-							<ScoreDistribution value="0" recordCount="5"/>
 							<ScoreDistribution value="1" recordCount="3"/>
 						</Node>
 					</Node>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Income" operator="greaterThan" value="43479.02"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-					</Node>
-					<Node score="1" recordCount="13">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="24156.379"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="7"/>
-					</Node>
-					<Node score="0" recordCount="11">
-						<SimplePredicate field="Income" operator="lessOrEqual" value="29305.475"/>
-						<ScoreDistribution value="0" recordCount="10"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-					<Node score="1" recordCount="7">
-						<SimplePredicate field="Hours" operator="lessOrEqual" value="59.0"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-						<Node score="0" recordCount="9">
-							<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
-							<ScoreDistribution value="0" recordCount="5"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-							<Node score="0" recordCount="7">
-								<SimplePredicate field="Age" operator="lessOrEqual" value="46.5"/>
-								<ScoreDistribution value="0" recordCount="6"/>
-								<ScoreDistribution value="1" recordCount="1"/>
-							</Node>
-						</Node>
-					</Node>
 				</Node>
-				<Node score="0" recordCount="10">
-					<SimplePredicate field="Age" operator="lessOrEqual" value="62.5"/>
-					<ScoreDistribution value="0" recordCount="10"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="10">
-						<SimplePredicate field="Employment" operator="isMissing"/>
-						<ScoreDistribution value="0" recordCount="5"/>
-						<ScoreDistribution value="1" recordCount="5"/>
-					</Node>
-					<Node score="0" recordCount="16">
-						<SimplePredicate field="Hours" operator="lessOrEqual" value="42.5"/>
-						<ScoreDistribution value="0" recordCount="12"/>
-						<ScoreDistribution value="1" recordCount="4"/>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Age" operator="greaterThan" value="44.0"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Income" operator="greaterThan" value="184059.27"/>
-					<ScoreDistribution value="0" recordCount="6"/>
-					<ScoreDistribution value="1" recordCount="2"/>
-				</Node>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Gender" operator="equal" value="Male"/>
-					<ScoreDistribution value="0" recordCount="8"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="8">
-						<SimplePredicate field="Employment" operator="equal" value="Private"/>
-						<ScoreDistribution value="0" recordCount="7"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-				</Node>
-			</Node>
-			<Node score="1" recordCount="7">
-				<SimplePredicate field="Education" operator="equal" value="Professional"/>
-				<ScoreDistribution value="0" recordCount="3"/>
-				<ScoreDistribution value="1" recordCount="4"/>
-			</Node>
-			<Node score="0" recordCount="11">
-				<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
-				<ScoreDistribution value="0" recordCount="9"/>
-				<ScoreDistribution value="1" recordCount="2"/>
-				<Node score="0" recordCount="9">
-					<SimplePredicate field="Income" operator="lessOrEqual" value="123316.16"/>
-					<ScoreDistribution value="0" recordCount="9"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="1" recordCount="8">
-						<SimplePredicate field="Age" operator="greaterThan" value="27.5"/>
-						<ScoreDistribution value="0" recordCount="2"/>
-						<ScoreDistribution value="1" recordCount="6"/>
-						<Node score="0" recordCount="10">
-							<SimplePredicate field="Hours" operator="greaterThan" value="58.0"/>
-							<ScoreDistribution value="0" recordCount="9"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-						<Node score="0" recordCount="9">
-							<SimplePredicate field="Gender" operator="equal" value="Male"/>
-							<ScoreDistribution value="0" recordCount="6"/>
-							<ScoreDistribution value="1" recordCount="3"/>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Income" operator="greaterThan" value="66929.68"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="20">
-					<SimplePredicate field="Age" operator="lessOrEqual" value="INF"/>
-					<ScoreDistribution value="0" recordCount="20"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="205">
-				<SimplePredicate field="Income" operator="greaterThan" value="67099.91"/>
-				<ScoreDistribution value="0" recordCount="205"/>
-				<ScoreDistribution value="1" recordCount="0"/>
-				<Node score="0" recordCount="93">
-					<SimplePredicate field="Income" operator="lessOrEqual" value="116069.71"/>
-					<ScoreDistribution value="0" recordCount="93"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="33">
-						<SimplePredicate field="Gender" operator="equal" value="Male"/>
-						<ScoreDistribution value="0" recordCount="33"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-						<Node score="0" recordCount="8">
-							<SimplePredicate field="Income" operator="greaterThan" value="111644.28"/>
-							<ScoreDistribution value="0" recordCount="6"/>
-							<ScoreDistribution value="1" recordCount="2"/>
-						</Node>
-						<Node score="0" recordCount="11">
-							<SimplePredicate field="Hours" operator="greaterThan" value="39.0"/>
-							<ScoreDistribution value="0" recordCount="7"/>
-							<ScoreDistribution value="1" recordCount="4"/>
-							<Node score="0" recordCount="15">
-								<SimplePredicate field="Income" operator="greaterThan" value="92123.68"/>
-								<ScoreDistribution value="0" recordCount="15"/>
-								<ScoreDistribution value="1" recordCount="0"/>
-							</Node>
-							<Node score="0" recordCount="7">
-								<SimplePredicate field="Income" operator="lessOrEqual" value="74100.16"/>
-								<ScoreDistribution value="0" recordCount="7"/>
-								<ScoreDistribution value="1" recordCount="0"/>
-							</Node>
-						</Node>
-					</Node>
-					<Node score="0" recordCount="14">
-						<SimplePredicate field="Income" operator="greaterThan" value="105121.91"/>
-						<ScoreDistribution value="0" recordCount="14"/>
-						<ScoreDistribution value="1" recordCount="0"/>
-						<Node score="0" recordCount="7">
-							<SimplePredicate field="Income" operator="lessOrEqual" value="109819.63"/>
-							<ScoreDistribution value="0" recordCount="6"/>
-							<ScoreDistribution value="1" recordCount="1"/>
-						</Node>
-					</Node>
-				</Node>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-					<ScoreDistribution value="0" recordCount="8"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-					<Node score="0" recordCount="7">
-						<SimplePredicate field="Hours" operator="greaterThan" value="37.5"/>
-						<ScoreDistribution value="0" recordCount="6"/>
-						<ScoreDistribution value="1" recordCount="1"/>
-					</Node>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="122">
-				<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-				<ScoreDistribution value="0" recordCount="122"/>
-				<ScoreDistribution value="1" recordCount="0"/>
-				<Node score="0" recordCount="11">
-					<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
-					<ScoreDistribution value="0" recordCount="10"/>
-					<ScoreDistribution value="1" recordCount="1"/>
-				</Node>
-			</Node>
-			<Node score="1" recordCount="9">
-				<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-				<ScoreDistribution value="0" recordCount="3"/>
-				<ScoreDistribution value="1" recordCount="6"/>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-					<ScoreDistribution value="0" recordCount="7"/>
-					<ScoreDistribution value="1" recordCount="1"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="8">
-				<SimplePredicate field="Age" operator="greaterThan" value="61.5"/>
-				<ScoreDistribution value="0" recordCount="4"/>
-				<ScoreDistribution value="1" recordCount="4"/>
-			</Node>
-			<Node score="0" recordCount="11">
-				<SimplePredicate field="Age" operator="greaterThan" value="39.5"/>
-				<ScoreDistribution value="0" recordCount="9"/>
-				<ScoreDistribution value="1" recordCount="2"/>
-				<Node score="0" recordCount="48">
-					<SimplePredicate field="Hours" operator="lessOrEqual" value="INF"/>
-					<ScoreDistribution value="0" recordCount="48"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-				</Node>
-				<Node score="0" recordCount="8">
-					<SimplePredicate field="Income" operator="greaterThan" value="19464.799"/>
-					<ScoreDistribution value="0" recordCount="8"/>
-					<ScoreDistribution value="1" recordCount="0"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="13">
-				<SimplePredicate field="Gender" operator="isMissing"/>
-				<ScoreDistribution value="0" recordCount="8"/>
-				<ScoreDistribution value="1" recordCount="5"/>
-				<Node score="0" recordCount="7">
-					<SimplePredicate field="Income" operator="lessOrEqual" value="61862.66"/>
-					<ScoreDistribution value="0" recordCount="6"/>
-					<ScoreDistribution value="1" recordCount="1"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="8">
-				<SimplePredicate field="Occupation" operator="isMissing"/>
-				<ScoreDistribution value="0" recordCount="7"/>
-				<ScoreDistribution value="1" recordCount="1"/>
-				<Node score="0" recordCount="7">
-					<SimplePredicate field="Employment" operator="equal" value="Private"/>
-					<ScoreDistribution value="0" recordCount="5"/>
-					<ScoreDistribution value="1" recordCount="2"/>
-				</Node>
-			</Node>
-			<Node score="0" recordCount="9">
-				<SimplePredicate field="Employment" operator="isMissing"/>
-				<ScoreDistribution value="0" recordCount="8"/>
-				<ScoreDistribution value="1" recordCount="1"/>
 			</Node>
 		</Node>
 		<ModelVerification recordCount="3">

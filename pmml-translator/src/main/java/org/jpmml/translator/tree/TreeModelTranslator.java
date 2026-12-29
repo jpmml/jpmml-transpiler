@@ -69,6 +69,7 @@ import org.dmg.pmml.tree.PMMLAttributes;
 import org.dmg.pmml.tree.TreeModel;
 import org.jpmml.codemodel.JIfStatement;
 import org.jpmml.evaluator.TokenizedString;
+import org.jpmml.model.InvalidAttributeException;
 import org.jpmml.model.InvalidElementException;
 import org.jpmml.model.MissingAttributeException;
 import org.jpmml.model.UnsupportedAttributeException;
@@ -107,6 +108,15 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		switch(missingValueStrategy){
 			case NONE:
 			case NULL_PREDICTION:
+				break;
+			case DEFAULT_CHILD:
+				{
+					Number missingValuePenalty = treeModel.getMissingValuePenalty();
+
+					if(missingValuePenalty.doubleValue() != 1d){
+						throw new UnsupportedAttributeException(treeModel, PMMLAttributes.TREEMODEL_MISSINGVALUEPENALTY, missingValuePenalty);
+					}
+				}
 				break;
 			default:
 				throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
@@ -367,7 +377,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				for(int i = 0; i < nodeGroups.size(); i++){
 					NodeGroup nodeGroup = nodeGroups.get(i);
 
-					translateNodeGroup(treeModel, nodeGroup, nodeGroups, score, declarableNames, scorer, fieldInfos, context);
+					translateNodeGroup(treeModel, node, nodeGroup, nodeGroups, score, declarableNames, scorer, fieldInfos, context);
 
 					JStatement statement = nodeScope.chainContent(offset);
 
@@ -429,7 +439,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private <S> void translateNodeGroup(TreeModel treeModel, NodeGroup nodeGroup, List<NodeGroup> nodeGroups, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+	private <S> void translateNodeGroup(TreeModel treeModel, Node parent, NodeGroup nodeGroup, List<NodeGroup> nodeGroups, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
 		List<Node> nodes = nodeGroup;
 
 		if(!declarableNames.isEmpty()){
@@ -448,22 +458,53 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			}
 		}
 
+		TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
+
 		int offset = 0;
 
 		if(nodeGroups.size() == 1){
-			offset = translateBinarySwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
 
-			if(offset == 0){
-				offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
-			} // End if
+			switch(missingValueStrategy){
+				case NONE:
+				case NULL_PREDICTION:
+					{
+						offset = translateBinarySwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
 
-			if(offset == 0){
-				offset = translateComplementaryPair(treeModel, nodes, noTrueChildScore, declarableNames, scorer, fieldInfos, context);
+						if(offset == 0){
+							offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+						} // End if
+
+						if(offset == 0){
+							offset = translateComplementaryPair(treeModel, parent, nodes, noTrueChildScore, declarableNames, scorer, fieldInfos, context);
+						}
+					}
+					break;
+				case DEFAULT_CHILD:
+					{
+						offset = translateComplementaryPair(treeModel, parent, nodes, noTrueChildScore, declarableNames, scorer, fieldInfos, context);
+					}
+					break;
+				default:
+					throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
 			}
 		}
 
 		for(int i = offset; i < nodes.size(); i++){
 			Node node = nodes.get(i);
+
+			switch(missingValueStrategy){
+				case DEFAULT_CHILD:
+					{
+						Predicate predicate = node.requirePredicate();
+
+						if(!isMissingInvariant(predicate)){
+							throw new UnsupportedElementException(parent);
+						}
+					}
+					break;
+				default:
+					break;
+			}
 
 			List<Node> dependentNodes = collectDependentNodes(node, nodes.subList(i + 1, nodes.size()));
 
@@ -588,7 +629,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 	}
 
 	static
-	private <S> int translateComplementaryPair(TreeModel treeModel, List<Node> nodes, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
+	private <S> int translateComplementaryPair(TreeModel treeModel, Node parent, List<Node> nodes, S noTrueChildScore, Set<String> declarableNames, Scorer<S> scorer, FieldInfoMap fieldInfos, TranslationContext context){
 
 		if(nodes.size() != 2){
 			return 0;
@@ -601,14 +642,31 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 			return 0;
 		}
 
-		List<Node> dependentNodes = collectDependentNodes(firstNode, nodes.subList(1, nodes.size()));
+		TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
+
+		switch(missingValueStrategy){
+			case DEFAULT_CHILD:
+				{
+					Node defaultChild = resolveDefaultChild(parent);
+
+					// The default child takes the else branch
+					if(defaultChild == firstNode){
+						firstNode = nodes.get(1);
+						secondNode = nodes.get(0);
+					}
+				}
+				break;
+			default:
+				break;
+		}
+
+		List<Node> dependentNodes = collectDependentNodes(firstNode, Collections.singletonList(secondNode));
 
 		SimplePredicate firstPredicate = firstNode.requirePredicate(SimplePredicate.class);
 
 		OperableRef operableRef = ensureOperable(treeModel, firstPredicate, dependentNodes, fieldInfos, context);
 
 		if(!context.isNonMissing(operableRef)){
-			TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
 
 			switch(missingValueStrategy){
 				case NONE:
@@ -618,12 +676,21 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				case NULL_PREDICTION:
 					scorer.yieldIf(operableRef.isMissing(), null, context);
 					break;
+				case DEFAULT_CHILD:
+					break;
 				default:
 					throw new UnsupportedAttributeException(treeModel, missingValueStrategy);
 			}
 
-			// The mark applies to (subsequent-) siblings and children alike
-			context.markNonMissing(operableRef);
+			switch(missingValueStrategy){
+				case NONE:
+				case NULL_PREDICTION:
+					// The mark applies to (subsequent-) siblings and children alike
+					context.markNonMissing(operableRef);
+					break;
+				default:
+					break;
+			}
 		}
 
 		translateNode(treeModel, firstNode, dependentNodes, declarableNames, scorer, fieldInfos, context);
@@ -858,6 +925,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
 		switch(missingValueStrategy){
 			case NONE:
+			case DEFAULT_CHILD:
 				{
 					if(!isNonMissing){
 
@@ -1030,6 +1098,7 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				TreeModel.MissingValueStrategy missingValueStrategy = treeModel.getMissingValueStrategy();
 				switch(missingValueStrategy){
 					case NONE:
+					case DEFAULT_CHILD:
 						break;
 					case NULL_PREDICTION:
 						{
@@ -1065,6 +1134,51 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 		block.add(ifStatement);
 
 		return new NodeScope(ifStatement);
+	}
+
+	static
+	private Node resolveDefaultChild(Node node){
+		Object defaultChild = node.requireDefaultChild();
+
+		if(defaultChild instanceof Node){
+			return (Node)defaultChild;
+		}
+
+		List<Node> children = node.getNodes();
+		for(Node child : children){
+			Object id = child.getId();
+
+			if(id != null && Objects.equals(id, defaultChild)){
+				return child;
+			}
+		}
+
+		throw new InvalidAttributeException(node, PMMLAttributes.COMPLEXNODE_DEFAULTCHILD, defaultChild);
+	}
+
+	static
+	private boolean isMissingInvariant(Predicate predicate){
+
+		if(predicate instanceof SimplePredicate){
+			SimplePredicate simplePredicate = (SimplePredicate)predicate;
+
+			SimplePredicate.Operator operator = simplePredicate.requireOperator();
+			switch(operator){
+				case IS_MISSING:
+				case IS_NOT_MISSING:
+					return true;
+				default:
+					return false;
+			}
+		} else
+
+		if((predicate instanceof True) || (predicate instanceof False)){
+			return true;
+		} else
+
+		{
+			return false;
+		}
 	}
 
 	static
