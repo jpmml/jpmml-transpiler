@@ -138,7 +138,7 @@ def build_audit(classifier, name, **pmml_options):
 	store_csv(pandas.concat((adjusted, adjusted_proba), axis = 1), name)
 
 if "Audit" in datasets:
-	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit")
+	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit", **pmml_native_tree_options)
 	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", **pmml_native_tree_options)
 	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit")
 	build_audit(HistGradientBoostingClassifier(max_iter = 71, categorical_features = [True, True, True, True, True, False, False, False], random_state = 13), "HistGradientBoostingAudit")
@@ -423,7 +423,7 @@ def build_auto(regressor, name, **pmml_options):
 		store_csv(mpg, name)
 
 if "Auto" in datasets:
-	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto")
+	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto", **pmml_compact_tree_options)
 	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", **pmml_native_na_tree_options)
 	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto")
 	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")

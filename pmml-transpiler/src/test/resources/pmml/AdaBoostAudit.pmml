@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.135.0"/>
-		<Timestamp>2026-12-28T07:47:46Z</Timestamp>
+		<Timestamp>2026-12-29T09:31:42Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Adjusted" optype="categorical" dataType="integer">
@@ -124,12 +124,15 @@
 					<Segmentation multipleModelMethod="weightedAverage" missingPredictionTreatment="returnMissing">
 						<Segment id="1" weight="1.1781386007711727">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Marital"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Marital" operator="notEqual" value="Married"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
 									</Node>
@@ -138,12 +141,15 @@
 						</Segment>
 						<Segment id="2" weight="1.1736756891087983">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Marital"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Marital" operator="notEqual" value="Married"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
 									</Node>
@@ -152,40 +158,49 @@
 						</Segment>
 						<Segment id="3" weight="0.3004438787804005">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="27.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="4" weight="0.35050025474740554">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="27.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="5" weight="0.5430928747399048">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Bachelor"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
 									</Node>
@@ -194,12 +209,15 @@
 						</Segment>
 						<Segment id="6" weight="0.18737209982448316">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Master"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Master"/>
 									</Node>
@@ -208,12 +226,15 @@
 						</Segment>
 						<Segment id="7" weight="0.372134608970241">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Service"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 									</Node>
@@ -222,40 +243,49 @@
 						</Segment>
 						<Segment id="8" weight="0.3484418484249366">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="36.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="9" weight="0.43434195553770627">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="10" weight="0.36249911836376575">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
@@ -264,12 +294,15 @@
 						</Segment>
 						<Segment id="11" weight="0.21036608597647208">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Executive"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 									</Node>
@@ -278,26 +311,32 @@
 						</Segment>
 						<Segment id="12" weight="0.36078531493608107">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Hours" operator="greaterThan" value="37.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="13" weight="0.1594161714970722">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Associate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
@@ -306,12 +345,15 @@
 						</Segment>
 						<Segment id="14" weight="0.09850583350796502">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -320,12 +362,15 @@
 						</Segment>
 						<Segment id="15" weight="0.08093126724162131">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -334,12 +379,15 @@
 						</Segment>
 						<Segment id="16" weight="0.07703557948650738">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Master"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Master"/>
 									</Node>
@@ -348,12 +396,15 @@
 						</Segment>
 						<Segment id="17" weight="0.12792796325220124">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Master"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Master"/>
 									</Node>
@@ -362,12 +413,15 @@
 						</Segment>
 						<Segment id="18" weight="0.10946583406496951">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -376,12 +430,15 @@
 						</Segment>
 						<Segment id="19" weight="0.0745665765485813">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -390,12 +447,15 @@
 						</Segment>
 						<Segment id="20" weight="0.0711442587628916">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -404,12 +464,15 @@
 						</Segment>
 						<Segment id="21" weight="0.06796526020229408">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -418,12 +481,15 @@
 						</Segment>
 						<Segment id="22" weight="0.06500358285134593">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Doctorate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 									</Node>
@@ -432,12 +498,15 @@
 						</Segment>
 						<Segment id="23" weight="0.07184351715575317">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Doctorate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 									</Node>
@@ -446,12 +515,15 @@
 						</Segment>
 						<Segment id="24" weight="0.1106646158762421">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -460,12 +532,15 @@
 						</Segment>
 						<Segment id="25" weight="0.10115030268953656">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -474,12 +549,15 @@
 						</Segment>
 						<Segment id="26" weight="0.1474396118752314">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Transport"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
 									</Node>
@@ -488,12 +566,15 @@
 						</Segment>
 						<Segment id="27" weight="0.15858649477764233">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Associate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
@@ -502,12 +583,15 @@
 						</Segment>
 						<Segment id="28" weight="0.10482282176195616">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -516,12 +600,15 @@
 						</Segment>
 						<Segment id="29" weight="0.09934526212913604">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Doctorate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 									</Node>
@@ -530,26 +617,32 @@
 						</Segment>
 						<Segment id="30" weight="0.12590298909285705">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="23.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="23.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="31" weight="0.11212511157252854">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -558,12 +651,15 @@
 						</Segment>
 						<Segment id="32" weight="0.08286560076971974">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -572,12 +668,15 @@
 						</Segment>
 						<Segment id="33" weight="0.12633366693747827">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Master"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Master"/>
 									</Node>
@@ -586,12 +685,15 @@
 						</Segment>
 						<Segment id="34" weight="0.14424668606968416">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Service"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 									</Node>
@@ -600,12 +702,15 @@
 						</Segment>
 						<Segment id="35" weight="0.057211489230854944">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -614,12 +719,15 @@
 						</Segment>
 						<Segment id="36" weight="0.03268753637776147">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -628,12 +736,15 @@
 						</Segment>
 						<Segment id="37" weight="0.08629427545983442">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Doctorate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 									</Node>
@@ -642,12 +753,15 @@
 						</Segment>
 						<Segment id="38" weight="0.08072009672692308">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -656,12 +770,15 @@
 						</Segment>
 						<Segment id="39" weight="0.07572510294060528">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -670,12 +787,15 @@
 						</Segment>
 						<Segment id="40" weight="0.0718728663423136">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -684,40 +804,49 @@
 						</Segment>
 						<Segment id="41" weight="0.027565327629577897">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="42" weight="0.027369612918524924">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="43" weight="0.02700009903434951">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -726,12 +855,15 @@
 						</Segment>
 						<Segment id="44" weight="0.027196677617751196">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -740,40 +872,49 @@
 						</Segment>
 						<Segment id="45" weight="0.026831787689286513">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="46" weight="0.026646363482078543">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="47" weight="0.026295996681655498">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -782,12 +923,15 @@
 						</Segment>
 						<Segment id="48" weight="0.02648222264305987">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -796,40 +940,49 @@
 						</Segment>
 						<Segment id="49" weight="0.026136131258190216">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="50" weight="0.025960208662571652">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="51" weight="0.025627542050130323">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -838,12 +991,15 @@
 						</Segment>
 						<Segment id="52" weight="0.025804210056533376">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -852,40 +1008,49 @@
 						</Segment>
 						<Segment id="53" weight="0.02547550441658117">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="54" weight="0.02530837303283602">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="55" weight="0.02499210164729447">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -894,12 +1059,15 @@
 						</Segment>
 						<Segment id="56" weight="0.025159927222130285">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -908,12 +1076,15 @@
 						</Segment>
 						<Segment id="57" weight="0.06564065505986255">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Professional"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
@@ -922,26 +1093,32 @@
 						</Segment>
 						<Segment id="58" weight="0.06267924527260202">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="59" weight="0.023465767092951274">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -950,12 +1127,15 @@
 						</Segment>
 						<Segment id="60" weight="0.024540919367339566">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -964,12 +1144,15 @@
 						</Segment>
 						<Segment id="61" weight="0.07068908665973672">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Education" operator="notEqual" value="Doctorate"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 									</Node>
@@ -978,12 +1161,15 @@
 						</Segment>
 						<Segment id="62" weight="0.06648816258541466">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
@@ -992,40 +1178,49 @@
 						</Segment>
 						<Segment id="63" weight="0.022662865013878205">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="-2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="64" weight="0.023187580852705444">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="65" weight="0.027732357033936613">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Farming"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Occupation" operator="equal" value="Farming"/>
 									</Node>
@@ -1034,40 +1229,49 @@
 						</Segment>
 						<Segment id="66" weight="0.15900555107699837">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Income"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Income" operator="lessOrEqual" value="59732.773"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Income" operator="greaterThan" value="59732.773"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="67" weight="0.05527227540492436">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="23.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="23.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="68" weight="0.15484005619050076">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Executive"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 									</Node>
@@ -1076,26 +1280,32 @@
 						</Segment>
 						<Segment id="69" weight="0.06316445981802114">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Age"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
 									<Node score="-2">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="20.5"/>
+									</Node>
+									<Node score="2">
+										<SimplePredicate field="Age" operator="greaterThan" value="20.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="70" weight="0.06955538587925722">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 								</MiningSchema>
-								<Node score="-2">
+								<Node>
 									<True/>
+									<Node score="-2">
+										<SimplePredicate field="Occupation" operator="notEqual" value="Protective"/>
+									</Node>
 									<Node score="2">
 										<SimplePredicate field="Occupation" operator="equal" value="Protective"/>
 									</Node>
@@ -1104,12 +1314,15 @@
 						</Segment>
 						<Segment id="71" weight="0.06570139164501418">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" splitCharacteristic="binarySplit">
 								<MiningSchema>
 									<MiningField name="Education"/>
 								</MiningSchema>
-								<Node score="2">
+								<Node>
 									<True/>
+									<Node score="2">
+										<SimplePredicate field="Education" operator="notEqual" value="Yr7t8"/>
+									</Node>
 									<Node score="-2">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>

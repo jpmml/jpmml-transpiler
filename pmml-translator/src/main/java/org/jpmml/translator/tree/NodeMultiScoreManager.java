@@ -44,7 +44,11 @@ public class NodeMultiScoreManager extends ListArraySetManager {
 	public List<Number> prepare(Node node){
 		List<String> targetFieldNames = getTargetFieldNames();
 
-		List<Score> scores = node.requireScores();
+		if(!node.hasScores()){
+			return null;
+		}
+
+		List<Score> scores = node.getScores();
 
 		if(scores.size() != targetFieldNames.size()){
 			throw new InvalidElementListException(scores);

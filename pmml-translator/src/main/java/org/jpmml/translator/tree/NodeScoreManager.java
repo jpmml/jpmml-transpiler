@@ -32,7 +32,7 @@ public class NodeScoreManager extends ScalarArraySetManager<Number> {
 
 	@Override
 	public Number prepare(Node node){
-		Object score = node.requireScore();
+		Object score = node.getScore();
 
 		return (Number)score;
 	}
