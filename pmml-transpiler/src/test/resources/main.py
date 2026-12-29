@@ -140,7 +140,7 @@ def build_audit(classifier, name, **pmml_options):
 if "Audit" in datasets:
 	build_audit(AdaBoostClassifier(n_estimators = 71, random_state = 13), "AdaBoostAudit", **pmml_native_tree_options)
 	build_audit(DecisionTreeClassifier(min_samples_leaf = 7, random_state = 13), "DecisionTreeAudit", **pmml_native_tree_options)
-	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit")
+	build_audit(GradientBoostingClassifier(n_estimators = 71, random_state = 13), "GradientBoostingAudit", **pmml_compact_na_tree_options)
 	build_audit(HistGradientBoostingClassifier(max_iter = 71, categorical_features = [True, True, True, True, True, False, False, False], random_state = 13), "HistGradientBoostingAudit")
 	# XXX
 	audit_X = audit_X.astype({"Age" : float})
@@ -317,7 +317,7 @@ def build_iris(classifier, name, **pmml_options):
 
 if "Iris" in datasets:
 	build_iris(DecisionTreeClassifier(min_samples_leaf = 5, random_state = 13), "DecisionTreeIris", **pmml_native_tree_options)
-	build_iris(GradientBoostingClassifier(n_estimators = 11, random_state = 13), "GradientBoostingIris")
+	build_iris(GradientBoostingClassifier(n_estimators = 11, random_state = 13), "GradientBoostingIris", **pmml_compact_tree_options)
 	build_iris(HistGradientBoostingClassifier(max_iter = 11, random_state = 13), "HistGradientBoostingIris")
 	build_iris(LGBMClassifier(objective = "multiclass", n_estimators = 11, random_state = 13), "LightGBMIris")
 	build_iris(LogisticRegression(solver = "lbfgs", random_state = 13), "LogisticRegressionIris")
@@ -425,7 +425,7 @@ def build_auto(regressor, name, **pmml_options):
 if "Auto" in datasets:
 	build_auto(AdaBoostRegressor(n_estimators = 31, random_state = 13), "AdaBoostAuto", **pmml_compact_tree_options)
 	build_auto(DecisionTreeRegressor(random_state = 13), "DecisionTreeAuto", **pmml_native_na_tree_options)
-	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto")
+	build_auto(GradientBoostingRegressor(n_estimators = 31, random_state = 13), "GradientBoostingAuto", **pmml_compact_na_tree_options)
 	build_auto(HistGradientBoostingRegressor(max_iter = 31, categorical_features = [True, True, True, False, False, False, False], random_state = 13), "HistGradientBoostingAuto")
 	build_auto(IsolationForest(n_estimators = 31, random_state = 13), "IsolationForestAuto")
 	build_auto(LGBMRegressor(objective = "regression", n_estimators = 31, random_state = 13), "LightGBMAuto")

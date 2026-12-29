@@ -29,4 +29,9 @@ public interface Scorer<S> {
 	void yield(S score, TranslationContext context);
 
 	void yieldIf(JExpression expression, S score, TranslationContext context);
+
+	default
+	boolean isTerminal(){
+		return true;
+	}
 }

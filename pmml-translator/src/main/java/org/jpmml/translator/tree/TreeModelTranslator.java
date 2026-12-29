@@ -468,10 +468,13 @@ public class TreeModelTranslator extends ModelTranslator<TreeModel> {
 				case NONE:
 				case NULL_PREDICTION:
 					{
-						offset = translateBinarySwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
 
-						if(offset == 0){
-							offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+						if(scorer.isTerminal()){
+							offset = translateBinarySwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+
+							if(offset == 0){
+								offset = translateSwitch(treeModel, nodes, declarableNames, scorer, fieldInfos, context);
+							}
 						} // End if
 
 						if(offset == 0){

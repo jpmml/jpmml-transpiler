@@ -218,6 +218,11 @@ public class TreeModelBoosterTranslator extends MiningModelTranslator {
 					}
 				}
 
+				@Override
+				public boolean isTerminal(){
+					return false;
+				}
+
 				private JStatement createCompoundAssignment(JVar resultVar, Number value){
 
 					switch(mathContext){

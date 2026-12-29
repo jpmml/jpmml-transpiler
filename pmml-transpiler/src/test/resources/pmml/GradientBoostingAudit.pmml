@@ -2,7 +2,7 @@
 <PMML xmlns="http://www.dmg.org/PMML-4_4" xmlns:data="http://jpmml.org/jpmml-model/InlineTable" version="4.4">
 	<Header>
 		<Application name="SkLearn2PMML package" version="0.135.0"/>
-		<Timestamp>2026-12-28T07:47:47Z</Timestamp>
+		<Timestamp>2026-12-29T09:55:52Z</Timestamp>
 	</Header>
 	<DataDictionary>
 		<DataField name="Adjusted" optype="categorical" dataType="integer">
@@ -158,7 +158,7 @@
 					<Segmentation multipleModelMethod="sum" missingPredictionTreatment="returnMissing">
 						<Segment id="1">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -194,7 +194,7 @@
 						</Segment>
 						<Segment id="2">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Marital"/>
@@ -202,7 +202,7 @@
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.4425953082227804">
+								<Node score="-1.1327978651648791">
 									<True/>
 									<Node score="0.42141315036224186">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -216,21 +216,21 @@
 											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="0.6998706439689213">
+									<Node score="-0.5353164701149339">
 										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
-										<Node score="-0.5353164701149339">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="47.5"/>
+										<Node score="0.6998706439689213">
+											<SimplePredicate field="Age" operator="greaterThan" value="47.5"/>
 										</Node>
 									</Node>
-									<Node score="-1.1327978651648791">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
+									<Node score="-0.4425953082227804">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="3">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -265,7 +265,7 @@
 						</Segment>
 						<Segment id="4">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -273,7 +273,7 @@
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.548761393821352">
+								<Node score="-1.1250646061386758">
 									<True/>
 									<Node score="0.3021154579800562">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -287,21 +287,21 @@
 											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="-0.566641555934143">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-										<Node score="-1.1250646061386758">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="49.0"/>
+									<Node score="-0.548761393821352">
+										<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+										<Node score="2.3381616415203834">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="2.3381616415203834">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="-0.566641555934143">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.0"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="5">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -323,10 +323,10 @@
 											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="4.450929598044414">
+									<Node score="0.8537651675763912">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
-										<Node score="0.8537651675763912">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
+										<Node score="4.450929598044414">
+											<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
 										</Node>
 									</Node>
 									<Node score="1.1287945020303478">
@@ -337,7 +337,7 @@
 						</Segment>
 						<Segment id="6">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -345,7 +345,7 @@
 									<MiningField name="Occupation"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.1422144949387615">
+								<Node score="-1.0032256191221802">
 									<True/>
 									<Node score="0.23835544054129298">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -359,30 +359,30 @@
 											<SimplePredicate field="Education" operator="equal" value="Master"/>
 										</Node>
 									</Node>
-									<Node score="-1.0032256191221802">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-										<Node score="-0.2299469218613267">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="-0.1422144949387615">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+										<Node score="3.2112456263949913">
+											<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 										</Node>
 									</Node>
-									<Node score="3.2112456263949913">
-										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
+									<Node score="-0.2299469218613267">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="7">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.4061883220155648">
+								<Node score="-0.9951249214153632">
 									<True/>
-									<Node score="1.135584079261869">
+									<Node score="0.41504346371287426">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
 										<Node score="0.3792699149621648">
 											<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
@@ -390,25 +390,25 @@
 												<SimplePredicate field="Age" operator="lessOrEqual" value="37.5"/>
 											</Node>
 										</Node>
-										<Node score="0.41504346371287426">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+										<Node score="1.135584079261869">
+											<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.9951249214153632">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-										<Node score="-0.1253315948392459">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+									<Node score="-0.4061883220155648">
+										<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+										<Node score="1.8351792838564405">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.8351792838564405">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="-0.1253315948392459">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="8">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -419,20 +419,20 @@
 									<True/>
 									<Node score="0.8022945986484552">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.5389820949798089">
+										<Node score="-0.44684063857047873">
 											<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-											<Node score="-0.44684063857047873">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+											<Node score="0.5389820949798089">
+												<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 											</Node>
 										</Node>
 										<Node score="-0.23853838030308985">
 											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
 										</Node>
 									</Node>
-									<Node score="0.8234776039405998">
+									<Node score="-0.5373097380265158">
 										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="-0.5373097380265158">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="40.5"/>
+										<Node score="0.8234776039405998">
+											<SimplePredicate field="Age" operator="greaterThan" value="40.5"/>
 										</Node>
 									</Node>
 									<Node score="1.3217204311562576">
@@ -443,7 +443,7 @@
 						</Segment>
 						<Segment id="9">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -451,7 +451,7 @@
 									<MiningField name="Occupation"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.054004949665116465">
+								<Node score="-0.9239622166773062">
 									<True/>
 									<Node score="0.1285528835593542">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -465,21 +465,21 @@
 											<SimplePredicate field="Education" operator="equal" value="Master"/>
 										</Node>
 									</Node>
-									<Node score="-0.9239622166773062">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-										<Node score="-0.1272629359071327">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="-0.054004949665116465">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+										<Node score="1.6702007407104746">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.6702007407104746">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="-0.1272629359071327">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="10">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -488,9 +488,9 @@
 									<MiningField name="Age"/>
 									<MiningField name="Income"/>
 								</MiningSchema>
-								<Node score="-0.2904737081058105">
+								<Node score="-0.9211486322595944">
 									<True/>
-									<Node score="0.9316945532090091">
+									<Node score="0.09113229455940251">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
 										<Node score="0.9464988034418425">
 											<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
@@ -498,25 +498,25 @@
 												<SimplePredicate field="Employment" operator="equal" value="Consultant"/>
 											</Node>
 										</Node>
-										<Node score="0.09113229455940251">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="60801.25"/>
+										<Node score="0.9316945532090091">
+											<SimplePredicate field="Income" operator="greaterThan" value="60801.25"/>
 										</Node>
 									</Node>
-									<Node score="-0.9211486322595944">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-										<Node score="0.044566409056799566">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+									<Node score="-0.2904737081058105">
+										<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+										<Node score="1.6278021804906315">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.6278021804906315">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="0.044566409056799566">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="11">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -527,10 +527,10 @@
 									<True/>
 									<Node score="0.6247087071453036">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.3988846863449126">
+										<Node score="-0.4684888847351807">
 											<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-											<Node score="-0.4684888847351807">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
+											<Node score="0.3988846863449126">
+												<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 											</Node>
 										</Node>
 										<Node score="-0.27622799094648">
@@ -551,7 +551,7 @@
 						</Segment>
 						<Segment id="12">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -559,42 +559,42 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-1.1856646612586497">
+								<Node score="-0.851937835104964">
 									<True/>
 									<Node score="0.5181504791453315">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="2.202511871861658">
+										<Node score="-0.1451167353678529">
 											<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
-											<Node score="-0.1451167353678529">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="64.5"/>
+											<Node score="2.202511871861658">
+												<SimplePredicate field="Hours" operator="greaterThan" value="64.5"/>
 											</Node>
 										</Node>
 										<Node score="-0.8205812119638562">
 											<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 										</Node>
 									</Node>
-									<Node score="-0.851937835104964">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-										<Node score="-0.04340220700336174">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="0.40017151789717503">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+										<Node score="-1.1856646612586497">
+											<SimplePredicate field="Income" operator="greaterThan" value="128252.984"/>
 										</Node>
 									</Node>
-									<Node score="0.40017151789717503">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="128252.984"/>
+									<Node score="-0.04340220700336174">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="13">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
 									<MiningField name="Age"/>
 									<MiningField name="Income"/>
 								</MiningSchema>
-								<Node score="-0.317165514541626">
+								<Node score="-0.8550106431711294">
 									<True/>
 									<Node score="0.033977464777535805">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -608,21 +608,21 @@
 											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
 										</Node>
 									</Node>
-									<Node score="-0.8550106431711294">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="38.5"/>
-										<Node score="0.2042973850567463">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+									<Node score="-0.317165514541626">
+										<SimplePredicate field="Age" operator="greaterThan" value="38.5"/>
+										<Node score="0.9216770362062883">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="47019.25"/>
 										</Node>
 									</Node>
-									<Node score="0.9216770362062883">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="47019.25"/>
+									<Node score="0.2042973850567463">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="14">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -632,16 +632,16 @@
 								</MiningSchema>
 								<Node score="-0.20765901075428575">
 									<True/>
-									<Node score="0.0950442435972439">
+									<Node score="-0.6421424831707463">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-										<Node score="2.2805444522886478">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-											<Node score="-0.6421424831707463">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
+										<Node score="0.0950442435972439">
+											<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+											<Node score="1.8464538794576122">
+												<SimplePredicate field="Education" operator="equal" value="Professional"/>
 											</Node>
 										</Node>
-										<Node score="1.8464538794576122">
-											<SimplePredicate field="Education" operator="equal" value="Professional"/>
+										<Node score="2.2805444522886478">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
 										</Node>
 									</Node>
 									<Node score="0.4972123685210993">
@@ -658,7 +658,7 @@
 						</Segment>
 						<Segment id="15">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -669,22 +669,22 @@
 								</MiningSchema>
 								<Node score="-0.6902804672330757">
 									<True/>
-									<Node score="0.9529406574068853">
+									<Node score="0.19508261983477548">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.19508261983477548">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="59640.004"/>
-											<Node score="-0.71312859669279">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+										<Node score="0.9529406574068853">
+											<SimplePredicate field="Income" operator="greaterThan" value="59640.004"/>
+											<Node score="-1.0403749512433411">
+												<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 											</Node>
 										</Node>
-										<Node score="-1.0403749512433411">
-											<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+										<Node score="-0.71312859669279">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
 										</Node>
 									</Node>
-									<Node score="0.949565381830456">
+									<Node score="-0.2191854431459905">
 										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="-0.2191854431459905">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="41.5"/>
+										<Node score="0.949565381830456">
+											<SimplePredicate field="Age" operator="greaterThan" value="41.5"/>
 										</Node>
 									</Node>
 									<Node score="1.1068605926559922">
@@ -695,7 +695,7 @@
 						</Segment>
 						<Segment id="16">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -707,10 +707,10 @@
 									<True/>
 									<Node score="-0.5967559899197133">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-										<Node score="0.6611368624012358">
+										<Node score="-0.39934222606247555">
 											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-											<Node score="-0.39934222606247555">
-												<SimplePredicate field="Age" operator="lessOrEqual" value="29.5"/>
+											<Node score="0.6611368624012358">
+												<SimplePredicate field="Age" operator="greaterThan" value="29.5"/>
 											</Node>
 										</Node>
 										<Node score="1.226007243215694">
@@ -731,42 +731,42 @@
 						</Segment>
 						<Segment id="17">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.08383983331126087">
+								<Node score="-0.2879416172539664">
 									<True/>
-									<Node score="2.6286846935590207">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="1.5235587937446042">
-											<SimplePredicate field="Education" operator="equal" value="Master"/>
-											<Node score="0.24881745421425783">
-												<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="0.08383983331126087">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="0.6813519934053407">
+											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+											<Node score="1.428361546885831">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="28351.03"/>
 											</Node>
 										</Node>
-										<Node score="-0.2879416172539664">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="398425.38"/>
+										<Node score="1.5533592224583577">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="0.6813519934053407">
-										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="1.428361546885831">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="28351.03"/>
+									<Node score="1.5235587937446042">
+										<SimplePredicate field="Education" operator="equal" value="Master"/>
+										<Node score="0.24881745421425783">
+											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.5533592224583577">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="2.6286846935590207">
+										<SimplePredicate field="Income" operator="greaterThan" value="398425.38"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="18">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
@@ -776,16 +776,16 @@
 								</MiningSchema>
 								<Node score="0.3037144697276873">
 									<True/>
-									<Node score="0.3479286723033608">
+									<Node score="-0.5629300200925793">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-										<Node score="1.8884401101571076">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-											<Node score="-0.5629300200925793">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
+										<Node score="0.3479286723033608">
+											<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+											<Node score="-0.9992678700281998">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="25.5"/>
 											</Node>
 										</Node>
-										<Node score="-0.9992678700281998">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="25.5"/>
+										<Node score="1.8884401101571076">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
 										</Node>
 									</Node>
 									<Node score="-0.5230823972701089">
@@ -802,7 +802,7 @@
 						</Segment>
 						<Segment id="19">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -810,35 +810,35 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.14173106800999472">
+								<Node score="-0.7409879378677682">
 									<True/>
-									<Node score="0.8544319754157567">
+									<Node score="0.1509394926568379">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.1509394926568379">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="59640.004"/>
-											<Node score="-0.6578611066178388">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+										<Node score="0.8544319754157567">
+											<SimplePredicate field="Income" operator="greaterThan" value="59640.004"/>
+											<Node score="-0.8110361866048372">
+												<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
 											</Node>
 										</Node>
-										<Node score="-0.8110361866048372">
-											<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
+										<Node score="-0.6578611066178388">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.7409879378677682">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="49.5"/>
-										<Node score="0.07145967814113047">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="0.14173106800999472">
+										<SimplePredicate field="Hours" operator="greaterThan" value="49.5"/>
+										<Node score="2.2975366409119493">
+											<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 										</Node>
 									</Node>
-									<Node score="2.2975366409119493">
-										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
+									<Node score="0.07145967814113047">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="20">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
@@ -847,7 +847,7 @@
 								</MiningSchema>
 								<Node score="0.04367835842597829">
 									<True/>
-									<Node score="0.37656321293308787">
+									<Node score="-0.5822114015176059">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
 										<Node score="-0.1191239020595105">
 											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
@@ -855,14 +855,14 @@
 												<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 											</Node>
 										</Node>
-										<Node score="-0.5822114015176059">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="55.5"/>
+										<Node score="0.37656321293308787">
+											<SimplePredicate field="Hours" operator="greaterThan" value="55.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.4561693011663795">
+									<Node score="2.4732731854551835">
 										<SimplePredicate field="Occupation" operator="equal" value="Protective"/>
-										<Node score="2.4732731854551835">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="58.0"/>
+										<Node score="-0.4561693011663795">
+											<SimplePredicate field="Age" operator="greaterThan" value="58.0"/>
 										</Node>
 									</Node>
 									<Node score="0.5284888642312444">
@@ -873,41 +873,41 @@
 						</Segment>
 						<Segment id="21">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.050962177575390094">
+								<Node score="-0.3218615621295795">
 									<True/>
-									<Node score="-0.3218615621295795">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="0.633862709226302">
-											<SimplePredicate field="Education" operator="equal" value="Master"/>
-											<Node score="3.225652389515069">
-												<SimplePredicate field="Occupation" operator="equal" value="Sales"/>
+									<Node score="0.050962177575390094">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="0.7983897005557078">
+											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+											<Node score="-1.0328198216885798">
+												<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
 											</Node>
 										</Node>
-										<Node score="0.32761163323858783">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+										<Node score="1.3664058848341316">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="0.7983897005557078">
-										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="-1.0328198216885798">
-											<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+									<Node score="0.633862709226302">
+										<SimplePredicate field="Education" operator="equal" value="Master"/>
+										<Node score="3.225652389515069">
+											<SimplePredicate field="Occupation" operator="equal" value="Sales"/>
 										</Node>
 									</Node>
-									<Node score="1.3664058848341316">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="0.32761163323858783">
+										<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="22">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -915,35 +915,35 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.8314833736426496">
+								<Node score="-0.18374082116057483">
 									<True/>
-									<Node score="0.7694593860808777">
+									<Node score="0.12237841446653488">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.12237841446653488">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="59640.004"/>
-											<Node score="-0.7012364122801813">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="33.5"/>
+										<Node score="0.7694593860808777">
+											<SimplePredicate field="Income" operator="greaterThan" value="59640.004"/>
+											<Node score="-0.9329558969318232">
+												<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 											</Node>
 										</Node>
-										<Node score="-0.9329558969318232">
-											<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+										<Node score="-0.7012364122801813">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="33.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.18374082116057483">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="105708.875"/>
-										<Node score="1.6643216899606745">
-											<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="-0.8314833736426496">
+										<SimplePredicate field="Income" operator="greaterThan" value="105708.875"/>
+										<Node score="7.2765375460381225">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
 										</Node>
 									</Node>
-									<Node score="7.2765375460381225">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
+									<Node score="1.6643216899606745">
+										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="23">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
@@ -951,22 +951,22 @@
 								</MiningSchema>
 								<Node score="0.03971615268072125">
 									<True/>
-									<Node score="1.082002205867012">
+									<Node score="-0.28501944698963344">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-										<Node score="-0.28501944698963344">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="73.5"/>
-											<Node score="-1.0160860586653013">
-												<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
+										<Node score="1.082002205867012">
+											<SimplePredicate field="Hours" operator="greaterThan" value="73.5"/>
+											<Node score="8.62917510022079">
+												<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
 											</Node>
 										</Node>
-										<Node score="8.62917510022079">
-											<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+										<Node score="-1.0160860586653013">
+											<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
 										</Node>
 									</Node>
-									<Node score="-0.3861009364411971">
+									<Node score="2.1254007239847277">
 										<SimplePredicate field="Occupation" operator="equal" value="Protective"/>
-										<Node score="2.1254007239847277">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="58.0"/>
+										<Node score="-0.3861009364411971">
+											<SimplePredicate field="Age" operator="greaterThan" value="58.0"/>
 										</Node>
 									</Node>
 									<Node score="0.47442643607158974">
@@ -977,7 +977,7 @@
 						</Segment>
 						<Segment id="24">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -988,16 +988,16 @@
 								</MiningSchema>
 								<Node score="-0.07775585964531531">
 									<True/>
-									<Node score="0.5206288873785874">
+									<Node score="-0.4673896330446267">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="29.5"/>
-										<Node score="-0.4673896330446267">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="75.0"/>
-											<Node score="-0.7031846475597118">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="42336.117"/>
+										<Node score="0.5206288873785874">
+											<SimplePredicate field="Hours" operator="greaterThan" value="75.0"/>
+											<Node score="4.2189725241141485">
+												<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
 											</Node>
 										</Node>
-										<Node score="4.2189725241141485">
-											<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+										<Node score="-0.7031846475597118">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="42336.117"/>
 										</Node>
 									</Node>
 									<Node score="-0.1874355087467992">
@@ -1014,7 +1014,7 @@
 						</Segment>
 						<Segment id="25">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1024,22 +1024,22 @@
 								</MiningSchema>
 								<Node score="-0.5682309918299723">
 									<True/>
-									<Node score="0.7139782115352722">
+									<Node score="0.11469572955625261">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.11469572955625261">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="59640.004"/>
-											<Node score="-0.5741469878438042">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+										<Node score="0.7139782115352722">
+											<SimplePredicate field="Income" operator="greaterThan" value="59640.004"/>
+											<Node score="-0.7637904047320251">
+												<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
 											</Node>
 										</Node>
-										<Node score="-0.7637904047320251">
-											<SimplePredicate field="Occupation" operator="equal" value="Machinist"/>
+										<Node score="-0.5741469878438042">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
 										</Node>
 									</Node>
-									<Node score="3.7023438778328637">
+									<Node score="0.6636149857827903">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
-										<Node score="0.6636149857827903">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="174557.4"/>
+										<Node score="3.7023438778328637">
+											<SimplePredicate field="Income" operator="greaterThan" value="174557.4"/>
 										</Node>
 									</Node>
 									<Node score="0.17962130668123405">
@@ -1050,42 +1050,42 @@
 						</Segment>
 						<Segment id="26">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.04653086647517979">
+								<Node score="-0.2509222970423591">
 									<True/>
-									<Node score="-0.2509222970423591">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="1.1973152959727664">
-											<SimplePredicate field="Education" operator="equal" value="Master"/>
-											<Node score="0.1425155589616947">
-												<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+									<Node score="0.04653086647517979">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="0.04144391001578046">
+											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+											<Node score="0.837872539338346">
+												<SimplePredicate field="Employment" operator="equal" value="Private"/>
 											</Node>
 										</Node>
-										<Node score="0.8707604511414456">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+										<Node score="1.267096504652843">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="0.04144391001578046">
-										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="0.837872539338346">
-											<SimplePredicate field="Employment" operator="equal" value="Private"/>
+									<Node score="1.1973152959727664">
+										<SimplePredicate field="Education" operator="equal" value="Master"/>
+										<Node score="0.1425155589616947">
+											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.267096504652843">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="0.8707604511414456">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="27">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
@@ -1120,7 +1120,7 @@
 						</Segment>
 						<Segment id="28">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1130,16 +1130,16 @@
 								</MiningSchema>
 								<Node score="-0.17074086370840533">
 									<True/>
-									<Node score="2.178399185754697">
+									<Node score="-0.6125184410570164">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
-										<Node score="-0.6125184410570164">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
-											<Node score="1.532753779549969">
-												<SimplePredicate field="Marital" operator="equal" value="Married-spouse-absent"/>
+										<Node score="2.178399185754697">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
+											<Node score="1.5296214150636123">
+												<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
 											</Node>
 										</Node>
-										<Node score="1.5296214150636123">
-											<SimplePredicate field="Occupation" operator="equal" value="Professional"/>
+										<Node score="1.532753779549969">
+											<SimplePredicate field="Marital" operator="equal" value="Married-spouse-absent"/>
 										</Node>
 									</Node>
 									<Node score="-1.099015393038263">
@@ -1156,7 +1156,7 @@
 						</Segment>
 						<Segment id="29">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1179,10 +1179,10 @@
 											<SimplePredicate field="Employment" operator="equal" value="Consultant"/>
 										</Node>
 									</Node>
-									<Node score="-0.749157567237948">
+									<Node score="1.5089815178686108">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
-										<Node score="1.5089815178686108">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="101243.266"/>
+										<Node score="-0.749157567237948">
+											<SimplePredicate field="Income" operator="greaterThan" value="101243.266"/>
 										</Node>
 									</Node>
 									<Node score="0.8234054912413539">
@@ -1193,42 +1193,42 @@
 						</Segment>
 						<Segment id="30">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.0365998622220576">
+								<Node score="-0.22103589444179073">
 									<True/>
-									<Node score="-0.22103589444179073">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="0.8178400551277327">
-											<SimplePredicate field="Education" operator="equal" value="Master"/>
-											<Node score="-1.0303643760959904">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="15622.075"/>
+									<Node score="0.0365998622220576">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="0.6018954721775782">
+											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+											<Node score="-1.043223952125327">
+												<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
 											</Node>
 										</Node>
-										<Node score="0.7383236066503174">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+										<Node score="1.0877257630565924">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="0.6018954721775782">
-										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
-										<Node score="-1.043223952125327">
-											<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+									<Node score="0.8178400551277327">
+										<SimplePredicate field="Education" operator="equal" value="Master"/>
+										<Node score="-1.0303643760959904">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="15622.075"/>
 										</Node>
 									</Node>
-									<Node score="1.0877257630565924">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="0.7383236066503174">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="31">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1236,35 +1236,35 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.7690127859600596">
+								<Node score="-0.10621793937778451">
 									<True/>
-									<Node score="0.654026613732519">
+									<Node score="-0.012324042177139335">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="-0.012324042177139335">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="59640.004"/>
-											<Node score="0.6169044636540535">
-												<SimplePredicate field="Education" operator="equal" value="Master"/>
+										<Node score="0.654026613732519">
+											<SimplePredicate field="Income" operator="greaterThan" value="59640.004"/>
+											<Node score="-0.8564953767975318">
+												<SimplePredicate field="Occupation" operator="equal" value="Service"/>
 											</Node>
 										</Node>
-										<Node score="-0.8564953767975318">
-											<SimplePredicate field="Occupation" operator="equal" value="Service"/>
+										<Node score="0.6169044636540535">
+											<SimplePredicate field="Education" operator="equal" value="Master"/>
+										</Node>
+									</Node>
+									<Node score="-0.7690127859600596">
+										<SimplePredicate field="Income" operator="greaterThan" value="105708.875"/>
+										<Node score="3.562892287615505">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
 										</Node>
 									</Node>
 									<Node score="2.9433382520090308">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="105708.875"/>
-										<Node score="-0.10621793937778451">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="105320.914"/>
-										</Node>
-									</Node>
-									<Node score="3.562892287615505">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
+										<SimplePredicate field="Income" operator="greaterThan" value="105320.914"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="32">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
@@ -1273,16 +1273,16 @@
 								</MiningSchema>
 								<Node score="0.0677746193375569">
 									<True/>
-									<Node score="0.447724210075756">
+									<Node score="-0.2765420838226778">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="36.5"/>
-										<Node score="-0.49426896032367107">
+										<Node score="-1.0713909918303208">
 											<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
-											<Node score="-1.0713909918303208">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="57320.215"/>
+											<Node score="-0.49426896032367107">
+												<SimplePredicate field="Income" operator="greaterThan" value="57320.215"/>
 											</Node>
 										</Node>
-										<Node score="-0.2765420838226778">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="55.5"/>
+										<Node score="0.447724210075756">
+											<SimplePredicate field="Hours" operator="greaterThan" value="55.5"/>
 										</Node>
 									</Node>
 									<Node score="0.8681083438389993">
@@ -1299,7 +1299,7 @@
 						</Segment>
 						<Segment id="33">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1309,16 +1309,16 @@
 								</MiningSchema>
 								<Node score="0.05668313830021108">
 									<True/>
-									<Node score="1.4118938721823164">
+									<Node score="-0.6783795031045537">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
-										<Node score="-0.6783795031045537">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
-											<Node score="0.23723571189075623">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="27061.68"/>
+										<Node score="1.4118938721823164">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
+											<Node score="1.8748158559901178">
+												<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
 											</Node>
 										</Node>
-										<Node score="1.8748158559901178">
-											<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+										<Node score="0.23723571189075623">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="27061.68"/>
 										</Node>
 									</Node>
 									<Node score="-1.0854986619832576">
@@ -1335,7 +1335,7 @@
 						</Segment>
 						<Segment id="34">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1356,10 +1356,10 @@
 											<SimplePredicate field="Income" operator="lessOrEqual" value="21235.86"/>
 										</Node>
 									</Node>
-									<Node score="-2.2856910328142663">
+									<Node score="0.9338456124575619">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
-										<Node score="0.9338456124575619">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="65.0"/>
+										<Node score="-2.2856910328142663">
+											<SimplePredicate field="Hours" operator="greaterThan" value="65.0"/>
 										</Node>
 									</Node>
 									<Node score="0.46568973880317216">
@@ -1370,7 +1370,7 @@
 						</Segment>
 						<Segment id="35">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
@@ -1379,22 +1379,22 @@
 								</MiningSchema>
 								<Node score="0.1464523722974223">
 									<True/>
-									<Node score="-1.1155515989469185">
+									<Node score="-0.5126978783540457">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
-										<Node score="-0.5126978783540457">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="74.0"/>
-											<Node score="-0.7654213921298516">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="64044.586"/>
+										<Node score="2.038797140607826">
+											<SimplePredicate field="Hours" operator="greaterThan" value="74.0"/>
+											<Node score="-1.1155515989469185">
+												<SimplePredicate field="Income" operator="greaterThan" value="110985.7"/>
 											</Node>
 										</Node>
-										<Node score="2.038797140607826">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="110985.7"/>
+										<Node score="-0.7654213921298516">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="64044.586"/>
 										</Node>
 									</Node>
-									<Node score="-1.331591435200522">
+									<Node score="-0.57551651948712">
 										<SimplePredicate field="Occupation" operator="equal" value="Service"/>
-										<Node score="-0.57551651948712">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="57.5"/>
+										<Node score="-1.331591435200522">
+											<SimplePredicate field="Hours" operator="greaterThan" value="57.5"/>
 										</Node>
 									</Node>
 									<Node score="-0.8099515796666197">
@@ -1405,7 +1405,7 @@
 						</Segment>
 						<Segment id="36">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1440,7 +1440,7 @@
 						</Segment>
 						<Segment id="37">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1450,7 +1450,7 @@
 								</MiningSchema>
 								<Node score="-0.11083125602756275">
 									<True/>
-									<Node score="-0.04151723405397993">
+									<Node score="0.5393433480384756">
 										<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 										<Node score="-0.544321162952035">
 											<SimplePredicate field="Age" operator="lessOrEqual" value="30.5"/>
@@ -1458,14 +1458,14 @@
 												<SimplePredicate field="Marital" operator="equal" value="Unmarried"/>
 											</Node>
 										</Node>
-										<Node score="0.5393433480384756">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="50.5"/>
+										<Node score="-0.04151723405397993">
+											<SimplePredicate field="Age" operator="greaterThan" value="50.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.6927780573999552">
+									<Node score="1.3909579382901949">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
-										<Node score="1.3909579382901949">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="101243.266"/>
+										<Node score="-0.6927780573999552">
+											<SimplePredicate field="Income" operator="greaterThan" value="101243.266"/>
 										</Node>
 									</Node>
 									<Node score="0.6583515661350818">
@@ -1476,7 +1476,7 @@
 						</Segment>
 						<Segment id="38">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1486,16 +1486,16 @@
 								</MiningSchema>
 								<Node score="0.10383601170241065">
 									<True/>
-									<Node score="1.3564514319556602">
+									<Node score="-0.5250733297997275">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
-										<Node score="-0.5250733297997275">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
-											<Node score="1.3744474182528106">
-												<SimplePredicate field="Marital" operator="equal" value="Married-spouse-absent"/>
+										<Node score="1.3564514319556602">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
+											<Node score="1.6473875267617255">
+												<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
 											</Node>
 										</Node>
-										<Node score="1.6473875267617255">
-											<SimplePredicate field="Occupation" operator="equal" value="Clerical"/>
+										<Node score="1.3744474182528106">
+											<SimplePredicate field="Marital" operator="equal" value="Married-spouse-absent"/>
 										</Node>
 									</Node>
 									<Node score="-1.0673781284560837">
@@ -1512,42 +1512,42 @@
 						</Segment>
 						<Segment id="39">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-1.6840383301096808">
+								<Node score="-0.23317201660678838">
 									<True/>
-									<Node score="0.42802965370176077">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="-0.23317201660678838">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="43.5"/>
-											<Node score="-1.293155200277593">
-												<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
+									<Node score="0.1552679142265033">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="1.0099794366166313">
+											<SimplePredicate field="Occupation" operator="equal" value="Support"/>
+											<Node score="3.94292741703342">
+												<SimplePredicate field="Age" operator="greaterThan" value="41.5"/>
 											</Node>
 										</Node>
+										<Node score="-1.6840383301096808">
+											<SimplePredicate field="Hours" operator="greaterThan" value="98.5"/>
+										</Node>
+									</Node>
+									<Node score="0.42802965370176077">
+										<SimplePredicate field="Age" operator="greaterThan" value="43.5"/>
 										<Node score="-0.09688032449070083">
 											<SimplePredicate field="Employment" operator="equal" value="Private"/>
 										</Node>
 									</Node>
-									<Node score="3.94292741703342">
-										<SimplePredicate field="Occupation" operator="equal" value="Support"/>
-										<Node score="1.0099794366166313">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="41.5"/>
-										</Node>
-									</Node>
-									<Node score="0.1552679142265033">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="98.5"/>
+									<Node score="-1.293155200277593">
+										<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="40">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1556,16 +1556,16 @@
 								</MiningSchema>
 								<Node score="-0.34364554661888">
 									<True/>
-									<Node score="-0.09922064137044977">
+									<Node score="0.043533179693100096">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.043533179693100096">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="60990.605"/>
-											<Node score="-0.7822545027178447">
-												<SimplePredicate field="Occupation" operator="equal" value="Farming"/>
+										<Node score="0.7531171293400543">
+											<SimplePredicate field="Income" operator="greaterThan" value="60990.605"/>
+											<Node score="-0.09922064137044977">
+												<SimplePredicate field="Income" operator="greaterThan" value="212917.97"/>
 											</Node>
 										</Node>
-										<Node score="0.7531171293400543">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="212917.97"/>
+										<Node score="-0.7822545027178447">
+											<SimplePredicate field="Occupation" operator="equal" value="Farming"/>
 										</Node>
 									</Node>
 									<Node score="0.43355044787827646">
@@ -1582,7 +1582,7 @@
 						</Segment>
 						<Segment id="41">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1617,7 +1617,7 @@
 						</Segment>
 						<Segment id="42">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1627,7 +1627,7 @@
 								</MiningSchema>
 								<Node score="-0.10140642570246818">
 									<True/>
-									<Node score="0.3594124419608784">
+									<Node score="1.4783936625361422">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										<Node score="-1.4718771968443891">
 											<SimplePredicate field="Employment" operator="equal" value="PSState"/>
@@ -1635,8 +1635,8 @@
 												<SimplePredicate field="Hours" operator="lessOrEqual" value="35.5"/>
 											</Node>
 										</Node>
-										<Node score="1.4783936625361422">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="49228.32"/>
+										<Node score="0.3594124419608784">
+											<SimplePredicate field="Income" operator="greaterThan" value="49228.32"/>
 										</Node>
 									</Node>
 									<Node score="0.30250006515479033">
@@ -1653,7 +1653,7 @@
 						</Segment>
 						<Segment id="43">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1663,22 +1663,22 @@
 								</MiningSchema>
 								<Node score="0.114102423565353">
 									<True/>
-									<Node score="1.5828064642184212">
+									<Node score="-0.3873293007940111">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
-										<Node score="-0.3873293007940111">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
-											<Node score="-1.4905235649179553">
-												<SimplePredicate field="Employment" operator="equal" value="PSState"/>
+										<Node score="1.5828064642184212">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
+											<Node score="1.3366491860523402">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="383070.06"/>
 											</Node>
 										</Node>
-										<Node score="1.3366491860523402">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="383070.06"/>
+										<Node score="-1.4905235649179553">
+											<SimplePredicate field="Employment" operator="equal" value="PSState"/>
 										</Node>
 									</Node>
-									<Node score="-1.0879365764510966">
+									<Node score="-1.3860068518272481">
 										<SimplePredicate field="Education" operator="equal" value="Yr9"/>
-										<Node score="-1.3860068518272481">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="69025.58"/>
+										<Node score="-1.0879365764510966">
+											<SimplePredicate field="Income" operator="greaterThan" value="69025.58"/>
 										</Node>
 									</Node>
 									<Node score="-0.37733130315978847">
@@ -1689,7 +1689,7 @@
 						</Segment>
 						<Segment id="44">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
@@ -1697,22 +1697,22 @@
 								</MiningSchema>
 								<Node score="0.13105849826872615">
 									<True/>
-									<Node score="1.890390918041901">
+									<Node score="-0.5010699074381771">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
-										<Node score="-1.3560320537354285">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="74.0"/>
-											<Node score="-0.5010699074381771">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="59.0"/>
+										<Node score="1.890390918041901">
+											<SimplePredicate field="Hours" operator="greaterThan" value="74.0"/>
+											<Node score="-1.1042913806193004">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="24.0"/>
 											</Node>
 										</Node>
-										<Node score="-1.1042913806193004">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="24.0"/>
+										<Node score="-1.3560320537354285">
+											<SimplePredicate field="Hours" operator="greaterThan" value="59.0"/>
 										</Node>
 									</Node>
-									<Node score="-1.29226250637313">
+									<Node score="-0.501840175381674">
 										<SimplePredicate field="Occupation" operator="equal" value="Service"/>
-										<Node score="-0.501840175381674">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="57.5"/>
+										<Node score="-1.29226250637313">
+											<SimplePredicate field="Hours" operator="greaterThan" value="57.5"/>
 										</Node>
 									</Node>
 									<Node score="-0.3953168157576878">
@@ -1723,7 +1723,7 @@
 						</Segment>
 						<Segment id="45">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1732,7 +1732,7 @@
 								</MiningSchema>
 								<Node score="-0.047238981216847435">
 									<True/>
-									<Node score="0.3153206547070564">
+									<Node score="1.406332392642975">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										<Node score="-1.141922332283335">
 											<SimplePredicate field="Employment" operator="equal" value="PSState"/>
@@ -1740,8 +1740,8 @@
 												<SimplePredicate field="Gender" operator="equal" value="Female"/>
 											</Node>
 										</Node>
-										<Node score="1.406332392642975">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="49228.32"/>
+										<Node score="0.3153206547070564">
+											<SimplePredicate field="Income" operator="greaterThan" value="49228.32"/>
 										</Node>
 									</Node>
 									<Node score="0.24879390561653375">
@@ -1758,38 +1758,38 @@
 						</Segment>
 						<Segment id="46">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="1.4943123385642194">
+								<Node score="0.03841202238051947">
 									<True/>
-									<Node score="-2.1450233917265664">
+									<Node score="0.36740103621442044">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
+										<Node score="-2.1450233917265664">
+											<SimplePredicate field="Hours" operator="greaterThan" value="65.0"/>
+										</Node>
 										<Node score="1.6460545124036192">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="65.0"/>
-											<Node score="0.36740103621442044">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
-											</Node>
+											<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
 										</Node>
 									</Node>
-									<Node score="0.03841202238051947">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="389230.47"/>
-										<Node score="-0.4278198204753051">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
+									<Node score="1.4943123385642194">
+										<SimplePredicate field="Income" operator="greaterThan" value="389230.47"/>
+										<Node score="1.3975182302312943">
+											<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										</Node>
 									</Node>
-									<Node score="1.3975182302312943">
-										<SimplePredicate field="Education" operator="equal" value="Professional"/>
+									<Node score="-0.4278198204753051">
+										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="47">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1797,7 +1797,7 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.69179236557653">
+								<Node score="-0.04924144009775967">
 									<True/>
 									<Node score="0.050971612312978726">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
@@ -1811,21 +1811,21 @@
 											<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 										</Node>
 									</Node>
-									<Node score="2.1732611156751247">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="105708.875"/>
-										<Node score="-0.04924144009775967">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="105320.914"/>
+									<Node score="-0.69179236557653">
+										<SimplePredicate field="Income" operator="greaterThan" value="105708.875"/>
+										<Node score="3.237846291963328">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
 										</Node>
 									</Node>
-									<Node score="3.237846291963328">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="6.5"/>
+									<Node score="2.1732611156751247">
+										<SimplePredicate field="Income" operator="greaterThan" value="105320.914"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="48">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Marital"/>
 									<MiningField name="Occupation"/>
@@ -1833,35 +1833,35 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-1.1352861346207899">
+								<Node score="-0.05500877993281757">
 									<True/>
-									<Node score="0.12404658453837893">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="98.5"/>
-										<Node score="-0.05500877993281757">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-											<Node score="-0.6700485369688676">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
+									<Node score="-1.1352861346207899">
+										<SimplePredicate field="Hours" operator="greaterThan" value="98.5"/>
+										<Node score="-2.475378514442875">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="42576.49"/>
+											<Node score="-1.5772445021166173">
+												<SimplePredicate field="Age" operator="lessOrEqual" value="48.0"/>
 											</Node>
 										</Node>
+										<Node score="-1.307582353115378">
+											<SimplePredicate field="Marital" operator="equal" value="Married"/>
+										</Node>
+									</Node>
+									<Node score="0.12404658453837893">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 										<Node score="1.5836985240665913">
 											<SimplePredicate field="Occupation" operator="equal" value="Support"/>
 										</Node>
 									</Node>
-									<Node score="-2.475378514442875">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="42576.49"/>
-										<Node score="-1.5772445021166173">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="48.0"/>
-										</Node>
-									</Node>
-									<Node score="-1.307582353115378">
-										<SimplePredicate field="Marital" operator="equal" value="Married"/>
+									<Node score="-0.6700485369688676">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="49">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Income"/>
@@ -1871,10 +1871,10 @@
 									<True/>
 									<Node score="0.9457537305332151">
 										<SimplePredicate field="Income" operator="lessOrEqual" value="20620.314"/>
-										<Node score="1.101693098641128">
+										<Node score="-0.8303739031461456">
 											<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
-											<Node score="-0.8303739031461456">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="18714.34"/>
+											<Node score="1.101693098641128">
+												<SimplePredicate field="Income" operator="greaterThan" value="18714.34"/>
 											</Node>
 										</Node>
 										<Node score="0.0732218301958711">
@@ -1895,7 +1895,7 @@
 						</Segment>
 						<Segment id="50">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1929,7 +1929,7 @@
 						</Segment>
 						<Segment id="51">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -1951,10 +1951,10 @@
 											<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 										</Node>
 									</Node>
-									<Node score="0.485781916689023">
+									<Node score="0.018199638664979645">
 										<SimplePredicate field="Marital" operator="equal" value="Married"/>
-										<Node score="0.018199638664979645">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="60990.605"/>
+										<Node score="0.485781916689023">
+											<SimplePredicate field="Income" operator="greaterThan" value="60990.605"/>
 										</Node>
 									</Node>
 									<Node score="0.6569011223225264">
@@ -1965,7 +1965,7 @@
 						</Segment>
 						<Segment id="52">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -1974,7 +1974,7 @@
 								</MiningSchema>
 								<Node score="-0.11116422173519461">
 									<True/>
-									<Node score="0.3142357464027285">
+									<Node score="1.3506343819681936">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										<Node score="-1.3377640410154998">
 											<SimplePredicate field="Employment" operator="equal" value="PSState"/>
@@ -1982,8 +1982,8 @@
 												<SimplePredicate field="Hours" operator="lessOrEqual" value="35.5"/>
 											</Node>
 										</Node>
-										<Node score="1.3506343819681936">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="49228.32"/>
+										<Node score="0.3142357464027285">
+											<SimplePredicate field="Income" operator="greaterThan" value="49228.32"/>
 										</Node>
 									</Node>
 									<Node score="-0.2561530004977231">
@@ -2000,7 +2000,7 @@
 						</Segment>
 						<Segment id="53">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
@@ -2008,13 +2008,13 @@
 								</MiningSchema>
 								<Node score="0.018256788827806743">
 									<True/>
-									<Node score="-1.939428907544179">
+									<Node score="0.8145191003782938">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
-										<Node score="0.8145191003782938">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="65.0"/>
-											<Node score="-1.5352098922207815">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="21.5"/>
-											</Node>
+										<Node score="-1.939428907544179">
+											<SimplePredicate field="Hours" operator="greaterThan" value="65.0"/>
+										</Node>
+										<Node score="-1.5352098922207815">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="21.5"/>
 										</Node>
 									</Node>
 									<Node score="-1.5113855134902672">
@@ -2031,7 +2031,7 @@
 						</Segment>
 						<Segment id="54">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Age"/>
@@ -2040,22 +2040,22 @@
 								</MiningSchema>
 								<Node score="0.03936700286593666">
 									<True/>
-									<Node score="1.3136320620013509">
+									<Node score="-0.5506530705487815">
 										<SimplePredicate field="Hours" operator="lessOrEqual" value="37.5"/>
-										<Node score="-0.5506530705487815">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="348648.28"/>
-											<Node score="0.3414762606310491">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="27061.68"/>
+										<Node score="1.3136320620013509">
+											<SimplePredicate field="Income" operator="greaterThan" value="348648.28"/>
+											<Node score="1.3980161258916248">
+												<SimplePredicate field="Education" operator="equal" value="College"/>
 											</Node>
 										</Node>
-										<Node score="1.3980161258916248">
-											<SimplePredicate field="Education" operator="equal" value="College"/>
+										<Node score="0.3414762606310491">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="27061.68"/>
 										</Node>
 									</Node>
-									<Node score="2.6693394217431363">
+									<Node score="0.5135081829712046">
 										<SimplePredicate field="Education" operator="equal" value="Associate"/>
-										<Node score="0.5135081829712046">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="62.5"/>
+										<Node score="2.6693394217431363">
+											<SimplePredicate field="Age" operator="greaterThan" value="62.5"/>
 										</Node>
 									</Node>
 									<Node score="-1.2898610095727152">
@@ -2066,7 +2066,7 @@
 						</Segment>
 						<Segment id="55">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Marital"/>
 									<MiningField name="Occupation"/>
@@ -2075,22 +2075,22 @@
 								</MiningSchema>
 								<Node score="0.10401269474885719">
 									<True/>
-									<Node score="-1.1174670263906268">
+									<Node score="-0.6133516717455969">
 										<SimplePredicate field="Occupation" operator="equal" value="Service"/>
-										<Node score="3.3235474082164678">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="57.5"/>
-											<Node score="-0.6133516717455969">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="54.0"/>
+										<Node score="-1.1174670263906268">
+											<SimplePredicate field="Hours" operator="greaterThan" value="57.5"/>
+											<Node score="-1.3121265680872152">
+												<SimplePredicate field="Marital" operator="equal" value="Married"/>
 											</Node>
 										</Node>
-										<Node score="-1.3121265680872152">
-											<SimplePredicate field="Marital" operator="equal" value="Married"/>
+										<Node score="3.3235474082164678">
+											<SimplePredicate field="Hours" operator="greaterThan" value="54.0"/>
 										</Node>
 									</Node>
-									<Node score="1.2614693192381277">
+									<Node score="-0.4395547438761025">
 										<SimplePredicate field="Age" operator="lessOrEqual" value="27.5"/>
-										<Node score="-0.4395547438761025">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="74.0"/>
+										<Node score="1.2614693192381277">
+											<SimplePredicate field="Hours" operator="greaterThan" value="74.0"/>
 										</Node>
 									</Node>
 									<Node score="-0.7499452638764682">
@@ -2101,41 +2101,41 @@
 						</Segment>
 						<Segment id="56">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-1.099110200060466">
+								<Node score="-0.04724332434238864">
 									<True/>
-									<Node score="0.09017241436043906">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="98.5"/>
-										<Node score="-0.04724332434238864">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-											<Node score="-0.6283599329615313">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
+									<Node score="-1.099110200060466">
+										<SimplePredicate field="Hours" operator="greaterThan" value="98.5"/>
+										<Node score="-2.2263555599778377">
+											<SimplePredicate field="Employment" operator="equal" value="Private"/>
+											<Node score="-1.4641089529793603">
+												<SimplePredicate field="Income" operator="lessOrEqual" value="29550.059"/>
 											</Node>
 										</Node>
+										<Node score="-1.201413601782394">
+											<SimplePredicate field="Employment" operator="equal" value="SelfEmp"/>
+										</Node>
+									</Node>
+									<Node score="0.09017241436043906">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
 										<Node score="1.164631757114712">
 											<SimplePredicate field="Hours" operator="lessOrEqual" value="43.5"/>
 										</Node>
 									</Node>
-									<Node score="-2.2263555599778377">
-										<SimplePredicate field="Employment" operator="equal" value="Private"/>
-										<Node score="-1.4641089529793603">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="29550.059"/>
-										</Node>
-									</Node>
-									<Node score="-1.201413601782394">
-										<SimplePredicate field="Employment" operator="equal" value="SelfEmp"/>
+									<Node score="-0.6283599329615313">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="57">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Age"/>
@@ -2143,16 +2143,16 @@
 								</MiningSchema>
 								<Node score="0.012413301209276358">
 									<True/>
-									<Node score="0.9343852865266354">
+									<Node score="0.1835797519016447">
 										<SimplePredicate field="Income" operator="lessOrEqual" value="20620.314"/>
-										<Node score="0.9604154626673158">
+										<Node score="-0.7729997027991982">
 											<SimplePredicate field="Education" operator="equal" value="HSgrad"/>
-											<Node score="-0.7729997027991982">
-												<SimplePredicate field="Income" operator="lessOrEqual" value="18714.34"/>
+											<Node score="0.9604154626673158">
+												<SimplePredicate field="Income" operator="greaterThan" value="18714.34"/>
 											</Node>
 										</Node>
-										<Node score="0.1835797519016447">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="46.5"/>
+										<Node score="0.9343852865266354">
+											<SimplePredicate field="Age" operator="greaterThan" value="46.5"/>
 										</Node>
 									</Node>
 									<Node score="-0.5901515880532089">
@@ -2169,7 +2169,7 @@
 						</Segment>
 						<Segment id="58">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -2202,7 +2202,7 @@
 						</Segment>
 						<Segment id="59">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
@@ -2214,10 +2214,10 @@
 									<True/>
 									<Node score="0.6044378462379728">
 										<SimplePredicate field="Occupation" operator="equal" value="Protective"/>
-										<Node score="1.8811943950215904">
+										<Node score="-0.3168291556772533">
 											<SimplePredicate field="Age" operator="lessOrEqual" value="37.5"/>
-											<Node score="-0.3168291556772533">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="69.0"/>
+											<Node score="1.8811943950215904">
+												<SimplePredicate field="Hours" operator="greaterThan" value="69.0"/>
 											</Node>
 										</Node>
 										<Node score="3.1047942574615637">
@@ -2238,7 +2238,7 @@
 						</Segment>
 						<Segment id="60">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -2246,7 +2246,7 @@
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.4085196046276679">
+								<Node score="-0.0175768896531405">
 									<True/>
 									<Node score="-1.0334661428895209">
 										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
@@ -2260,53 +2260,53 @@
 											<SimplePredicate field="Occupation" operator="equal" value="Executive"/>
 										</Node>
 									</Node>
-									<Node score="-0.0175768896531405">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="44.5"/>
-										<Node score="-0.9106673187347231">
-											<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
+									<Node score="0.18357430000507224">
+										<SimplePredicate field="Age" operator="greaterThan" value="44.5"/>
+										<Node score="-0.4085196046276679">
+											<SimplePredicate field="Hours" operator="greaterThan" value="58.0"/>
 										</Node>
 									</Node>
-									<Node score="0.18357430000507224">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="58.0"/>
+									<Node score="-0.9106673187347231">
+										<SimplePredicate field="Occupation" operator="equal" value="Transport"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="61">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.9632394199690045">
+								<Node score="-0.028780297064637927">
 									<True/>
-									<Node score="-1.7588958961023933">
+									<Node score="0.26614913165593806">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
+										<Node score="-1.7588958961023933">
+											<SimplePredicate field="Hours" operator="greaterThan" value="65.0"/>
+										</Node>
 										<Node score="1.5093374184637978">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="65.0"/>
-											<Node score="0.26614913165593806">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="47.5"/>
-											</Node>
+											<SimplePredicate field="Hours" operator="greaterThan" value="47.5"/>
 										</Node>
 									</Node>
-									<Node score="-0.028780297064637927">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="73.5"/>
-										<Node score="0.35153716577215816">
-											<SimplePredicate field="Education" operator="equal" value="Master"/>
+									<Node score="-0.9632394199690045">
+										<SimplePredicate field="Age" operator="greaterThan" value="73.5"/>
+										<Node score="-2.147595510744493">
+											<SimplePredicate field="Occupation" operator="equal" value="Sales"/>
 										</Node>
 									</Node>
-									<Node score="-2.147595510744493">
-										<SimplePredicate field="Occupation" operator="equal" value="Sales"/>
+									<Node score="0.35153716577215816">
+										<SimplePredicate field="Education" operator="equal" value="Master"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="62">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -2316,7 +2316,7 @@
 								</MiningSchema>
 								<Node score="0.033296224290153414">
 									<True/>
-									<Node score="0.2775363710236295">
+									<Node score="1.3010593060273972">
 										<SimplePredicate field="Education" operator="equal" value="Professional"/>
 										<Node score="-1.3262899782102884">
 											<SimplePredicate field="Employment" operator="equal" value="PSState"/>
@@ -2324,8 +2324,8 @@
 												<SimplePredicate field="Gender" operator="equal" value="Male"/>
 											</Node>
 										</Node>
-										<Node score="1.3010593060273972">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="49228.32"/>
+										<Node score="0.2775363710236295">
+											<SimplePredicate field="Income" operator="greaterThan" value="49228.32"/>
 										</Node>
 									</Node>
 									<Node score="-1.451775695338813">
@@ -2342,7 +2342,7 @@
 						</Segment>
 						<Segment id="63">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -2351,35 +2351,35 @@
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-1.0877679475024884">
+								<Node score="-0.02998010649525531">
 									<True/>
-									<Node score="0.5610167953045491">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="98.5"/>
-										<Node score="0.3295819504475623">
-											<SimplePredicate field="Education" operator="equal" value="Associate"/>
-											<Node score="3.514397533046481">
-												<SimplePredicate field="Marital" operator="equal" value="Unmarried"/>
+									<Node score="-1.0877679475024884">
+										<SimplePredicate field="Hours" operator="greaterThan" value="98.5"/>
+										<Node score="-1.9758312434922827">
+											<SimplePredicate field="Employment" operator="equal" value="Private"/>
+											<Node score="-1.3762214602031724">
+												<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
 											</Node>
 										</Node>
-										<Node score="-0.02998010649525531">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="69.0"/>
+										<Node score="-1.1728692014574353">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="140807.27"/>
 										</Node>
 									</Node>
-									<Node score="-1.9758312434922827">
-										<SimplePredicate field="Employment" operator="equal" value="Private"/>
-										<Node score="-1.3762214602031724">
-											<SimplePredicate field="Occupation" operator="equal" value="Repair"/>
+									<Node score="0.3295819504475623">
+										<SimplePredicate field="Education" operator="equal" value="Associate"/>
+										<Node score="3.514397533046481">
+											<SimplePredicate field="Marital" operator="equal" value="Unmarried"/>
 										</Node>
 									</Node>
-									<Node score="-1.1728692014574353">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="140807.27"/>
+									<Node score="0.5610167953045491">
+										<SimplePredicate field="Hours" operator="greaterThan" value="69.0"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="64">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -2411,7 +2411,7 @@
 						</Segment>
 						<Segment id="65">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Education"/>
@@ -2445,42 +2445,42 @@
 						</Segment>
 						<Segment id="66">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Occupation"/>
 									<MiningField name="Age"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="0.0671304785241177">
+								<Node score="-0.06176627495267178">
 									<True/>
-									<Node score="-0.442829661974621">
+									<Node score="1.3858507509440776">
 										<SimplePredicate field="Occupation" operator="equal" value="Protective"/>
-										<Node score="1.6987170843102808">
+										<Node score="-0.2695299147388447">
 											<SimplePredicate field="Age" operator="lessOrEqual" value="37.5"/>
-											<Node score="-0.2695299147388447">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="69.0"/>
+											<Node score="1.6987170843102808">
+												<SimplePredicate field="Hours" operator="greaterThan" value="69.0"/>
 											</Node>
 										</Node>
-										<Node score="1.3858507509440776">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="58.0"/>
+										<Node score="-0.442829661974621">
+											<SimplePredicate field="Age" operator="greaterThan" value="58.0"/>
 										</Node>
 									</Node>
-									<Node score="-0.06176627495267178">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="41.5"/>
-										<Node score="-0.6817118783232727">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
+									<Node score="0.0671304785241177">
+										<SimplePredicate field="Hours" operator="greaterThan" value="41.5"/>
+										<Node score="1.1162996483115712">
+											<SimplePredicate field="Hours" operator="lessOrEqual" value="43.5"/>
 										</Node>
 									</Node>
-									<Node score="1.1162996483115712">
-										<SimplePredicate field="Hours" operator="lessOrEqual" value="43.5"/>
+									<Node score="-0.6817118783232727">
+										<SimplePredicate field="Income" operator="lessOrEqual" value="13589.54"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="67">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Employment"/>
 									<MiningField name="Income"/>
@@ -2490,10 +2490,10 @@
 									<True/>
 									<Node score="0.35618061809176316">
 										<SimplePredicate field="Income" operator="lessOrEqual" value="20620.314"/>
-										<Node score="1.9869965022461387">
+										<Node score="-0.4452139398251568">
 											<SimplePredicate field="Income" operator="lessOrEqual" value="13304.09"/>
-											<Node score="-0.4452139398251568">
-												<SimplePredicate field="Hours" operator="lessOrEqual" value="57.5"/>
+											<Node score="1.9869965022461387">
+												<SimplePredicate field="Hours" operator="greaterThan" value="57.5"/>
 											</Node>
 										</Node>
 										<Node score="1.4505014598955253">
@@ -2514,34 +2514,34 @@
 						</Segment>
 						<Segment id="68">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Income"/>
 								</MiningSchema>
-								<Node score="1.3899784193687996">
+								<Node score="0.009277173835679144">
 									<True/>
-									<Node score="-2.5942655402962576">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="389230.47"/>
-										<Node score="0.009277173835679144">
-											<SimplePredicate field="Income" operator="lessOrEqual" value="369712.2"/>
-											<Node score="-1.1807528799059541">
-												<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
-											</Node>
+									<Node score="1.3228296279160394">
+										<SimplePredicate field="Income" operator="greaterThan" value="389230.47"/>
+										<Node score="1.2575178892897136">
+											<SimplePredicate field="Education" operator="equal" value="Associate"/>
+										</Node>
+										<Node score="1.3899784193687996">
+											<SimplePredicate field="Income" operator="greaterThan" value="446521.38"/>
 										</Node>
 									</Node>
-									<Node score="1.2575178892897136">
-										<SimplePredicate field="Education" operator="equal" value="Associate"/>
+									<Node score="-2.5942655402962576">
+										<SimplePredicate field="Income" operator="greaterThan" value="369712.2"/>
 									</Node>
-									<Node score="1.3228296279160394">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="446521.38"/>
+									<Node score="-1.1807528799059541">
+										<SimplePredicate field="Education" operator="equal" value="Yr7t8"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="69">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -2577,39 +2577,39 @@
 						</Segment>
 						<Segment id="70">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Age"/>
 									<MiningField name="Income"/>
 									<MiningField name="Hours"/>
 								</MiningSchema>
-								<Node score="-0.7376147211057813">
+								<Node score="-0.05300098264708091">
 									<True/>
-									<Node score="-1.68494545698151">
+									<Node score="0.6593393476472207">
 										<SimplePredicate field="Education" operator="equal" value="Doctorate"/>
 										<Node score="-1.7160570390074787">
 											<SimplePredicate field="Hours" operator="lessOrEqual" value="15.0"/>
 										</Node>
-										<Node score="0.6593393476472207">
-											<SimplePredicate field="Hours" operator="lessOrEqual" value="65.0"/>
+										<Node score="-1.68494545698151">
+											<SimplePredicate field="Hours" operator="greaterThan" value="65.0"/>
 										</Node>
 									</Node>
-									<Node score="-0.05300098264708091">
-										<SimplePredicate field="Age" operator="lessOrEqual" value="73.5"/>
-										<Node score="0.15617294129160356">
-											<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
+									<Node score="-0.7376147211057813">
+										<SimplePredicate field="Age" operator="greaterThan" value="73.5"/>
+										<Node score="-1.566174600134448">
+											<SimplePredicate field="Income" operator="lessOrEqual" value="30783.164"/>
 										</Node>
 									</Node>
-									<Node score="-1.566174600134448">
-										<SimplePredicate field="Income" operator="lessOrEqual" value="30783.164"/>
+									<Node score="0.15617294129160356">
+										<SimplePredicate field="Education" operator="equal" value="Bachelor"/>
 									</Node>
 								</Node>
 							</TreeModel>
 						</Segment>
 						<Segment id="71">
 							<True/>
-							<TreeModel functionName="regression" missingValueStrategy="nullPrediction" noTrueChildStrategy="returnLastPrediction">
+							<TreeModel functionName="regression" noTrueChildStrategy="returnLastPrediction">
 								<MiningSchema>
 									<MiningField name="Education"/>
 									<MiningField name="Marital"/>
@@ -2619,7 +2619,7 @@
 								</MiningSchema>
 								<Node score="-0.009164688426868704">
 									<True/>
-									<Node score="-0.9697088667102838">
+									<Node score="0.4342044409416149">
 										<SimplePredicate field="Education" operator="equal" value="Master"/>
 										<Node score="2.598204536140095">
 											<SimplePredicate field="Hours" operator="lessOrEqual" value="9.0"/>
@@ -2627,8 +2627,8 @@
 												<SimplePredicate field="Marital" operator="equal" value="Married"/>
 											</Node>
 										</Node>
-										<Node score="0.4342044409416149">
-											<SimplePredicate field="Age" operator="lessOrEqual" value="57.5"/>
+										<Node score="-0.9697088667102838">
+											<SimplePredicate field="Age" operator="greaterThan" value="57.5"/>
 										</Node>
 									</Node>
 									<Node score="0.5171392498367522">
