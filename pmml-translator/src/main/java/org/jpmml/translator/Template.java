@@ -212,13 +212,13 @@ public class Template {
 			return new NodeTemplate(clazz.asSubclass(Node.class));
 		} else
 
-		// SetHolder implementations
-		if((ParsedComplexArray.class).isAssignableFrom(clazz)){
+		// MapHolder implementations
+		if((ParsedBaseCumHazardTables.class).isAssignableFrom(clazz) || (ParsedBayesInput.class).isAssignableFrom(clazz)){
 			return new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
 		} else
 
-		// MapHolder implementations
-		if((ParsedBaseCumHazardTables.class).isAssignableFrom(clazz) || (ParsedBayesInput.class).isAssignableFrom(clazz)){
+		// SetHolder implementations
+		if((ParsedComplexArray.class).isAssignableFrom(clazz)){
 			return new ParsedPMMLObjectTemplate(clazz.asSubclass(PMMLObject.class));
 		} else
 
