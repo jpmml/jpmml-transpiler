@@ -46,14 +46,16 @@ function median {
 
 echo "Measured with $(basename ${JPMML_EVALUATOR_JAR}) and $(basename ${JPMML_TRANSPILER_JAR}) on $(java -version 2>&1 | grep -v '^Picked up' | head -n 1), $(lscpu | sed -n 's/^Model name: *//p'), $(. /etc/os-release && echo ${PRETTY_NAME})"
 
-for dataset in "Audit" "Iris" "Auto"; do
+function benchmark {
+	local dataset=$1
+
 	echo
 	echo "### ${dataset} dataset"
 	echo
 	echo "| Model | Interpreted (ms) | Transpiled (ms) | Speed-up factor |"
 	echo "| ----- | ---------------- | --------------- | --------------- |"
 
-	for algorithm in "DecisionTree" "GradientBoosting" "HistGradientBoosting" "LightGBM" "RandomForest" "VotingRandomForest" "XGBoost"; do
+	for algorithm in "AdaBoost" "DecisionTree" "GradientBoosting" "HistGradientBoosting" "IsolationForest" "LightGBM" "RandomForest" "VotingRandomForest" "XGBoost"; do
 		model=${algorithm}${dataset}
 
 		pmml_file=${RESOURCES_DIR}/pmml/${model}.pmml
@@ -74,4 +76,18 @@ for dataset in "Audit" "Iris" "Auto"; do
 
 		echo "| ${model}.pmml | ${interpreted} | ${transpiled} | ${speedup} |"
 	done
+}
+
+echo
+echo "## Dense datasets"
+
+for dataset in "Audit" "Iris" "Auto"; do
+	benchmark ${dataset}
+done
+
+echo
+echo "## Sparse datasets"
+
+for dataset in "AuditNA" "AutoNA"; do
+	benchmark ${dataset}
 done
